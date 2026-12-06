@@ -52,6 +52,12 @@
   <GymExp_Goal_MassBulk>Mass / Bulk</GymExp_Goal_MassBulk>
   <GymExp_MuscleMass>Muscle Mass: {0} kg ({1}%)</GymExp_MuscleMass>
   <GymExp_BodyFat>Body Fat: {0} kg ({1}%)</GymExp_BodyFat>
+  <GymExp_BodyWater>Body Water: {0} kg ({1}% — {2})</GymExp_BodyWater>
+  <GymExp_Hydration_Optimal>Optimal</GymExp_Hydration_Optimal>
+  <GymExp_Hydration_Full>Full &amp; Hydrated</GymExp_Hydration_Full>
+  <GymExp_Hydration_Retaining>Retaining Water</GymExp_Hydration_Retaining>
+  <GymExp_Hydration_Low>Low Water</GymExp_Hydration_Low>
+  <GymExp_Hydration_DryCut>Sweat-Cut (Dry)</GymExp_Hydration_DryCut>
   <GymExp_BMIBar>Body Mass Index (BMI): {0}</GymExp_BMIBar>
   <GymExp_ActiveCycles>Active Cycles: {0}</GymExp_ActiveCycles>
   <GymExp_ActiveEffects>Active Physique Effects</GymExp_ActiveEffects>
@@ -81,6 +87,7 @@
   <GymExp_Col_Name>Colonist</GymExp_Col_Name>
   <GymExp_Col_Muscle>Muscle Mass</GymExp_Col_Muscle>
   <GymExp_Col_Fat>Body Fat</GymExp_Col_Fat>
+  <GymExp_Col_Water>Body Water</GymExp_Col_Water>
   <GymExp_Col_Physique>Physique</GymExp_Col_Physique>
   <GymExp_Col_Status>Status</GymExp_Col_Status>
   <GymExp_Col_Goal>Training Goal</GymExp_Col_Goal>

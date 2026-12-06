@@ -97,6 +97,7 @@ namespace GymExpansion
                 $"Physique: {phys.CategoryLabel} [{status}]\n" +
                 $"Height: {phys.CurrentHeightCm:F1} cm  |  Weight: {phys.TotalWeightKg:F1} kg  |  BMI: {phys.BMI:F1}\n" +
                 $"Muscle: {phys.MuscleMassKg:F1} kg ({phys.MusclePercent:F1}%)  |  Body Fat: {phys.FatMassKg:F1} kg ({phys.BodyFatPercent:F1}%)\n" +
+                $"Body Water: {phys.BodyWaterKg:F1} kg ({phys.BodyWaterPercent:F1}% — {phys.HydrationStatusLabel})\n" +
                 $"Goal: {phys.GoalLabel}  |  Daily Workout: {(phys.DailyWorkoutEnabled ? "On" : "Off")}\n" +
                 $"PRs — Bench: {phys.BestBenchKg:F1} kg | Squat: {phys.BestSquatKg:F1} kg | Deadlift: {phys.BestDeadliftKg:F1} kg\n" +
                 $"Stats: Carry x{phys.CarryingCapacityFactor:F2} | Melee x{phys.MeleeDamageFactor:F2} | Move x{phys.MoveSpeedFactor:F2} | Dodge {(phys.MeleeDodgeOffset >= 0 ? "+" : "")}{phys.MeleeDodgeOffset:F1}";
@@ -195,6 +196,28 @@ namespace GymExpansion
                 text,
                 pct,
                 new[] { 0.30f, 0.60f },
+                () => RimHudCompat.BuildPhysiqueTooltip(pawn, phys),
+                null,
+                () => RimHudCompat.OpenPhysiqueTab(pawn)
+            );
+        }
+    }
+
+    public static class RimHud_BodyWaterBar
+    {
+        public static (string, string, float, float[], Func<string>, Action, Action) GetParameters(Pawn pawn)
+        {
+            CompPhysique phys = pawn?.GetComp<CompPhysique>();
+            if (phys == null) return (null, null, 0f, null, null, null, null);
+            phys.EnsureInitialized();
+
+            float pct = Mathf.Clamp01((phys.BodyWaterPercent - 38f) / 34f);
+            string text = $"{phys.BodyWaterKg:F1} kg ({phys.BodyWaterPercent:F0}%)";
+            return (
+                "Body Water",
+                text,
+                pct,
+                new[] { 0.35f, 0.70f },
                 () => RimHudCompat.BuildPhysiqueTooltip(pawn, phys),
                 null,
                 () => RimHudCompat.OpenPhysiqueTab(pawn)

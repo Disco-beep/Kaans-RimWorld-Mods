@@ -7,7 +7,7 @@ namespace GymExpansion
 {
     public class ITab_Pawn_Physique : ITab
     {
-        private static readonly Vector2 WinSize = new Vector2(435f, 595f);
+        private static readonly Vector2 WinSize = new Vector2(435f, 632f);
 
         public ITab_Pawn_Physique()
         {
@@ -113,6 +113,12 @@ namespace GymExpansion
                 "GymExp_BodyFat".Translate(phys.FatMassKg.ToString("F1"), phys.BodyFatPercent.ToString("F1")),
                 fatNorm,
                 new Color(0.88f, 0.68f, 0.22f));
+
+            float waterNorm = Mathf.Clamp01((phys.BodyWaterPercent - 38f) / 34f);
+            DrawBar(outer.x, ref curY, outer.width,
+                "GymExp_BodyWater".Translate(phys.BodyWaterKg.ToString("F1"), phys.BodyWaterPercent.ToString("F1"), phys.HydrationStatusLabel),
+                waterNorm,
+                new Color(0.24f, 0.72f, 0.92f));
 
             // Personal Records box (Big 3 summary + All 15 Machine PRs button)
             Rect prBox = new Rect(outer.x, curY, outer.width, 44f);

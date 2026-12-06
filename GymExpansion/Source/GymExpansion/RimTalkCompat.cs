@@ -64,9 +64,10 @@ namespace GymExpansion
             count += TryRegisterVar(regMethod, "bmi", p => WithPhysique(p, ph => ph.BMI.ToString("F1")), "Pawn Body Mass Index (Gym Expansion)", 64);
             count += TryRegisterVar(regMethod, "muscle", p => WithPhysique(p, ph => $"{ph.MuscleMassKg:F1} kg ({ph.MusclePercent:F0}%)"), "Pawn muscle mass and percentage (Gym Expansion)", 65);
             count += TryRegisterVar(regMethod, "bodyfat", p => WithPhysique(p, ph => $"{ph.FatMassKg:F1} kg ({ph.BodyFatPercent:F0}%)"), "Pawn body fat mass and percentage (Gym Expansion)", 66);
-            count += TryRegisterVar(regMethod, "physique", FormatPhysiqueStatus, "Pawn physique archetype and natural/enhanced status (Gym Expansion)", 67);
-            count += TryRegisterVar(regMethod, "gym_prs", FormatGymPRs, "Pawn Bench, Squat, and Deadlift personal records (Gym Expansion)", 68);
-            count += TryRegisterVar(regMethod, "physique_summary", BuildFullSummaryForVariable, "Compact full physique summary for AI dialogue (Gym Expansion)", 69);
+            count += TryRegisterVar(regMethod, "bodywater", p => WithPhysique(p, ph => $"{ph.BodyWaterKg:F1} kg ({ph.BodyWaterPercent:F0}% - {ph.HydrationStatusLabel})"), "Pawn total body water and hydration status (Gym Expansion)", 67);
+            count += TryRegisterVar(regMethod, "physique", FormatPhysiqueStatus, "Pawn physique archetype and natural/enhanced status (Gym Expansion)", 68);
+            count += TryRegisterVar(regMethod, "gym_prs", FormatGymPRs, "Pawn Bench, Squat, and Deadlift personal records (Gym Expansion)", 69);
+            count += TryRegisterVar(regMethod, "physique_summary", BuildFullSummaryForVariable, "Compact full physique summary for AI dialogue (Gym Expansion)", 70);
             return count;
         }
 
@@ -129,7 +130,7 @@ namespace GymExpansion
             phys.EnsureInitialized();
 
             string status = phys.IsEnhanced ? "Enhanced" : "Natural";
-            string text = $"{FormatHeightFull(pawn)}, {phys.TotalWeightKg:F1} kg (BMI {phys.BMI:F1}) - {phys.CategoryLabel} ({status}); Muscle {phys.MuscleMassKg:F1} kg ({phys.MusclePercent:F0}%), Body Fat {phys.BodyFatPercent:F0}%";
+            string text = $"{FormatHeightFull(pawn)}, {phys.TotalWeightKg:F1} kg (BMI {phys.BMI:F1}) - {phys.CategoryLabel} ({status}); Muscle {phys.MuscleMassKg:F1} kg ({phys.MusclePercent:F0}%), Body Fat {phys.BodyFatPercent:F0}%, Body Water {phys.BodyWaterPercent:F0}% ({phys.HydrationStatusLabel})";
 
             List<Hediff> steroids = phys.GetActiveSteroids();
             if (steroids.Count > 0)

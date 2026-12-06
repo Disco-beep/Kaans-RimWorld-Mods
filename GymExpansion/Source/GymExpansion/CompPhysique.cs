@@ -52,6 +52,7 @@ namespace GymExpansion
         private float geneticAdultHeightCm = 172f;
         private float muscleMassKg = 28f;
         private float fatMassKg = 14f;
+        private float waterRetentionOffset; // -0.055 (sweat-cut/dry) to +0.045 (intracellular/extracellular retention)
         private int ticksSinceLastWorkout;
         private int totalWorkoutsCompleted;
         private TrainingGoal trainingGoal = TrainingGoal.Balanced;
@@ -281,7 +282,46 @@ namespace GymExpansion
         private float HumanLeanBaseMassKg => HumanIdealWeightKg * 0.42f;
         private float HumanIdealMuscleKg => HumanIdealWeightKg * (IsFemale ? 0.35f : 0.42f);
         private float HumanIdealFatKg => HumanIdealWeightKg * (IsFemale ? 0.23f : 0.16f);
-        private float HumanTotalWeightKg { get { EnsureInitialized(); return HumanLeanBaseMassKg + muscleMassKg + fatMassKg; } }
+
+        private float EffectiveWaterOffset
+        {
+            get
+            {
+                float offset = waterRetentionOffset;
+                // Optional zero-dependency Dubs Bad Hygiene Thirst sync
+                if (Pawn?.needs?.AllNeeds != null)
+                {
+                    var needs = Pawn.needs.AllNeeds;
+                    for (int i = 0; i < needs.Count; i++)
+                    {
+                        Need n = needs[i];
+                        if (n?.def != null && n.def.defName == "DBHThirst")
+                        {
+                            if (n.CurLevelPercentage < 0.55f)
+                                offset -= (0.55f - n.CurLevelPercentage) * 0.075f;
+                            break;
+                        }
+                    }
+                }
+                return Mathf.Clamp(offset, -0.075f, 0.050f);
+            }
+        }
+
+        private float HumanWaterShiftKg => HumanIdealWeightKg * EffectiveWaterOffset;
+        private float HumanDryTotalWeightKg { get { EnsureInitialized(); return HumanLeanBaseMassKg + muscleMassKg + fatMassKg; } }
+        private float HumanTotalWeightKg { get { EnsureInitialized(); return Mathf.Max(20f, HumanDryTotalWeightKg + HumanWaterShiftKg); } }
+
+        // Real human tissue water composition: Muscle ~75%, Lean organs/bones ~62%, Adipose fat ~10%
+        private float HumanBaselineWaterKg => (HumanLeanBaseMassKg * 0.62f) + (muscleMassKg * 0.75f) + (fatMassKg * 0.10f);
+        private float HumanBodyWaterKg
+        {
+            get
+            {
+                EnsureInitialized();
+                float total = HumanTotalWeightKg;
+                return Mathf.Clamp(HumanBaselineWaterKg + HumanWaterShiftKg, total * 0.40f, total * 0.72f);
+            }
+        }
 
         public float IdealWeightKg => HumanIdealWeightKg * AdultBodySizeScale;
         public float LeanBaseMassKg => HumanLeanBaseMassKg * AdultBodySizeScale;
@@ -290,6 +330,7 @@ namespace GymExpansion
 
         public float MuscleMassKg { get { EnsureInitialized(); return muscleMassKg * AdultBodySizeScale; } }
         public float FatMassKg { get { EnsureInitialized(); return fatMassKg * AdultBodySizeScale; } }
+        public float BodyWaterKg => HumanBodyWaterKg * AdultBodySizeScale;
         public float TotalWeightKg => HumanTotalWeightKg * AdultBodySizeScale;
 
         public float BMI
@@ -304,6 +345,21 @@ namespace GymExpansion
 
         public float MusclePercent => HumanTotalWeightKg > 0.1f ? (muscleMassKg / HumanTotalWeightKg) * 100f : 35f;
         public float BodyFatPercent => HumanTotalWeightKg > 0.1f ? (fatMassKg / HumanTotalWeightKg) * 100f : 18f;
+        public float BodyWaterPercent => HumanTotalWeightKg > 0.1f ? (HumanBodyWaterKg / HumanTotalWeightKg) * 100f : 58f;
+        public float WaterRetentionOffset => EffectiveWaterOffset;
+
+        public string HydrationStatusLabel
+        {
+            get
+            {
+                float off = EffectiveWaterOffset;
+                if (off >= 0.020f) return "GymExp_Hydration_Retaining".Translate();
+                if (off >= 0.008f) return "GymExp_Hydration_Full".Translate();
+                if (off <= -0.026f) return "GymExp_Hydration_DryCut".Translate();
+                if (off <= -0.011f) return "GymExp_Hydration_Low".Translate();
+                return "GymExp_Hydration_Optimal".Translate();
+            }
+        }
         public float MuscleRatio => HumanIdealMuscleKg > 0.1f ? muscleMassKg / HumanIdealMuscleKg : 1f;
         public float FatRatio => HumanIdealFatKg > 0.1f ? fatMassKg / HumanIdealFatKg : 1f;
         public float HeightRatio => BaseHumanHeightCm / AverageAdultHeightCm;
@@ -473,6 +529,7 @@ namespace GymExpansion
             Scribe_Values.Look(ref geneticAdultHeightCm, "gym_geneticAdultHeightCm", 172f);
             Scribe_Values.Look(ref muscleMassKg, "gym_muscleMassKg", 28f);
             Scribe_Values.Look(ref fatMassKg, "gym_fatMassKg", 14f);
+            Scribe_Values.Look(ref waterRetentionOffset, "gym_waterRetentionOffset", 0f);
             Scribe_Values.Look(ref ticksSinceLastWorkout, "gym_ticksSinceLastWorkout", 0);
             Scribe_Values.Look(ref totalWorkoutsCompleted, "gym_totalWorkoutsCompleted", 0);
             Scribe_Values.Look(ref trainingGoal, "gym_trainingGoal", TrainingGoal.Balanced);
@@ -699,6 +756,13 @@ namespace GymExpansion
             ClampMasses();
         }
 
+        public void ModifyWaterRetention(float deltaFraction)
+        {
+            EnsureInitialized();
+            if (Mathf.Approximately(deltaFraction, 0f)) return;
+            waterRetentionOffset = Mathf.Clamp(waterRetentionOffset + deltaFraction, -0.055f, 0.045f);
+        }
+
         public float EstimateMachinePerformance(GymAnimKind kind)
         {
             float basePower = MuscleMassKg * 2.05f + (TotalWeightKg * 0.25f);
@@ -878,6 +942,12 @@ namespace GymExpansion
 
             ModifyMuscle(muscleDelta);
             ModifyFat(fatDelta);
+
+            // Sweat loss during intense workouts (stronger during Cardio or warm rooms)
+            float sweatRate = workoutType == GymWorkoutType.Cardio ? 0.042f : (workoutType == GymWorkoutType.Hybrid ? 0.032f : 0.020f);
+            float tempC = Pawn?.AmbientTemperature ?? 21f;
+            if (tempC > 28f) sweatRate *= 1f + Mathf.Min(0.8f, (tempC - 28f) * 0.04f);
+            ModifyWaterRetention(-sweatRate * dayFraction);
         }
 
         public void RegisterWorkoutCompleted(GymWorkoutType workoutType, GymAnimKind animKind, Room room, bool isSpotted = false)
@@ -1007,6 +1077,14 @@ namespace GymExpansion
             {
                 Pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(GymDefOf.GymExp_RecoveryBliss);
             }
+
+            // Sauna sweats out excess water (authentic weight-cut/dry look); Ice Bath & Cryo restore hydration
+            if (animKind == GymAnimKind.Sauna)
+                ModifyWaterRetention(-0.024f);
+            else if (animKind == GymAnimKind.CryoRecoveryPod)
+                ModifyWaterRetention(0.022f);
+            else if (animKind == GymAnimKind.IceBath)
+                ModifyWaterRetention(0.014f);
         }
 
         public void ApplyFoodIngestion(Thing food, float nutritionGained)
@@ -1027,7 +1105,14 @@ namespace GymExpansion
             if (defName == "GymExp_TribalBoneBroth")
             {
                 ModifyMuscle(nutritionGained * speed * 0.16f);
+                if (waterRetentionOffset < 0.008f) ModifyWaterRetention(0.016f);
                 return;
+            }
+
+            // Eating regular meals naturally rehydrates sweat loss back toward optimal balance
+            if (waterRetentionOffset < 0f)
+            {
+                ModifyWaterRetention(Mathf.Min(-waterRetentionOffset, nutritionGained * 0.018f));
             }
 
             float calorieRichness = 1.0f;
@@ -1076,33 +1161,39 @@ namespace GymExpansion
             // Balanced: supplements & steroids fuel training gains instead of injecting massive free muscle on swallow!
             switch (supplementKind)
             {
-                case "Protein": ModifyMuscle(0.06f * speed); break;
-                case "MassGainer": ModifyMuscle(0.06f * speed); ModifyFat(0.28f * speed); break;
-                case "PreWorkout": ModifyFat(-0.04f * speed); break;
+                case "Protein": ModifyMuscle(0.06f * speed); ModifyWaterRetention(0.006f); break;
+                case "MassGainer": ModifyMuscle(0.06f * speed); ModifyFat(0.28f * speed); ModifyWaterRetention(0.014f); break;
+                case "PreWorkout": ModifyFat(-0.04f * speed); ModifyWaterRetention(-0.005f); break;
                 case "Testosterone":
+                    ModifyWaterRetention(0.012f);
                     AddSteroidStrain(0.16f);
                     Pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(GymDefOf.GymExp_AnabolicConfidence);
                     break;
                 case "Dianabol":
                     ModifyFat(0.08f * speed);
+                    ModifyWaterRetention(0.024f);
                     AddSteroidStrain(0.24f);
                     break;
                 case "Trenbolone":
                     ModifyFat(-0.14f * speed);
+                    ModifyWaterRetention(-0.012f);
                     AddSteroidStrain(0.38f);
                     Pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(GymDefOf.GymExp_TrenRage);
                     break;
                 case "Anavar":
                     ModifyFat(-0.10f * speed);
+                    ModifyWaterRetention(-0.008f);
                     AddSteroidStrain(0.10f);
                     Pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(GymDefOf.GymExp_AnabolicConfidence);
                     break;
                 case "Deca":
                     ModifyFat(0.05f * speed);
+                    ModifyWaterRetention(0.018f);
                     AddSteroidStrain(0.18f);
                     break;
                 case "Winstrol":
                     ModifyFat(-0.12f * speed);
+                    ModifyWaterRetention(-0.018f);
                     AddSteroidStrain(0.14f);
                     break;
                 case "PCT":
@@ -1219,6 +1310,18 @@ namespace GymExpansion
             {
                 pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(GymDefOf.GymExp_MissedGym);
             }
+
+            // Natural water-balance homeostasis (drifts smoothly toward steroid/climate equilibrium)
+            float targetWaterOffset = 0f;
+            if (HasSteroid(GymDefOf.GymExp_DianabolCycle)) targetWaterOffset += 0.022f;
+            if (HasSteroid(GymDefOf.GymExp_DecaCycle))     targetWaterOffset += 0.015f;
+            if (HasSteroid(GymDefOf.GymExp_TestosteroneCycle)) targetWaterOffset += 0.008f;
+            if (HasSteroid(GymDefOf.GymExp_WinstrolCycle)) targetWaterOffset -= 0.018f;
+            if (HasSteroid(GymDefOf.GymExp_TrenboloneCycle)) targetWaterOffset -= 0.012f;
+            if (HasSteroid(GymDefOf.GymExp_AnavarCycle))   targetWaterOffset -= 0.008f;
+            if (pawn.AmbientTemperature > 34f) targetWaterOffset -= 0.014f;
+            targetWaterOffset = Mathf.Clamp(targetWaterOffset, -0.045f, 0.040f);
+            waterRetentionOffset = Mathf.MoveTowards(waterRetentionOffset, targetWaterOffset, 0.028f * dayFraction);
 
             float age = pawn.ageTracker?.AgeBiologicalYearsFloat ?? 25f;
             if (age < 18f) ClampMasses();

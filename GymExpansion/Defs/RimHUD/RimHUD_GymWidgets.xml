@@ -39,4 +39,14 @@
     <colorStyle>MainToLow</colorStyle>
   </RimHUD.CustomBarDef>
 
+  <RimHUD.CustomBarDef MayRequire="Jaxe.RimHUD">
+    <defName>GymExp_RimHud_BodyWaterBar</defName>
+    <label>Body Water Bar</label>
+    <description>Displays a live progress bar for the colonist's total body water mass, percentage, and hydration/retention state.</description>
+    <apiVersion>1</apiVersion>
+    <defClass>GymExpansion.RimHud_BodyWaterBar</defClass>
+    <textStyle>Small</textStyle>
+    <colorStyle>LowToMain</colorStyle>
+  </RimHUD.CustomBarDef>
+
 </Defs>

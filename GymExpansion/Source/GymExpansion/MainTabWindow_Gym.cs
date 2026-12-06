@@ -24,7 +24,8 @@ namespace GymExpansion
             Weight,
             BMI,
             Muscle,
-            Fat
+            Fat,
+            Water
         }
 
         private GymSubTab curTab = GymSubTab.Colonists;
@@ -200,16 +201,17 @@ namespace GymExpansion
             Widgets.DrawBoxSolid(hdr, new Color(0.16f, 0.17f, 0.20f));
 
             float x = hdr.x + 6f;
-            DrawSortHeader(new Rect(x, hdr.y, 126f, 26f), "GymExp_Col_Name".Translate(), SortColumn.Name); x += 130f;
-            DrawSortHeader(new Rect(x, hdr.y, 64f, 26f), "GymExp_Height".Translate(), SortColumn.Height); x += 68f;
-            DrawSortHeader(new Rect(x, hdr.y, 68f, 26f), "GymExp_Weight".Translate(), SortColumn.Weight); x += 72f;
-            DrawSortHeader(new Rect(x, hdr.y, 50f, 26f), "GymExp_BMI".Translate(), SortColumn.BMI); x += 54f;
-            DrawSortHeader(new Rect(x, hdr.y, 120f, 26f), "GymExp_Col_Muscle".Translate(), SortColumn.Muscle); x += 124f;
-            DrawSortHeader(new Rect(x, hdr.y, 110f, 26f), "GymExp_Col_Fat".Translate(), SortColumn.Fat); x += 114f;
-            Widgets.Label(new Rect(x, hdr.y + 3f, 126f, 22f), "GymExp_Col_Physique".Translate()); x += 130f;
-            Widgets.Label(new Rect(x, hdr.y + 3f, 68f, 22f), "GymExp_Col_Status".Translate()); x += 72f;
-            Widgets.Label(new Rect(x, hdr.y + 3f, 108f, 22f), "GymExp_Col_Goal".Translate()); x += 112f;
-            Widgets.Label(new Rect(x, hdr.y + 3f, 52f, 22f), "GymExp_DailyShort".Translate());
+            DrawSortHeader(new Rect(x, hdr.y, 118f, 26f), "GymExp_Col_Name".Translate(), SortColumn.Name); x += 122f;
+            DrawSortHeader(new Rect(x, hdr.y, 58f, 26f), "GymExp_Height".Translate(), SortColumn.Height); x += 62f;
+            DrawSortHeader(new Rect(x, hdr.y, 64f, 26f), "GymExp_Weight".Translate(), SortColumn.Weight); x += 68f;
+            DrawSortHeader(new Rect(x, hdr.y, 44f, 26f), "GymExp_BMI".Translate(), SortColumn.BMI); x += 48f;
+            DrawSortHeader(new Rect(x, hdr.y, 112f, 26f), "GymExp_Col_Muscle".Translate(), SortColumn.Muscle); x += 116f;
+            DrawSortHeader(new Rect(x, hdr.y, 102f, 26f), "GymExp_Col_Fat".Translate(), SortColumn.Fat); x += 106f;
+            DrawSortHeader(new Rect(x, hdr.y, 88f, 26f), "GymExp_Col_Water".Translate(), SortColumn.Water); x += 92f;
+            Widgets.Label(new Rect(x, hdr.y + 3f, 118f, 22f), "GymExp_Col_Physique".Translate()); x += 122f;
+            Widgets.Label(new Rect(x, hdr.y + 3f, 64f, 22f), "GymExp_Col_Status".Translate()); x += 68f;
+            Widgets.Label(new Rect(x, hdr.y + 3f, 102f, 22f), "GymExp_Col_Goal".Translate()); x += 106f;
+            Widgets.Label(new Rect(x, hdr.y + 3f, 48f, 22f), "GymExp_DailyShort".Translate());
 
             IEnumerable<Pawn> sorted = colonists;
             switch (sortColumn)
@@ -220,6 +222,7 @@ namespace GymExpansion
                 case SortColumn.BMI: sorted = sortDescending ? colonists.OrderByDescending(p => p.GetComp<CompPhysique>().BMI) : colonists.OrderBy(p => p.GetComp<CompPhysique>().BMI); break;
                 case SortColumn.Muscle: sorted = sortDescending ? colonists.OrderByDescending(p => p.GetComp<CompPhysique>().MuscleRatio) : colonists.OrderBy(p => p.GetComp<CompPhysique>().MuscleRatio); break;
                 case SortColumn.Fat: sorted = sortDescending ? colonists.OrderByDescending(p => p.GetComp<CompPhysique>().BodyFatPercent) : colonists.OrderBy(p => p.GetComp<CompPhysique>().BodyFatPercent); break;
+                case SortColumn.Water: sorted = sortDescending ? colonists.OrderByDescending(p => p.GetComp<CompPhysique>().BodyWaterPercent) : colonists.OrderBy(p => p.GetComp<CompPhysique>().BodyWaterPercent); break;
             }
             List<Pawn> list = sorted.ToList();
 
@@ -241,38 +244,46 @@ namespace GymExpansion
                 float cx = 6f;
 
                 Widgets.ThingIcon(new Rect(cx, row.y + 3f, 26f, 26f), p);
-                if (Widgets.ButtonInvisible(new Rect(cx, row.y, 126f, row.height))) CameraJumper.TryJumpAndSelect(p);
-                Widgets.Label(new Rect(cx + 30f, row.y + 6f, 96f, 22f), p.LabelShortCap);
-                cx += 130f;
+                if (Widgets.ButtonInvisible(new Rect(cx, row.y, 118f, row.height))) CameraJumper.TryJumpAndSelect(p);
+                Widgets.Label(new Rect(cx + 30f, row.y + 6f, 88f, 22f), p.LabelShortCap);
+                cx += 122f;
 
-                Widgets.Label(new Rect(cx, row.y + 6f, 64f, 22f), $"{phys.CurrentHeightCm:F0} cm"); cx += 68f;
-                Widgets.Label(new Rect(cx, row.y + 6f, 68f, 22f), $"{phys.TotalWeightKg:F1} kg"); cx += 72f;
-                Widgets.Label(new Rect(cx, row.y + 6f, 50f, 22f), $"{phys.BMI:F1}"); cx += 54f;
+                Widgets.Label(new Rect(cx, row.y + 6f, 58f, 22f), $"{phys.CurrentHeightCm:F0} cm"); cx += 62f;
+                Widgets.Label(new Rect(cx, row.y + 6f, 64f, 22f), $"{phys.TotalWeightKg:F1} kg"); cx += 68f;
+                Widgets.Label(new Rect(cx, row.y + 6f, 44f, 22f), $"{phys.BMI:F1}"); cx += 48f;
 
-                DrawMiniBar(new Rect(cx, row.y + 5f, 114f, 22f),
+                DrawMiniBar(new Rect(cx, row.y + 5f, 108f, 22f),
                     Mathf.Clamp01((phys.MuscleRatio - 0.55f) / 1.50f),
                     $"{phys.MuscleMassKg:F1}kg ({phys.MusclePercent:F0}%)",
                     phys.IsEnhanced ? new Color(0.86f, 0.24f, 0.34f) : new Color(0.75f, 0.32f, 0.28f));
-                cx += 124f;
+                cx += 116f;
 
-                DrawMiniBar(new Rect(cx, row.y + 5f, 104f, 22f),
+                DrawMiniBar(new Rect(cx, row.y + 5f, 98f, 22f),
                     Mathf.Clamp01(phys.BodyFatPercent / 45f),
                     $"{phys.FatMassKg:F1}kg ({phys.BodyFatPercent:F0}%)",
                     new Color(0.78f, 0.58f, 0.18f));
-                cx += 114f;
+                cx += 106f;
+
+                Rect waterRect = new Rect(cx, row.y + 5f, 84f, 22f);
+                DrawMiniBar(waterRect,
+                    Mathf.Clamp01((phys.BodyWaterPercent - 38f) / 34f),
+                    $"{phys.BodyWaterPercent:F0}%",
+                    new Color(0.22f, 0.66f, 0.88f));
+                TooltipHandler.TipRegion(waterRect, "GymExp_BodyWater".Translate(phys.BodyWaterKg.ToString("F1"), phys.BodyWaterPercent.ToString("F1"), phys.HydrationStatusLabel));
+                cx += 92f;
 
                 GUI.color = phys.CategoryColor;
-                Widgets.Label(new Rect(cx, row.y + 6f, 126f, 22f), phys.CategoryLabel);
+                Widgets.Label(new Rect(cx, row.y + 6f, 118f, 22f), phys.CategoryLabel);
                 GUI.color = Color.white;
-                cx += 130f;
+                cx += 122f;
 
                 GUI.color = phys.IsEnhanced ? new Color(1f, 0.40f, 0.42f) : new Color(0.55f, 0.90f, 0.65f);
-                Widgets.Label(new Rect(cx, row.y + 6f, 68f, 22f),
+                Widgets.Label(new Rect(cx, row.y + 6f, 64f, 22f),
                     phys.IsEnhanced ? "GymExp_EnhancedShort".Translate() : "GymExp_NaturalShort".Translate());
                 GUI.color = Color.white;
-                cx += 72f;
+                cx += 68f;
 
-                if (Widgets.ButtonText(new Rect(cx, row.y + 4f, 106f, 24f), phys.GoalLabel))
+                if (Widgets.ButtonText(new Rect(cx, row.y + 4f, 100f, 24f), phys.GoalLabel))
                 {
                     Pawn captured = p;
                     var opts = new List<FloatMenuOption>
@@ -283,7 +294,7 @@ namespace GymExpansion
                     };
                     Find.WindowStack.Add(new FloatMenu(opts));
                 }
-                cx += 116f;
+                cx += 106f;
 
                 // Daily Workout automatic routine checkbox
                 bool daily = phys.DailyWorkoutEnabled;
