@@ -1,5 +1,7 @@
 # Kaan's RimWorld Mod Collection (1.6 & 1.7)
 
+> **Official Steam Workshop Collection:** [Kaan's RimWorld Collection (#3851983571)](https://steamcommunity.com/sharedfiles/filedetails/?id=3851983571)
+
 A cohesive trilogy of RimWorld **1.6 & 1.7** character progression, fitness, and martial arts mods—each designed to work **100% standalone** (Harmony only, zero DLC required, safe to add mid-save) while automatically unlocking deep cross-mod synergies when installed together!
 
 ---
@@ -16,11 +18,13 @@ A full living strength & physique simulation for RimWorld:
 - **Racial & Mod BodySize Scaling:** Automatically adapts to custom races and size mods (e.g., *Big & Small*, Giants, Gnomes) and syncs bare body weight to the Info Panel `Mass` stat.
 - **25 Custom-Animated Stations across 4 Tech Eras:** Day-1 Calisthenics Spot, Tribal Strongman (Atlas Stone, Log Press, Timber Pull-Up, Burlap Sandbag), Industrial & Modern Gym machines, plus Spacer High-G Gravity Chamber & Cryo-Recovery Pod.
 - **Spotters, PR Leaderboards & Lifting Meets:** 19 individual machine 1RM leaderboards, native `Workout` schedule assignment, sports nutrition, 6 anabolic steroids with hormonal strain & PCT.
-- **Built-In Integrations:** Zero-dependency **RimHUD** widgets & tooltips + official **RimTalk** AI dialogue integration (`10` custom Scriban pawn variables + automatic dialogue physique awareness).
+- **Built-In Integrations:** Zero-dependency **RimHUD** widgets & tooltips, official **RimTalk** AI dialogue integration (`10` custom Scriban pawn variables + automatic dialogue physique awareness), and **Hospitality** commercial Gym Pass silver fees paid by visiting guests.
 
 ---
 
 ### 2. [Kaan's Living Traits](./KaansLivingTraits) (`kaan.livingtraits`)
+> Steam Workshop: [Kaan's Living Traits (#3851466864)](https://steamcommunity.com/sharedfiles/filedetails/?id=3851466864)
+
 ![Kaan's Living Traits Cover](./KaansLivingTraits/About/Preview.png)
 
 A zero-texture, pure-mechanics character growth & trait expansion mod:
@@ -32,6 +36,8 @@ A zero-texture, pure-mechanics character growth & trait expansion mod:
 ---
 
 ### 3. [Kaan's Martial Arts](./KaansMartialArts) (`kaan.martialarts`)
+> Steam Workshop: [Kaan's Martial Arts (#3852062231)](https://steamcommunity.com/sharedfiles/filedetails/?id=3852062231)
+
 ![Kaan's Martial Arts Cover](./KaansMartialArts/About/Preview.png)
 
 Deep real-world & legendary martial arts disciplines with procedural multi-limb combat choreography:
