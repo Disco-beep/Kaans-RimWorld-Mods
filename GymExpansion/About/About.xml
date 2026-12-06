@@ -18,6 +18,8 @@
   <loadAfter>
     <li>brrainz.harmony</li>
     <li>Jaxe.RimHUD</li>
+    <li>Orion.Hospitality</li>
+    <li>zal.hospitality</li>
     <li>Ludeon.RimWorld</li>
     <li>Ludeon.RimWorld.Royalty</li>
     <li>Ludeon.RimWorld.Ideology</li>

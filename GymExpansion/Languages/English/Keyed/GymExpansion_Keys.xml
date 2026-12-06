@@ -21,6 +21,10 @@
   <GymExp_SettingPrisonerGymDesc>Allows prisoners to autonomously work out on Calisthenics Spots and gym stations placed inside their cell or prison yard (compatible with Prison Expanded).</GymExp_SettingPrisonerGymDesc>
   <GymExp_SettingRimTalk>Enable RimTalk AI Dialogue Integration</GymExp_SettingRimTalk>
   <GymExp_SettingRimTalkDesc>Automatically shares each pawn's height, weight, physique archetype, muscle mass, body fat, active cycles, and lifting PRs with RimTalk so colonists are aware of each other's builds during conversations.</GymExp_SettingRimTalkDesc>
+  <GymExp_SettingGuestGym>Enable Hospitality Guest Gym Passes (Silver Income)</GymExp_SettingGuestGym>
+  <GymExp_SettingGuestGymDesc>Allows visiting guests (Hospitality and friendly faction visitors) to work out and recover in your gym and pay a daily silver Gym Pass fee scaled by station era and gym room impressiveness.</GymExp_SettingGuestGymDesc>
+  <GymExp_SettingGuestFee>Base Guest Gym Pass Fee: {0} silver (0 = Free)</GymExp_SettingGuestFee>
+  <GymExp_GuestPaidMote>+{0} SILVER (GYM PASS)</GymExp_GuestPaidMote>
   <GymExp_SettingReset>Reset to Defaults</GymExp_SettingReset>
 
   <!-- v1.1 Gravity Chamber Gizmo -->

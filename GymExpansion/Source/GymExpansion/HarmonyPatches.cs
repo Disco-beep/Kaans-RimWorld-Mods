@@ -20,7 +20,9 @@ namespace GymExpansion
             RimHudCompat.TryPatchRimHud(new Harmony("kaan.gymexpansion.rimhud"));
             RimTalkCompat.TryRegister();
             LongEventHandler.ExecuteWhenFinished(RimTalkCompat.TryRegister);
-            Log.Message("[Gym Expansion] Initialized v1.2.0 Eras of Iron: dynamic physique (racial BodySize & Info Panel Mass sync), 25 animated stations, PR tracker, spotters, schedule workout, steroid systems, RimHUD & RimTalk integration.");
+            HospitalityCompat.Initialize();
+            LongEventHandler.ExecuteWhenFinished(HospitalityCompat.Initialize);
+            Log.Message("[Gym Expansion] Initialized v1.2.0 Eras of Iron: dynamic physique (racial BodySize & Info Panel Mass sync), 25 animated stations, PR tracker, spotters, schedule workout, steroid systems, RimHUD, RimTalk & Hospitality Gym Pass integration.");
         }
 
         private static void ApplyHarmonyPatchesSafely(Harmony harmony)

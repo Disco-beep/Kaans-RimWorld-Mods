@@ -15,6 +15,8 @@ namespace GymExpansion
         public bool showInspectSummary = true;
         public bool allowPrisonerGymUse = true;
         public bool enableRimTalkIntegration = true;
+        public bool allowGuestGymUse = true;
+        public float guestGymPassFee = 10f;
 
         public override void ExposeData()
         {
@@ -29,6 +31,8 @@ namespace GymExpansion
             Scribe_Values.Look(ref showInspectSummary, "showInspectSummary", true);
             Scribe_Values.Look(ref allowPrisonerGymUse, "allowPrisonerGymUse", true);
             Scribe_Values.Look(ref enableRimTalkIntegration, "enableRimTalkIntegration", true);
+            Scribe_Values.Look(ref allowGuestGymUse, "allowGuestGymUse", true);
+            Scribe_Values.Look(ref guestGymPassFee, "guestGymPassFee", 10f);
         }
     }
 
@@ -103,6 +107,17 @@ namespace GymExpansion
                 ref Settings.enableRimTalkIntegration,
                 "GymExp_SettingRimTalkDesc".Translate());
 
+            listing.CheckboxLabeled(
+                "GymExp_SettingGuestGym".Translate(),
+                ref Settings.allowGuestGymUse,
+                "GymExp_SettingGuestGymDesc".Translate());
+
+            if (Settings.allowGuestGymUse)
+            {
+                listing.Label("GymExp_SettingGuestFee".Translate(Mathf.RoundToInt(Settings.guestGymPassFee)));
+                Settings.guestGymPassFee = Mathf.Round(listing.Slider(Settings.guestGymPassFee, 0f, 50f));
+            }
+
             listing.Gap(12f);
             if (listing.ButtonText("GymExp_SettingReset".Translate()))
             {
@@ -116,6 +131,8 @@ namespace GymExpansion
                 Settings.showInspectSummary = true;
                 Settings.allowPrisonerGymUse = true;
                 Settings.enableRimTalkIntegration = true;
+                Settings.allowGuestGymUse = true;
+                Settings.guestGymPassFee = 10f;
             }
 
             listing.End();

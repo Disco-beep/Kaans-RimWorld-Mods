@@ -17,6 +17,10 @@ namespace GymExpansion
                 if (phys.IsGymRat) chance *= 1.85f;
                 if (phys.DailyWorkoutEnabled) chance *= 1.45f;
             }
+            if (HospitalityCompat.IsVisitingGuest(pawn) && (GymExpansionMod.Settings?.allowGuestGymUse ?? true))
+            {
+                chance *= 1.40f;
+            }
             return chance;
         }
 
@@ -31,6 +35,11 @@ namespace GymExpansion
             if (eq == null) return false;
             if (eq.Props.workoutType == GymWorkoutType.Scale) return false;
             if (!eq.IsUsableNow(out _)) return false;
+
+            if (HospitalityCompat.IsVisitingGuest(pawn) && !HospitalityCompat.CanGuestUseAndAfford(pawn, eq, t))
+            {
+                return false;
+            }
 
             // Recovery stations (Ice Bath / Sauna / Cryo-Recovery Pod) are usable even when sore or tired!
             if (eq.Props.workoutType == GymWorkoutType.Recovery)
@@ -107,8 +116,10 @@ namespace GymExpansion
                 }
             };
 
+            int workoutTicksSpent = 0;
             workout.tickIntervalAction = delegate(int delta)
             {
+                workoutTicksSpent += delta;
                 CompGymEquipment eq = Equipment;
                 CompPhysique phys = pawn.GetComp<CompPhysique>();
                 Building bldg = TargetThingA as Building;
@@ -200,6 +211,10 @@ namespace GymExpansion
                 {
                     JoyUtility.TryGainRecRoomThought(pawn);
                 }
+                if (eq != null)
+                {
+                    HospitalityCompat.TryChargeGuestGymFee(pawn, TargetThingA, eq, workoutTicksSpent);
+                }
             });
 
             yield return workout;
@@ -243,8 +258,10 @@ namespace GymExpansion
                 }
             };
 
+            int recoverTicksSpent = 0;
             recover.tickIntervalAction = delegate(int delta)
             {
+                recoverTicksSpent += delta;
                 CompGymEquipment eq = Equipment;
                 Building bldg = TargetThingA as Building;
                 if (eq == null) return;
@@ -290,6 +307,10 @@ namespace GymExpansion
                     phys.RegisterRecoveryCompleted(eq.Props.animKind);
                 }
                 RoomRoleWorker_Gym.TryGiveImpressiveGymThought(pawn, TargetThingA?.GetRoom());
+                if (eq != null)
+                {
+                    HospitalityCompat.TryChargeGuestGymFee(pawn, TargetThingA, eq, recoverTicksSpent);
+                }
             });
 
             yield return recover;
