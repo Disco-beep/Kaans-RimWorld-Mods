@@ -142,6 +142,9 @@ namespace KaansMartialArts
             spar.handlingFacing = true;
             spar.WithProgressBarToilDelay(TargetIndex.A);
 
+            bool hadPartner = false;
+            int ticksAloneAfterPartner = 0;
+
             spar.initAction = () => Station?.RegisterFighter(pawn);
             spar.tickIntervalAction = delegate(int delta)
             {
@@ -151,7 +154,31 @@ namespace KaansMartialArts
                 compSt.RegisterFighter(pawn);
 
                 Pawn partner = compSt.FighterA == pawn ? compSt.FighterB : compSt.FighterA;
-                bool hasPartner = partner != null && partner != pawn;
+                bool hasPartner = partner != null && partner != pawn && partner.Spawned && !partner.Dead && !partner.Downed;
+                if (hasPartner)
+                {
+                    hadPartner = true;
+                    ticksAloneAfterPartner = 0;
+                }
+                else if (hadPartner)
+                {
+                    // Partner left the ring (drafted / finished / hungry) -> gracefully wrap up round in 1.5s!
+                    ticksAloneAfterPartner += delta;
+                    if (ticksAloneAfterPartner >= 90)
+                    {
+                        ReadyForNextToil();
+                        return;
+                    }
+                }
+
+                // Safety abort only on genuine emergency hunger/exhaustion
+                if ((pawn.needs?.food != null && pawn.needs.food.CurLevelPercentage < 0.12f) ||
+                    (pawn.needs?.rest != null && pawn.needs.rest.CurLevelPercentage < 0.12f))
+                {
+                    ReadyForNextToil();
+                    return;
+                }
+
                 float partnerBonus = hasPartner ? 1.38f : 0.85f; // Live 2-pawn sparring trains faster than solo drills!
                 if (hasPartner)
                 {
@@ -173,7 +200,8 @@ namespace KaansMartialArts
 
                 if (pawn.needs?.joy != null)
                 {
-                    JoyTickFullJoyAction fullAct = job.playerForced ? JoyTickFullJoyAction.None : JoyTickFullJoyAction.EndJob;
+                    // Never abandon an active 2-pawn sparring partner just because Joy hit 100%!
+                    JoyTickFullJoyAction fullAct = (job.playerForced || hasPartner) ? JoyTickFullJoyAction.None : JoyTickFullJoyAction.EndJob;
                     JoyUtility.JoyTickCheckEnd(pawn, delta, fullAct, compSt.Props.joyGainFactor * (hasPartner ? 1.25f : 1f));
                 }
             };
