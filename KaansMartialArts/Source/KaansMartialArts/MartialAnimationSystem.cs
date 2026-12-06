@@ -397,6 +397,7 @@ namespace KaansMartialArts
 
             bldg = pawn.jobs.curJob.targetA.Thing as Building;
             if (bldg == null || !bldg.Spawned) return false;
+            if (pawn.pather != null && pawn.pather.MovingNow) return false;
             if (pawn.Position.DistanceToSquared(bldg.Position) > 12) return false;
 
             st = bldg.TryGetComp<CompDojoStation>();
@@ -593,6 +594,16 @@ namespace KaansMartialArts
 
             if (isSpar)
             {
+                if (!st.HasTwoFighters)
+                {
+                    // Solo warm-up bounce in center of ring while waiting for a sparring partner (no punching ghosts!)
+                    rotOverride = Rot4.South;
+                    float swayX = Mathf.Sin(t * 2.6f) * 0.14f;
+                    float hopZ  = Mathf.Abs(Mathf.Sin(t * 6.5f)) * 0.045f;
+                    drawLoc = OffsetPos(bldg, swayX, hopZ, y);
+                    return;
+                }
+
                 bool isRight = st.IsSlotB(pawn);
                 float spread = bldg.def.size.x >= 4 ? 0.92f : (bldg.def.size.x == 3 ? 0.76f : 0.56f);
                 float cycle = (t * 0.90f) % 2f;
@@ -1136,6 +1147,19 @@ namespace KaansMartialArts
 
         private static void DrawStyleSpecificSparring(Pawn pawn, CompMartialArts comp, CompDojoStation st, Vector3 drawLoc, float handY, float sz, bool brass, float t)
         {
+            Material fistMat  = GetFistMat(pawn);
+            Material palmMat  = GetPalmMat(pawn);
+            Material elbowMat = GetElbowMat(pawn);
+
+            // Solo warm-up guard in center of ring while waiting for a partner (ZERO empty-air impact sparks!)
+            if (!st.HasTwoFighters)
+            {
+                float bob = Mathf.Sin(t * 6.5f) * 0.03f;
+                DrawFist(new Vector3(drawLoc.x - 0.19f, handY, drawLoc.z - 0.14f + bob), sz * 0.94f, fistMat, brass);
+                DrawFist(new Vector3(drawLoc.x + 0.19f, handY, drawLoc.z - 0.14f - bob), sz * 0.94f, fistMat, brass);
+                return;
+            }
+
             bool isRight = st.IsSlotB(pawn);
             float dirX = isRight ? -1f : 1f;
             float fwdDeg = isRight ? -90f : 90f;
@@ -1148,9 +1172,6 @@ namespace KaansMartialArts
 
             MartialStyle style = comp != null ? comp.ActiveStyle : MartialStyle.Boxing;
             Color styleCol = MartialTechniqueCatalog.GetStyleColor(style);
-            Material fistMat  = GetFistMat(pawn);
-            Material palmMat  = GetPalmMat(pawn);
-            Material elbowMat = GetElbowMat(pawn);
 
             float guardBob = Mathf.Sin(t * 9f) * 0.03f;
             float blockTight = defending ? 0.06f : 0f;
@@ -1435,6 +1456,12 @@ namespace KaansMartialArts
             float t = GetAnimTime(isSpar ? bldg.thingIDNumber : pawn.thingIDNumber);
             if (isSpar)
             {
+                if (!st.HasTwoFighters)
+                {
+                    angle = Mathf.Sin(t * 2.6f) * 6f;
+                    return true;
+                }
+
                 bool isRight = st.IsSlotB(pawn);
                 float cycle = (t * 0.90f) % 2f;
                 float aAttack = cycle < 0.70f ? Mathf.Sin((cycle / 0.70f) * Mathf.PI) : 0f;

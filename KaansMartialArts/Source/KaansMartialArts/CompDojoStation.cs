@@ -68,11 +68,19 @@ namespace KaansMartialArts
 
         public CompProperties_DojoStation Props => (CompProperties_DojoStation)props;
 
+        private bool IsValidStationFighter(Pawn p)
+        {
+            if (p == null || !p.Spawned || p.Dead || p.Downed) return false;
+            if (p.CurJob == null || p.CurJob.targetA.Thing != parent) return false;
+            JobDef jd = p.CurJobDef;
+            return jd == MartialArtsDefOf.MA_LiveSpar || jd == MartialArtsDefOf.MA_DojoTrain;
+        }
+
         public Pawn FighterA
         {
             get
             {
-                if (fighterA != null && (!fighterA.Spawned || fighterA.Dead || fighterA.CurJob == null || fighterA.CurJob.targetA.Thing != parent))
+                if (fighterA != null && !IsValidStationFighter(fighterA))
                     fighterA = null;
                 return fighterA;
             }
@@ -83,7 +91,7 @@ namespace KaansMartialArts
         {
             get
             {
-                if (fighterB != null && (!fighterB.Spawned || fighterB.Dead || fighterB.CurJob == null || fighterB.CurJob.targetA.Thing != parent))
+                if (fighterB != null && !IsValidStationFighter(fighterB))
                     fighterB = null;
                 return fighterB;
             }
@@ -91,7 +99,27 @@ namespace KaansMartialArts
         }
 
         public bool HasActiveUser => FighterA != null || FighterB != null;
+        public bool HasTwoFighters =>
+            FighterA != null && FighterB != null && FighterA != FighterB &&
+            FighterA.pather?.MovingNow != true && FighterB.pather?.MovingNow != true &&
+            FighterA.Position.DistanceToSquared(parent.Position) <= 16 &&
+            FighterB.Position.DistanceToSquared(parent.Position) <= 16;
         public bool HasOpenSparSlot => Props.isSparringArena && (FighterA == null || FighterB == null);
+
+        public IntVec3 GetAvailableSparCell(Pawn forPawn)
+        {
+            IntVec3 cellA = GetSparStandCell(false);
+            IntVec3 cellB = GetSparStandCell(true);
+
+            // If Slot A already has a fighter or its cell is already reserved by an incoming fighter, take Slot B!
+            bool aTaken = (FighterA != null && FighterA != forPawn) ||
+                          (forPawn?.Map != null && cellA.IsValid && !forPawn.CanReserve(cellA));
+            if (!aTaken && cellA.IsValid && forPawn != null && forPawn.CanReserveAndReach(cellA, PathEndMode.OnCell, Danger.Some))
+                return cellA;
+            if (cellB.IsValid && forPawn != null && forPawn.CanReserveAndReach(cellB, PathEndMode.OnCell, Danger.Some))
+                return cellB;
+            return IntVec3.Invalid;
+        }
 
         public void RegisterFighter(Pawn p)
         {
@@ -139,37 +167,30 @@ namespace KaansMartialArts
             if (Props.isSparringArena)
             {
                 Pawn partner = FighterA ?? FighterB;
-                if (partner != null && partner != selPawn && HasOpenSparSlot)
+                IntVec3 standCell = GetAvailableSparCell(selPawn);
+                if (partner != null && partner != selPawn && HasOpenSparSlot && standCell.IsValid)
                 {
-                    IntVec3 standCell = GetSparStandCell(FighterA != null);
-                    if (selPawn.CanReserveAndReach(standCell, PathEndMode.OnCell, Danger.Some))
-                    {
-                        yield return new FloatMenuOption(
-                            "MA_OrderSparWith".Translate(partner.LabelShortCap, parent.LabelShort),
-                            () =>
-                            {
-                                Job j = JobMaker.MakeJob(MartialArtsDefOf.MA_LiveSpar, parent, standCell);
-                                j.playerForced = true;
-                                selPawn.jobs.TryTakeOrderedJob(j, JobTag.Misc);
-                            });
-                    }
+                    yield return new FloatMenuOption(
+                        "MA_OrderSparWith".Translate(partner.LabelShortCap, parent.LabelShort),
+                        () =>
+                        {
+                            Job j = JobMaker.MakeJob(MartialArtsDefOf.MA_LiveSpar, parent, standCell);
+                            j.playerForced = true;
+                            selPawn.jobs.TryTakeOrderedJob(j, JobTag.Misc);
+                        });
                     yield break;
                 }
 
-                if (HasOpenSparSlot)
+                if (HasOpenSparSlot && standCell.IsValid)
                 {
-                    IntVec3 standCell = GetSparStandCell(false);
-                    if (selPawn.CanReserveAndReach(standCell, PathEndMode.OnCell, Danger.Some))
-                    {
-                        yield return new FloatMenuOption(
-                            "MA_OrderPracticeArena".Translate(parent.LabelShort),
-                            () =>
-                            {
-                                Job j = JobMaker.MakeJob(MartialArtsDefOf.MA_LiveSpar, parent, standCell);
-                                j.playerForced = true;
-                                selPawn.jobs.TryTakeOrderedJob(j, JobTag.Misc);
-                            });
-                    }
+                    yield return new FloatMenuOption(
+                        "MA_OrderPracticeArena".Translate(parent.LabelShort),
+                        () =>
+                        {
+                            Job j = JobMaker.MakeJob(MartialArtsDefOf.MA_LiveSpar, parent, standCell);
+                            j.playerForced = true;
+                            selPawn.jobs.TryTakeOrderedJob(j, JobTag.Misc);
+                        });
                 }
             }
             else

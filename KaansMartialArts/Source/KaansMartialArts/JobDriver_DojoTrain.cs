@@ -42,9 +42,8 @@ namespace KaansMartialArts
                 CompDojoStation st = b.TryGetComp<CompDojoStation>();
                 if (st == null || !st.Props.isSparringArena || !st.HasOpenSparSlot) continue;
 
-                bool isSecond = st.FighterA != null;
-                IntVec3 stand = st.GetSparStandCell(isSecond);
-                if (!stand.IsValid || !pawn.CanReserveAndReach(stand, PathEndMode.OnCell, Danger.None)) continue;
+                IntVec3 stand = st.GetAvailableSparCell(pawn);
+                if (!stand.IsValid) continue;
 
                 if (st.HasActiveUser && st.FighterA != pawn && st.FighterB != pawn)
                 {
@@ -57,7 +56,8 @@ namespace KaansMartialArts
             Building chosen = bestPartnerArena ?? bestEmptyArena;
             if (chosen == null) return null;
             CompDojoStation cst = chosen.TryGetComp<CompDojoStation>();
-            IntVec3 cell = cst.GetSparStandCell(cst.FighterA != null);
+            IntVec3 cell = cst.GetAvailableSparCell(pawn);
+            if (!cell.IsValid) return null;
             return JobMaker.MakeJob(MartialArtsDefOf.MA_LiveSpar, chosen, cell);
         }
     }
@@ -143,6 +143,7 @@ namespace KaansMartialArts
             spar.WithProgressBarToilDelay(TargetIndex.A);
 
             bool hadPartner = false;
+            bool syncedRound = false;
             int ticksAloneAfterPartner = 0;
 
             spar.initAction = () => Station?.RegisterFighter(pawn);
@@ -154,17 +155,25 @@ namespace KaansMartialArts
                 compSt.RegisterFighter(pawn);
 
                 Pawn partner = compSt.FighterA == pawn ? compSt.FighterB : compSt.FighterA;
-                bool hasPartner = partner != null && partner != pawn && partner.Spawned && !partner.Dead && !partner.Downed;
+                bool hasPartner = compSt.HasTwoFighters && partner != null && partner != pawn;
                 if (hasPartner)
                 {
+                    if (!syncedRound)
+                    {
+                        // Synchronize round timer when 2nd fighter enters so Fighter A never leaves mid-round!
+                        syncedRound = true;
+                        int targetRemaining = Mathf.Max(1400, dur - 200);
+                        if (ticksLeftThisToil < targetRemaining)
+                            ticksLeftThisToil = targetRemaining;
+                    }
                     hadPartner = true;
                     ticksAloneAfterPartner = 0;
                 }
                 else if (hadPartner)
                 {
-                    // Partner left the ring (drafted / finished / hungry) -> gracefully wrap up round in 1.5s!
+                    // Partner left the ring -> cleanly bow out within 1 second (never punch empty air!)
                     ticksAloneAfterPartner += delta;
-                    if (ticksAloneAfterPartner >= 90)
+                    if (ticksAloneAfterPartner >= 60)
                     {
                         ReadyForNextToil();
                         return;
