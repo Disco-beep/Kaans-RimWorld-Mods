@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <GeneDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>GymExp_Gene_MyostatinDeficiency</defName>
+    <label>myostatin deficiency</label>
+    <description>Carriers of this gene produce far less myostatin, removing normal biological brakes on skeletal muscle growth. They build muscle +35% faster and boast an extraordinary natural muscle ceiling.</description>
+    <iconPath>UI/Icons/Gym/Gene_Myostatin</iconPath>
+    <displayCategory>Miscellaneous</displayCategory>
+    <displayOrderInCategory>420</displayOrderInCategory>
+    <biostatCpx>2</biostatCpx>
+    <biostatMet>-2</biostatMet>
+    <statOffsets>
+      <MeleeDamageFactor>0.15</MeleeDamageFactor>
+    </statOffsets>
+  </GeneDef>
+
+  <GeneDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>GymExp_Gene_GiantStature</defName>
+    <label>giant stature</label>
+    <description>Carriers of this gene grow roughly 24 cm taller than baseline humans, granting impressive reach, carrying leverage, and commanding presence on the map.</description>
+    <iconPath>UI/Icons/Gym/Gene_GiantStature</iconPath>
+    <displayCategory>Miscellaneous</displayCategory>
+    <displayOrderInCategory>421</displayOrderInCategory>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>-1</biostatMet>
+    <exclusionTags>
+      <li>GymExp_Stature</li>
+    </exclusionTags>
+  </GeneDef>
+
+  <GeneDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>GymExp_Gene_CompactStature</defName>
+    <label>compact stature</label>
+    <description>Carriers of this gene are roughly 20 cm shorter than baseline humans, making them agile, harder to hit in melee, and more food-efficient.</description>
+    <iconPath>UI/Icons/Gym/Gene_CompactStature</iconPath>
+    <displayCategory>Miscellaneous</displayCategory>
+    <displayOrderInCategory>422</displayOrderInCategory>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>1</biostatMet>
+    <exclusionTags>
+      <li>GymExp_Stature</li>
+    </exclusionTags>
+    <statOffsets>
+      <MeleeDodgeChance>3.0</MeleeDodgeChance>
+    </statOffsets>
+  </GeneDef>
+
+  <GeneDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>GymExp_Gene_HyperMetabolism</defName>
+    <label>hyper-metabolism</label>
+    <description>Carriers burn excess adipose tissue 55% faster and strongly resist fat accumulation, effortlessly maintaining razor-sharp Shredded Athlete physiques.</description>
+    <iconPath>UI/Icons/Gym/Gene_HyperMetabolism</iconPath>
+    <displayCategory>Miscellaneous</displayCategory>
+    <displayOrderInCategory>423</displayOrderInCategory>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>-1</biostatMet>
+    <statOffsets>
+      <MoveSpeed>0.18</MoveSpeed>
+    </statOffsets>
+  </GeneDef>
+
+</Defs>

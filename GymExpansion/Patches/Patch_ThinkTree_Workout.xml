@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- Inject Scheduled Workout into Colonist ThinkTree (MainColonistBehaviorCore) -->
+  <Operation Class="PatchOperationInsert">
+    <xpath>/Defs/ThinkTreeDef[defName="MainColonistBehaviorCore"]//li[@Class="JobGiver_Meditate"]</xpath>
+    <value>
+      <li Class="GymExpansion.JobGiver_ScheduledWorkout" />
+    </value>
+  </Operation>
+
+  <!-- Also inject into Prisoner ThinkTree (Humanlike) for prison yard compatibility -->
+  <Operation Class="PatchOperationInsert">
+    <xpath>/Defs/ThinkTreeDef[defName="Humanlike"]//li[@Class="JobGiver_Meditate"]</xpath>
+    <value>
+      <li Class="GymExpansion.JobGiver_ScheduledWorkout" />
+    </value>
+  </Operation>
+
+</Patch>

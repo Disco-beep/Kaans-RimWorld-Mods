@@ -1,0 +1,451 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ====================================================================== -->
+  <!-- TIER 0: DAY-1 ZERO-COST CALISTHENICS SPOT (WORKS IN TRIBAL & PRISONS!) -->
+  <!-- ====================================================================== -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>GymExp_CalisthenicsSpot</defName>
+    <label>calisthenics spot</label>
+    <description>A simple designated floor space for zero-equipment bodyweight training. Colonists and prisoners rotate through push-ups, sit-ups, bodyweight squats, and shadowboxing—building functional conditioning and burning fat from Day 1 with zero materials or electricity.\n\n[Bodyweight / Day-1] Zero build cost, no research needed; ideal for early colonies, Naked Brutality, and prison yards.</description>
+    <graphicData>
+      <texPath>Things/Building/Gym/CalisthenicsSpot</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1, 1)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>Standable</passability>
+    <pathCost>0</pathCost>
+    <fillPercent>0</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>false</useHitPoints>
+    <scatterableOnMapGen>false</scatterableOnMapGen>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0, 0, 0)</interactionCellOffset>
+    <socialPropernessMatters>false</socialPropernessMatters>
+    <statBases>
+      <WorkToBuild>0</WorkToBuild>
+      <JoyGainFactor>0.90</JoyGainFactor>
+    </statBases>
+    <building>
+      <sowTag>SupportPlantsOnly</sowTag>
+      <canPlaceOverImpassablePlant>false</canPlaceOverImpassablePlant>
+      <ai_chillDestination>false</ai_chillDestination>
+      <artificialForMeditationPurposes>false</artificialForMeditationPurposes>
+      <joyKind>GymExp_Fitness</joyKind>
+    </building>
+    <comps>
+      <li Class="GymExpansion.CompProperties_GymEquipment">
+        <workoutType>Hybrid</workoutType>
+        <animKind>CalisthenicsSpot</animKind>
+        <exerciseCategory>Bodyweight</exerciseCategory>
+        <targetMuscles>Full Body &amp; Endurance</targetMuscles>
+        <muscleGainPerDay>0.95</muscleGainPerDay>
+        <fatBurnPerDay>1.75</fatBurnPerDay>
+        <meleeXpPerTick>0.025</meleeXpPerTick>
+        <joyGainFactor>0.90</joyGainFactor>
+        <workoutDurationTicks>2000</workoutDurationTicks>
+      </li>
+    </comps>
+    <designationCategory>GymExp_BuildTab</designationCategory>
+    <drawerType>MapMeshAndRealTime</drawerType>
+  </ThingDef>
+
+  <!-- ====================================================================== -->
+  <!-- TIER 1: NEOLITHIC / TRIBAL STRONGMAN STATIONS (0 ELECTRICITY)          -->
+  <!-- ====================================================================== -->
+
+  <!-- 1. Atlas Stone Pedestal (1x1, Compound Strongman) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>GymExp_AtlasStone</defName>
+    <label>atlas stone pedestal</label>
+    <thingClass>GymExpansion.Building_GymEquipment</thingClass>
+    <description>A carved stone pedestal braced with lashed timber holding a massive rough-hewn lifting boulder. Hoisting an Atlas stone demands raw full-body pulling strength, thick back musculature, and grit—no electricity or forged steel required.\n\n[Tribal Compound] Strong natural muscle growth and melee power for Neolithic colonies.</description>
+    <graphicData>
+      <texPath>Things/Building/Gym/AtlasStone</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1.72, 1.72)</drawSize>
+      <shadowData>
+        <volume>(0.85, 0.6, 0.85)</volume>
+      </shadowData>
+    </graphicData>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.48</fillPercent>
+    <rotatable>true</rotatable>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0, 0, -1)</interactionCellOffset>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <thingCategories>
+      <li>BuildingsJoy</li>
+    </thingCategories>
+    <researchPrerequisites>
+      <li>GymExp_Res_TribalStrongman</li>
+    </researchPrerequisites>
+    <statBases>
+      <MaxHitPoints>220</MaxHitPoints>
+      <WorkToBuild>1400</WorkToBuild>
+      <Mass>65</Mass>
+      <Flammability>0.2</Flammability>
+      <Beauty>2</Beauty>
+      <JoyGainFactor>1.00</JoyGainFactor>
+    </statBases>
+    <stuffCategories>
+      <li>Stony</li>
+    </stuffCategories>
+    <costStuffCount>55</costStuffCount>
+    <costList>
+      <WoodLog>25</WoodLog>
+    </costList>
+    <building>
+      <joyKind>GymExp_Fitness</joyKind>
+      <paintable>true</paintable>
+    </building>
+    <comps>
+      <li Class="GymExpansion.CompProperties_GymEquipment">
+        <workoutType>Compound</workoutType>
+        <animKind>AtlasStone</animKind>
+        <exerciseCategory>Tribal Strongman</exerciseCategory>
+        <targetMuscles>Posterior Chain, Core &amp; Grip</targetMuscles>
+        <muscleGainPerDay>1.70</muscleGainPerDay>
+        <fatBurnPerDay>0.95</fatBurnPerDay>
+        <meleeXpPerTick>0.042</meleeXpPerTick>
+        <joyGainFactor>1.00</joyGainFactor>
+        <workoutDurationTicks>2350</workoutDurationTicks>
+        <activeTexPath>Things/Building/Gym/AtlasStone_Active</activeTexPath>
+      </li>
+    </comps>
+    <designationCategory>GymExp_BuildTab</designationCategory>
+    <drawerType>RealtimeOnly</drawerType>
+  </ThingDef>
+
+  <!-- 2. Wooden Log Press (2x1, Compound Strongman) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>GymExp_LogPress</defName>
+    <label>wooden log press</label>
+    <thingClass>GymExpansion.Building_GymEquipment</thingClass>
+    <description>A heavy stripped hardwood trunk with hand-carved grip notches and hemp rope bindings resting on two wooden cradles. Cleaning and pressing the log overhead builds boulder shoulders, triceps, and explosive upper-body drive.\n\n[Tribal Compound] Overhead pressing power without steel or electricity.</description>
+    <graphicData>
+      <texPath>Things/Building/Gym/LogPress</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2.85, 1.65)</drawSize>
+      <shadowData>
+        <volume>(1.6, 0.5, 0.7)</volume>
+      </shadowData>
+    </graphicData>
+    <size>(2, 1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>48</pathCost>
+    <fillPercent>0.42</fillPercent>
+    <rotatable>true</rotatable>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0, 0, -1)</interactionCellOffset>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <thingCategories>
+      <li>BuildingsJoy</li>
+    </thingCategories>
+    <researchPrerequisites>
+      <li>GymExp_Res_TribalStrongman</li>
+    </researchPrerequisites>
+    <statBases>
+      <MaxHitPoints>170</MaxHitPoints>
+      <WorkToBuild>1500</WorkToBuild>
+      <Mass>44</Mass>
+      <Flammability>0.9</Flammability>
+      <Beauty>1</Beauty>
+      <JoyGainFactor>1.00</JoyGainFactor>
+    </statBases>
+    <costList>
+      <WoodLog>95</WoodLog>
+    </costList>
+    <building>
+      <joyKind>GymExp_Fitness</joyKind>
+      <paintable>true</paintable>
+    </building>
+    <comps>
+      <li Class="GymExpansion.CompProperties_GymEquipment">
+        <workoutType>Compound</workoutType>
+        <animKind>LogPress</animKind>
+        <exerciseCategory>Tribal Strongman</exerciseCategory>
+        <targetMuscles>Shoulders, Chest &amp; Triceps</targetMuscles>
+        <muscleGainPerDay>1.60</muscleGainPerDay>
+        <fatBurnPerDay>1.05</fatBurnPerDay>
+        <meleeXpPerTick>0.038</meleeXpPerTick>
+        <joyGainFactor>1.00</joyGainFactor>
+        <workoutDurationTicks>2300</workoutDurationTicks>
+        <activeTexPath>Things/Building/Gym/LogPress_Active</activeTexPath>
+      </li>
+    </comps>
+    <designationCategory>GymExp_BuildTab</designationCategory>
+    <drawerType>RealtimeOnly</drawerType>
+  </ThingDef>
+
+  <!-- 3. Timber Pull-Up Frame (1x1, Tribal Hybrid) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>GymExp_TimberPullUp</defName>
+    <label>timber pull-up frame</label>
+    <description>Two stout timber posts lashed tightly with hemp rope to a smooth hardwood crossbar. Trains lats, biceps, grip strength, and lean bodyweight control in primitive settlements.\n\n[Tribal Hybrid] Builds lean athletic strength and records Pull-Up PRs.</description>
+    <graphicData>
+      <texPath>Things/Building/Gym/TimberPullUp</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1.75, 1.75)</drawSize>
+      <shadowData>
+        <volume>(0.8, 0.8, 0.5)</volume>
+      </shadowData>
+    </graphicData>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>40</pathCost>
+    <fillPercent>0.35</fillPercent>
+    <rotatable>true</rotatable>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0, 0, -1)</interactionCellOffset>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <thingCategories>
+      <li>BuildingsJoy</li>
+    </thingCategories>
+    <researchPrerequisites>
+      <li>GymExp_Res_TribalStrongman</li>
+    </researchPrerequisites>
+    <statBases>
+      <MaxHitPoints>130</MaxHitPoints>
+      <WorkToBuild>1000</WorkToBuild>
+      <Mass>24</Mass>
+      <Flammability>1.0</Flammability>
+      <Beauty>0</Beauty>
+      <JoyGainFactor>0.95</JoyGainFactor>
+    </statBases>
+    <costList>
+      <WoodLog>65</WoodLog>
+    </costList>
+    <building>
+      <joyKind>GymExp_Fitness</joyKind>
+      <paintable>true</paintable>
+    </building>
+    <comps>
+      <li Class="GymExpansion.CompProperties_GymEquipment">
+        <workoutType>Hybrid</workoutType>
+        <animKind>TimberPullUp</animKind>
+        <exerciseCategory>Tribal Bodyweight</exerciseCategory>
+        <targetMuscles>Lats, Biceps &amp; Grip</targetMuscles>
+        <muscleGainPerDay>1.20</muscleGainPerDay>
+        <fatBurnPerDay>1.40</fatBurnPerDay>
+        <meleeXpPerTick>0.028</meleeXpPerTick>
+        <joyGainFactor>0.95</joyGainFactor>
+        <workoutDurationTicks>2100</workoutDurationTicks>
+      </li>
+    </comps>
+    <designationCategory>GymExp_BuildTab</designationCategory>
+    <drawerType>MapMeshAndRealTime</drawerType>
+  </ThingDef>
+
+  <!-- 4. Burlap Sandbag (1x1, Tribal Cardio / Melee) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>GymExp_BurlapSandbag</defName>
+    <label>burlap sandbag</label>
+    <thingClass>GymExpansion.Building_GymEquipment</thingClass>
+    <description>A stitched heavy burlap sack packed with sand and suspended from a rustic wooden frame. Sharpen tribal melee strikes, burn body fat, and condition fists without forged chains or leather.\n\n[Tribal Cardio / Melee] High fat burn, Melee XP, and Punch Force PRs.</description>
+    <graphicData>
+      <texPath>Things/Building/Gym/BurlapSandbag</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1.78, 1.78)</drawSize>
+      <shadowData>
+        <volume>(0.7, 0.7, 0.7)</volume>
+      </shadowData>
+    </graphicData>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>40</pathCost>
+    <fillPercent>0.38</fillPercent>
+    <rotatable>true</rotatable>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0, 0, -1)</interactionCellOffset>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <thingCategories>
+      <li>BuildingsJoy</li>
+    </thingCategories>
+    <researchPrerequisites>
+      <li>GymExp_Res_TribalStrongman</li>
+    </researchPrerequisites>
+    <statBases>
+      <MaxHitPoints>130</MaxHitPoints>
+      <WorkToBuild>1050</WorkToBuild>
+      <Mass>26</Mass>
+      <Flammability>1.0</Flammability>
+      <Beauty>0</Beauty>
+      <JoyGainFactor>0.95</JoyGainFactor>
+    </statBases>
+    <costList>
+      <WoodLog>45</WoodLog>
+      <Cloth>35</Cloth>
+    </costList>
+    <building>
+      <joyKind>GymExp_Fitness</joyKind>
+      <paintable>true</paintable>
+    </building>
+    <comps>
+      <li Class="GymExpansion.CompProperties_GymEquipment">
+        <workoutType>Cardio</workoutType>
+        <animKind>BurlapSandbag</animKind>
+        <exerciseCategory>Tribal Striking</exerciseCategory>
+        <targetMuscles>Striking, Shoulders &amp; Cardio</targetMuscles>
+        <muscleGainPerDay>0.85</muscleGainPerDay>
+        <fatBurnPerDay>2.15</fatBurnPerDay>
+        <meleeXpPerTick>0.088</meleeXpPerTick>
+        <joyGainFactor>0.95</joyGainFactor>
+        <workoutDurationTicks>2150</workoutDurationTicks>
+        <activeTexPath>Things/Building/Gym/BurlapSandbag_Active</activeTexPath>
+      </li>
+    </comps>
+    <designationCategory>GymExp_BuildTab</designationCategory>
+    <drawerType>RealtimeOnly</drawerType>
+  </ThingDef>
+
+  <!-- ====================================================================== -->
+  <!-- TIER 4: SPACER / GLITTERWORLD ATHLETIC ENGINEERING                     -->
+  <!-- ====================================================================== -->
+
+  <!-- 5. High-G Gravity Chamber (3x3, Spacer Elite Compound + Cardio) -->
+  <ThingDef ParentName="FurnitureWithQualityBase">
+    <defName>GymExp_GravityChamber</defName>
+    <label>high-G gravity chamber</label>
+    <description>A glitterworld octagonal plasteel training deck ringed by four directional grav-emitters. Generates intense localized multi-G compression fields while smart inertial dampeners shield tendons and joints—delivering unmatched muscle hypertrophy, cardiovascular conditioning, and melee power with zero soreness or injury risk.\n\n[Spacer Elite] Massive muscle &amp; fat-burn gains, 0% soreness/injury risk, tracks Gravity G-Force PRs (up to 12.0 G).</description>
+    <graphicData>
+      <texPath>Things/Building/Gym/GravityChamber</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(3.45, 3.45)</drawSize>
+      <shadowData>
+        <volume>(2.6, 0.5, 2.6)</volume>
+      </shadowData>
+    </graphicData>
+    <size>(3, 3)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>35</pathCost>
+    <fillPercent>0.30</fillPercent>
+    <rotatable>true</rotatable>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0, 0, 0)</interactionCellOffset>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <researchPrerequisites>
+      <li>GymExp_Res_SpacerFitness</li>
+    </researchPrerequisites>
+    <statBases>
+      <MaxHitPoints>420</MaxHitPoints>
+      <WorkToBuild>6500</WorkToBuild>
+      <Mass>140</Mass>
+      <Flammability>0.05</Flammability>
+      <Beauty>14</Beauty>
+      <JoyGainFactor>1.45</JoyGainFactor>
+    </statBases>
+    <costList>
+      <Plasteel>110</Plasteel>
+      <Steel>120</Steel>
+      <ComponentIndustrial>6</ComponentIndustrial>
+      <ComponentSpacer>3</ComponentSpacer>
+    </costList>
+    <building>
+      <joyKind>GymExp_Fitness</joyKind>
+      <paintable>true</paintable>
+    </building>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>600</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Glower">
+        <glowRadius>5</glowRadius>
+        <glowColor>(86, 218, 255, 0)</glowColor>
+      </li>
+      <li Class="GymExpansion.CompProperties_GymEquipment">
+        <workoutType>Compound</workoutType>
+        <animKind>GravityChamber</animKind>
+        <exerciseCategory>Spacer High-G</exerciseCategory>
+        <targetMuscles>Total Body High-G Adaptation</targetMuscles>
+        <muscleGainPerDay>3.25</muscleGainPerDay>
+        <fatBurnPerDay>2.45</fatBurnPerDay>
+        <meleeXpPerTick>0.080</meleeXpPerTick>
+        <joyGainFactor>1.45</joyGainFactor>
+        <requiresPower>true</requiresPower>
+        <workoutDurationTicks>2400</workoutDurationTicks>
+      </li>
+    </comps>
+    <designationCategory>GymExp_BuildTab</designationCategory>
+    <drawerType>MapMeshAndRealTime</drawerType>
+  </ThingDef>
+
+  <!-- 6. Cryo-Recovery Pod (1x2, Spacer Ultimate Recovery) -->
+  <ThingDef ParentName="FurnitureWithQualityBase">
+    <defName>GymExp_CryoRecoveryPod</defName>
+    <label>cryo-recovery pod</label>
+    <description>A sleek glitterworld sub-zero recovery capsule lined with nanite-infused cryo-mist emitters. Instantly eliminates both Muscle Soreness and severe Muscle Strain, restores deep fatigue, and imparts Cryo-Cellular Regeneration (+12% immunity gain, +25% injury healing, -28% pain).\n\n[Spacer Recovery] Instant strain &amp; DOMS cure, deep rest restore, and Cryo-Cellular Regeneration buff.</description>
+    <graphicData>
+      <texPath>Things/Building/Gym/CryoRecoveryPod</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1.78, 2.85)</drawSize>
+      <shadowData>
+        <volume>(0.9, 0.7, 1.8)</volume>
+      </shadowData>
+    </graphicData>
+    <size>(1, 2)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.55</fillPercent>
+    <rotatable>true</rotatable>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0, 0, 0)</interactionCellOffset>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <researchPrerequisites>
+      <li>GymExp_Res_SpacerFitness</li>
+    </researchPrerequisites>
+    <statBases>
+      <MaxHitPoints>320</MaxHitPoints>
+      <WorkToBuild>4600</WorkToBuild>
+      <Mass>85</Mass>
+      <Flammability>0.05</Flammability>
+      <Beauty>10</Beauty>
+      <JoyGainFactor>1.45</JoyGainFactor>
+    </statBases>
+    <costList>
+      <Plasteel>70</Plasteel>
+      <Steel>80</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+      <ComponentSpacer>2</ComponentSpacer>
+    </costList>
+    <building>
+      <joyKind>GymExp_Fitness</joyKind>
+      <paintable>true</paintable>
+    </building>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>320</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(112, 232, 255, 0)</glowColor>
+      </li>
+      <li Class="GymExpansion.CompProperties_GymEquipment">
+        <workoutType>Recovery</workoutType>
+        <animKind>CryoRecoveryPod</animKind>
+        <exerciseCategory>Spacer Recovery</exerciseCategory>
+        <targetMuscles>Instant Cellular &amp; Strain Repair</targetMuscles>
+        <joyGainFactor>1.45</joyGainFactor>
+        <requiresPower>true</requiresPower>
+        <workoutDurationTicks>1300</workoutDurationTicks>
+      </li>
+    </comps>
+    <designationCategory>GymExp_BuildTab</designationCategory>
+    <drawerType>MapMeshAndRealTime</drawerType>
+  </ThingDef>
+
+</Defs>

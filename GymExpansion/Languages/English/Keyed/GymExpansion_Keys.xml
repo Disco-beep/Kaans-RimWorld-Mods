@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Mod Settings -->
+  <GymExp_SettingsTitle>Gym Expansion</GymExp_SettingsTitle>
+  <GymExp_SettingChangeSpeed>Physique Change Speed Multiplier: {0}x</GymExp_SettingChangeSpeed>
+  <GymExp_SettingDynamicBodyType>Enable Dynamic Body Type Changes</GymExp_SettingDynamicBodyType>
+  <GymExp_SettingDynamicBodyTypeDesc>Automatically transitions adult colonists between Thin, Normal, Fat, and Hulk body types as their muscle mass and body fat change.</GymExp_SettingDynamicBodyTypeDesc>
+  <GymExp_SettingVisualHeight>Enable Visual Height &amp; Build Scaling</GymExp_SettingVisualHeight>
+  <GymExp_SettingVisualHeightDesc>Subtly scales colonist sprites on the map proportionally to their height, weight, and Lean vs. Heavy Powerhouse build.</GymExp_SettingVisualHeightDesc>
+  <GymExp_SettingHeightStrength>Visual Scaling Intensity: {0}x</GymExp_SettingHeightStrength>
+  <GymExp_SettingStatEffects>Enable Physique Stat Modifiers</GymExp_SettingStatEffects>
+  <GymExp_SettingStatEffectsDesc>Height, weight, muscle mass, and body fat affect carrying capacity, melee damage, move speed, dodge, work speed, and cold insulation.</GymExp_SettingStatEffectsDesc>
+  <GymExp_SettingHungerScaling>Enable Body-Size Hunger Scaling</GymExp_SettingHungerScaling>
+  <GymExp_SettingHungerScalingDesc>Larger and more muscular colonists consume more food, while lean and smaller colonists consume less.</GymExp_SettingHungerScalingDesc>
+  <GymExp_SettingHeavyLabor>Enable Heavy Labor Fitness Gains</GymExp_SettingHeavyLabor>
+  <GymExp_SettingHeavyLaborDesc>Mining, construction, plant cutting, and hauling burn calories and mildly maintain/build muscle mass.</GymExp_SettingHeavyLaborDesc>
+  <GymExp_SettingInspectSummary>Show Height &amp; Weight in Inspect Panel</GymExp_SettingInspectSummary>
+  <GymExp_SettingInspectSummaryDesc>Displays a compact Height | Weight | BMI summary when selecting a colonist.</GymExp_SettingInspectSummaryDesc>
+  <GymExp_SettingPrisonerGym>Allow Prisoners to Use Gym Equipment</GymExp_SettingPrisonerGym>
+  <GymExp_SettingPrisonerGymDesc>Allows prisoners to autonomously work out on Calisthenics Spots and gym stations placed inside their cell or prison yard (compatible with Prison Expanded).</GymExp_SettingPrisonerGymDesc>
+  <GymExp_SettingRimTalk>Enable RimTalk AI Dialogue Integration</GymExp_SettingRimTalk>
+  <GymExp_SettingRimTalkDesc>Automatically shares each pawn's height, weight, physique archetype, muscle mass, body fat, active cycles, and lifting PRs with RimTalk so colonists are aware of each other's builds during conversations.</GymExp_SettingRimTalkDesc>
+  <GymExp_SettingReset>Reset to Defaults</GymExp_SettingReset>
+
+  <!-- v1.1 Gravity Chamber Gizmo -->
+  <GymExp_GravityGizmoLabel>Gravity: {0}</GymExp_GravityGizmoLabel>
+  <GymExp_GravityGizmoDesc>Cycle localized gravity intensity inside the chamber:\n- 2G (Standard): Balanced high-tech gains &amp; normal fatigue.\n- 5G (Heavy): +35% gains, +45% stamina/food burn.\n- 10G (Extreme): +75% gains &amp; huge G-Force PRs, +115% stamina/food burn.</GymExp_GravityGizmoDesc>
+  <GymExp_GravityInspect>Gravity Field: {0} (+{1}% Gains, +{2}% Fatigue)</GymExp_GravityInspect>
+  <GymExp_GravityChangedMsg>Gravity Chamber calibrated to {0}.</GymExp_GravityChangedMsg>
+
+  <!-- Physique Tab & Inspect -->
+  <GymExp_TabPhysique>Physique</GymExp_TabPhysique>
+  <GymExp_TabHeader>{0} — {1}</GymExp_TabHeader>
+  <GymExp_StatusNatural>Natural (Natty)</GymExp_StatusNatural>
+  <GymExp_StatusEnhanced>Enhanced (On Cycle)</GymExp_StatusEnhanced>
+  <GymExp_NaturalShort>Natty</GymExp_NaturalShort>
+  <GymExp_EnhancedShort>Enhanced</GymExp_EnhancedShort>
+  <GymExp_ArchetypeLeanHint>Lean Archetype: High speed, agility, dodge &amp; work efficiency.</GymExp_ArchetypeLeanHint>
+  <GymExp_ArchetypePowerHint>Heavy Power Archetype: Huge melee damage &amp; carrying capacity, heavier stride.</GymExp_ArchetypePowerHint>
+  <GymExp_Height>Height</GymExp_Height>
+  <GymExp_AdultHeightEst>Est. Adult Height</GymExp_AdultHeightEst>
+  <GymExp_Weight>Weight</GymExp_Weight>
+  <GymExp_BMI>BMI</GymExp_BMI>
+  <GymExp_TrainingGoal>Training Goal</GymExp_TrainingGoal>
+  <GymExp_Goal_Balanced>Balanced</GymExp_Goal_Balanced>
+  <GymExp_Goal_LeanCut>Lean / Cut</GymExp_Goal_LeanCut>
+  <GymExp_Goal_MassBulk>Mass / Bulk</GymExp_Goal_MassBulk>
+  <GymExp_MuscleMass>Muscle Mass: {0} kg ({1}%)</GymExp_MuscleMass>
+  <GymExp_BodyFat>Body Fat: {0} kg ({1}%)</GymExp_BodyFat>
+  <GymExp_BMIBar>Body Mass Index (BMI): {0}</GymExp_BMIBar>
+  <GymExp_ActiveCycles>Active Cycles: {0}</GymExp_ActiveCycles>
+  <GymExp_ActiveEffects>Active Physique Effects</GymExp_ActiveEffects>
+  <GymExp_EffCarry>Carrying Capacity</GymExp_EffCarry>
+  <GymExp_EffMelee>Melee Damage</GymExp_EffMelee>
+  <GymExp_EffMove>Move Speed</GymExp_EffMove>
+  <GymExp_EffDodge>Melee Dodge</GymExp_EffDodge>
+  <GymExp_EffWork>Work Speed</GymExp_EffWork>
+  <GymExp_EffCold>Cold Insulation</GymExp_EffCold>
+  <GymExp_EffHunger>Food Consumption</GymExp_EffHunger>
+  <GymExp_WorkoutsDone>Completed Workouts</GymExp_WorkoutsDone>
+  <GymExp_InspectLine>{0} cm | {1} kg | BMI {2} ({3})</GymExp_InspectLine>
+  <GymExp_StatSource>Physique ({0}, {1} cm / {2} kg)</GymExp_StatSource>
+
+  <!-- Main Gym Bottom-Bar Window -->
+  <GymExp_MainWindowTitle>GYM EXPANSION — Colony Physique &amp; Training Center</GymExp_MainWindowTitle>
+  <GymExp_SubTab_Colonists>Colonists ({0})</GymExp_SubTab_Colonists>
+  <GymExp_SubTab_Equipment>Gym Equipment ({0})</GymExp_SubTab_Equipment>
+  <GymExp_SubTab_Steroids>Anabolic Cycles &amp; Guide</GymExp_SubTab_Steroids>
+  <GymExp_Card_Averages>Colony Average Height / Weight</GymExp_Card_Averages>
+  <GymExp_Card_Archetypes>Lean vs. Powerhouse Builds</GymExp_Card_Archetypes>
+  <GymExp_Card_ArchetypesVal>Lean: {0}  |  Power: {1}</GymExp_Card_ArchetypesVal>
+  <GymExp_Card_Facility>Gym Equipment Installed</GymExp_Card_Facility>
+  <GymExp_Card_FacilityVal>Comp: {0} | Iso: {1} | Cardio: {2}</GymExp_Card_FacilityVal>
+  <GymExp_Card_Cycles>Anabolic Cycle Status</GymExp_Card_Cycles>
+  <GymExp_Card_CyclesVal>{0} / {1} Enhanced</GymExp_Card_CyclesVal>
+  <GymExp_Col_Name>Colonist</GymExp_Col_Name>
+  <GymExp_Col_Muscle>Muscle Mass</GymExp_Col_Muscle>
+  <GymExp_Col_Fat>Body Fat</GymExp_Col_Fat>
+  <GymExp_Col_Physique>Physique</GymExp_Col_Physique>
+  <GymExp_Col_Status>Status</GymExp_Col_Status>
+  <GymExp_Col_Goal>Training Goal</GymExp_Col_Goal>
+  <GymExp_Btn_View>Focus</GymExp_Btn_View>
+  <GymExp_FacilityHeader>Installed Gym Machines on Map ({0})</GymExp_FacilityHeader>
+  <GymExp_NoEquipmentBuilt>No gym equipment built yet. Open the Architect → Gym menu to build Compound, Isolation, Cardio machines and gym decorations!</GymExp_NoEquipmentBuilt>
+  <GymExp_EqType_Compound>Compound</GymExp_EqType_Compound>
+  <GymExp_EqType_Isolation>Isolation</GymExp_EqType_Isolation>
+  <GymExp_EqType_Cardio>Cardio</GymExp_EqType_Cardio>
+  <GymExp_EqType_Hybrid>Cardio/Combat</GymExp_EqType_Hybrid>
+  <GymExp_EqType_Scale>Diagnostics</GymExp_EqType_Scale>
+  <GymExp_EqStats>Muscle +{0}/d  |  Fat -{1}/d</GymExp_EqStats>
+  <GymExp_ScaleShortInfo>Height, Weight &amp; BMI Check</GymExp_ScaleShortInfo>
+  <GymExp_Ready>Ready</GymExp_Ready>
+  <GymExp_GuideTitle>Lean vs. Heavy Powerhouse Guide</GymExp_GuideTitle>
+  <GymExp_GuideLeanTitle>1. Lean / Shredded Athlete</GymExp_GuideLeanTitle>
+  <GymExp_GuideLeanBody>Low body fat with sculpted muscle. Keeps a sleek body sprite (never bulky Hulk). Grants crisp Move Speed (+6-9%), Melee Dodge (+2.5-4.0), and Work Speed (+3-6%) with efficient food intake.\n\nBest path: Set goal to Lean/Cut, train on Isolation &amp; Cardio machines (Cable Crossover, Ab Bench, Treadmill), optionally pair with Anavar or Winstrol.</GymExp_GuideLeanBody>
+  <GymExp_GuidePowerTitle>2. Heavy Powerhouse / Enhanced Titan</GymExp_GuidePowerTitle>
+  <GymExp_GuidePowerBody>Massive skeletal muscle mass that transitions to the imposing Hulk frame. Grants strong Carrying Capacity (+25-45%) and heavy Melee Damage (+20-35%), traded against slightly heavier stride, lower dodge, and higher food needs.\n\nBest path: Set goal to Mass/Bulk, train on Compound machines (Deadlift, Squat Rack, Leg Press, Bench Press), pair with Protein/Mass Gainer or Testosterone, Dianabol, Deca, and Trenbolone.</GymExp_GuidePowerBody>
+  <GymExp_ActiveCyclesHeader>Active Cycles &amp; Hormonal Strain Monitor</GymExp_ActiveCyclesHeader>
+  <GymExp_AllNattyMsg>All colonists are currently 100% Natural with zero hormonal strain.</GymExp_AllNattyMsg>
+  <GymExp_OffCycleRecovery>Off-cycle (Recovering)</GymExp_OffCycleRecovery>
+  <GymExp_StrainBar>Hormonal Strain: {0}%</GymExp_StrainBar>
+  <GymExp_CompendiumHeader>Anabolic Steroids, PCT &amp; Supplements Compendium</GymExp_CompendiumHeader>
+
+  <!-- Interactions -->
+  <GymExp_CannotUse>Cannot use {0}</GymExp_CannotUse>
+  <GymExp_CannotUseReason>Cannot use {0}: {1}</GymExp_CannotUseReason>
+  <GymExp_OrderWorkout>Work out at {0}</GymExp_OrderWorkout>
+  <GymExp_OrderSpot>Spot {0} at {1}</GymExp_OrderSpot>
+  <GymExp_OrderRecovery>Recover in {0}</GymExp_OrderRecovery>
+  <GymExp_OrderWeigh>Check height &amp; weight on {0}</GymExp_OrderWeigh>
+  <GymExp_ScaleReadout>{0} cm | {1} kg | BMI {2} ({3})</GymExp_ScaleReadout>
+  <GymExp_NewPRMote>NEW {0} PR: {1} kg!</GymExp_NewPRMote>
+  <GymExp_NewMachinePRMote>NEW {0} PR: {1}!</GymExp_NewMachinePRMote>
+  <GymExp_InjuryMsg>{0} suffered a muscle strain from overtraining! Rest or use an Ice Bath / Sauna to recover.</GymExp_InjuryMsg>
+
+  <!-- PR Leaderboard, Daily Routine & Recovery -->
+  <GymExp_SubTab_Records>PR Leaderboard</GymExp_SubTab_Records>
+  <GymExp_DailyShort>Daily</GymExp_DailyShort>
+  <GymExp_DailyTooltip>Automatically complete 1 gym workout per day (Basic work priority) when rested and fed.</GymExp_DailyTooltip>
+  <GymExp_PRHeader>Personal Records (1RM)</GymExp_PRHeader>
+  <GymExp_PRHeaderCount>Personal Records ({0}/{1} Machines)</GymExp_PRHeaderCount>
+  <GymExp_Btn_AllPRs>All 19 PRs</GymExp_Btn_AllPRs>
+  <GymExp_AllPRsTitle>{0} — All 19 Machine Personal Records</GymExp_AllPRsTitle>
+  <GymExp_AllPRsFooter>Powerlifting Big-3 Total: {0} kg  |  Total Workouts Completed: {1}</GymExp_AllPRsFooter>
+  <GymExp_PRFilterLabel>Leaderboard Machine:</GymExp_PRFilterLabel>
+  <GymExp_PRFilter_All>Powerlifting Big 3 (Total kg)</GymExp_PRFilter_All>
+  <GymExp_Champ_Machine>Colony {0} Champion</GymExp_Champ_Machine>
+  <GymExp_PR_ColonyAvg>Colony Average</GymExp_PR_ColonyAvg>
+  <GymExp_PR_Tested>Colonists Tested</GymExp_PR_Tested>
+  <GymExp_PR_Estimated>Current Est. Potential</GymExp_PR_Estimated>
+  <GymExp_PR_AllCol>Records</GymExp_PR_AllCol>
+
+  <!-- Colony Lifting Meet -->
+  <GymExp_Btn_HostMeet>Host Colony Lifting Meet</GymExp_Btn_HostMeet>
+  <GymExp_Btn_HostMeetDesc>Gather all able colonists for a friendly colony-wide Powerlifting Meet (Bench + Squat + Deadlift). Crowns the Colony Strongest Champion for 10 days, boosts colony mood, and can smash real PRs! (15-day cooldown)</GymExp_Btn_HostMeetDesc>
+  <GymExp_CurrentChampionLine>Reigning Champion: {0}</GymExp_CurrentChampionLine>
+  <GymExp_MeetCooldown>Colony Lifting Meet is on cooldown ({0} days remaining).</GymExp_MeetCooldown>
+  <GymExp_MeetNeedMachine>Build at least one gym workout machine first to host a Lifting Meet.</GymExp_MeetNeedMachine>
+  <GymExp_MeetNeedColonists>At least 2 able adult/teen colonists are needed to host a Lifting Meet.</GymExp_MeetNeedColonists>
+  <GymExp_MeetWinnerMote>CHAMPION! ({0} kg)</GymExp_MeetWinnerMote>
+  <GymExp_MeetLetterTitle>Lifting Meet Champion: {0}</GymExp_MeetLetterTitle>
+  <GymExp_MeetLetterIntro>Colony Lifting Meet #{0} has concluded with {1} colonists competing across Bench Press, Squat, and Deadlift!</GymExp_MeetLetterIntro>
+  <GymExp_MeetLetterOutro>{0} has been crowned Colony Strongest Champion for the next 10 days (+5% Melee Damage, +8 Carry Capacity, +4 Mood), and all participants gained a +5 mood boost!</GymExp_MeetLetterOutro>
+  <GymExp_PRLine>Bench: {0} kg  |  Squat: {1} kg  |  Deadlift: {2} kg  (Total: {3} kg)</GymExp_PRLine>
+  <GymExp_Champ_Bench>Colony Bench Press Record</GymExp_Champ_Bench>
+  <GymExp_Champ_Squat>Colony Squat Record</GymExp_Champ_Squat>
+  <GymExp_Champ_Deadlift>Colony Deadlift Record</GymExp_Champ_Deadlift>
+  <GymExp_Champ_Leanest>Shredded Champion (Lowest BF%)</GymExp_Champ_Leanest>
+  <GymExp_PR_Bench>Bench PR</GymExp_PR_Bench>
+  <GymExp_PR_Squat>Squat PR</GymExp_PR_Squat>
+  <GymExp_PR_Deadlift>Deadlift PR</GymExp_PR_Deadlift>
+  <GymExp_PR_Total>Total (kg)</GymExp_PR_Total>
+  <GymExp_Col_Workouts>Sessions</GymExp_Col_Workouts>
+  <GymExp_NoColonists>No colonists on map.</GymExp_NoColonists>
+  <GymExp_EqType_Recovery>Recovery</GymExp_EqType_Recovery>
+  <GymExp_RecoveryShortInfo>Clears Soreness &amp; Muscle Strain</GymExp_RecoveryShortInfo>
+
+  <!-- Physique Categories -->
+  <GymExp_Cat_Underweight>Underweight</GymExp_Cat_Underweight>
+  <GymExp_Cat_Lean>Lean</GymExp_Cat_Lean>
+  <GymExp_Cat_ShreddedAthlete>Shredded Athlete</GymExp_Cat_ShreddedAthlete>
+  <GymExp_Cat_Average>Average</GymExp_Cat_Average>
+  <GymExp_Cat_Athletic>Athletic</GymExp_Cat_Athletic>
+  <GymExp_Cat_Muscular>Muscular</GymExp_Cat_Muscular>
+  <GymExp_Cat_Powerhouse>Powerhouse</GymExp_Cat_Powerhouse>
+  <GymExp_Cat_EnhancedTitan>Enhanced Titan</GymExp_Cat_EnhancedTitan>
+  <GymExp_Cat_Powerlifter>Powerlifter</GymExp_Cat_Powerlifter>
+  <GymExp_Cat_Overweight>Overweight</GymExp_Cat_Overweight>
+  <GymExp_Cat_Obese>Obese</GymExp_Cat_Obese>
+
+</LanguageData>

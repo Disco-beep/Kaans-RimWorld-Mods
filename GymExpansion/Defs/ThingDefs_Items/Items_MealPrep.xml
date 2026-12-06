@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Bodybuilder Clean Meal Prep: Chicken & Rice -->
+  <ThingDef ParentName="MealFineBase">
+    <defName>GymExp_ChickenRiceMeal</defName>
+    <label>clean meal prep (chicken &amp; rice)</label>
+    <description>A meticulously portioned fitness meal container packed with lean grilled meat and clean steamed grains. Fuels direct lean muscle growth with virtually zero unwanted fat storage—the gold-standard diet for Shredded Athletes and disciplined lifters.</description>
+    <graphicData>
+      <texPath>Things/Item/Gym/ChickenRiceMeal</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.24</drawSize>
+    </graphicData>
+    <statBases>
+      <MarketValue>22</MarketValue>
+      <WorkToMake>420</WorkToMake>
+      <Nutrition>0.90</Nutrition>
+    </statBases>
+    <ingestible>
+      <preferability>MealFine</preferability>
+      <tasteThought>AteFineMeal</tasteThought>
+      <ingestEffect>EatVegetarian</ingestEffect>
+      <ingestSound>Meal_Eat</ingestSound>
+    </ingestible>
+  </ThingDef>
+  <RecipeDef>
+    <defName>GymExp_CookChickenRice</defName>
+    <label>cook clean meal prep</label>
+    <description>Portion lean meat and clean plant carbohydrates into muscle-building fitness meal prep containers.</description>
+    <jobString>Cooking clean meal prep.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredientValueGetterClass>IngredientValueGetter_Nutrition</ingredientValueGetterClass>
+    <workAmount>420</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <categories>
+            <li>MeatRaw</li>
+            <li>AnimalProductRaw</li>
+          </categories>
+        </filter>
+        <count>0.30</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>PlantFoodRaw</li>
+          </categories>
+        </filter>
+        <count>0.25</count>
+      </li>
+    </ingredients>
+    <products>
+      <GymExp_ChickenRiceMeal>1</GymExp_ChickenRiceMeal>
+    </products>
+    <recipeUsers>
+      <li>ElectricStove</li>
+      <li>FueledStove</li>
+    </recipeUsers>
+    <workSkill>Cooking</workSkill>
+    <skillRequirements>
+      <Cooking>4</Cooking>
+    </skillRequirements>
+  </RecipeDef>
+
+  <!-- Tribal Strongman Nutrition: Bone Marrow Broth (Campfire, 0 Electricity!) -->
+  <ThingDef ParentName="MealCooked">
+    <defName>GymExp_TribalBoneBroth</defName>
+    <label>tribal bone broth</label>
+    <description>A slow-simmered tribal clay bowl of rich marrow bone broth infused with wild herbs. Provides warm nourishment and triggers an 18-hour Protein Synthesis Boost (+35% workout muscle gains) with minimal fat storage—crafted at a simple campfire with zero electricity.</description>
+    <descriptionHyperlinks>
+      <HediffDef>GymExp_ProteinBoost</HediffDef>
+    </descriptionHyperlinks>
+    <graphicData>
+      <texPath>Things/Item/Gym/TribalBoneBroth</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.20</drawSize>
+    </graphicData>
+    <statBases>
+      <MarketValue>15</MarketValue>
+      <WorkToMake>320</WorkToMake>
+      <Nutrition>0.65</Nutrition>
+    </statBases>
+    <ingestible>
+      <preferability>MealSimple</preferability>
+      <ingestEffect>EatMeat</ingestEffect>
+      <ingestSound>Meal_Eat</ingestSound>
+      <outcomeDoers>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>GymExp_ProteinBoost</hediffDef>
+          <severity>0.75</severity>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+  </ThingDef>
+  <RecipeDef>
+    <defName>GymExp_CookTribalBoneBroth</defName>
+    <label>simmer tribal bone broth</label>
+    <description>Slow-simmer raw meat and bone marrow over a campfire or stove into a hearty protein-rich tribal broth.</description>
+    <jobString>Simmering tribal bone broth.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredientValueGetterClass>IngredientValueGetter_Nutrition</ingredientValueGetterClass>
+    <workAmount>320</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <categories>
+            <li>MeatRaw</li>
+            <li>AnimalProductRaw</li>
+          </categories>
+        </filter>
+        <count>0.30</count>
+      </li>
+    </ingredients>
+    <products>
+      <GymExp_TribalBoneBroth>1</GymExp_TribalBoneBroth>
+    </products>
+    <recipeUsers>
+      <li>Campfire</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+    <workSkill>Cooking</workSkill>
+    <researchPrerequisite>GymExp_Res_TribalStrongman</researchPrerequisite>
+  </RecipeDef>
+</Defs>

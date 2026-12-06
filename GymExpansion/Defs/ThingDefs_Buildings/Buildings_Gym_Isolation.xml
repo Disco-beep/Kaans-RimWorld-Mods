@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- ISOLATION 1: Preacher Curl Bench (1x1) -->
+  <ThingDef ParentName="FurnitureWithQualityBase">
+    <defName>GymExp_PreacherCurl</defName>
+    <label>preacher curl bench</label>
+    <thingClass>GymExpansion.Building_GymEquipment</thingClass>
+    <description>A contoured padded arm-rest bench paired with an angled EZ-curl barbell. Eliminates momentum completely to isolate the biceps brachii, delivering an intense arm pump with minimal systemic exhaustion.\n\n[Isolation] Low fatigue, high Joy, focused arm definition.</description>
+    <graphicData>
+      <texPath>Things/Building/Gym/PreacherCurl</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1.82, 1.82)</drawSize>
+      <shadowData>
+        <volume>(0.7, 0.45, 0.7)</volume>
+      </shadowData>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>42</pathCost>
+    <fillPercent>0.38</fillPercent>
+    <rotatable>true</rotatable>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0, 0, -1)</interactionCellOffset>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <researchPrerequisites>
+      <li>GymExp_Res_BasicIron</li>
+    </researchPrerequisites>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <WorkToBuild>1400</WorkToBuild>
+      <Mass>30</Mass>
+      <Flammability>0.35</Flammability>
+      <Beauty>2</Beauty>
+      <JoyGainFactor>1.15</JoyGainFactor>
+    </statBases>
+    <costList>
+      <Steel>55</Steel>
+      <Cloth>20</Cloth>
+    </costList>
+    <building>
+      <joyKind>GymExp_Fitness</joyKind>
+      <paintable>true</paintable>
+    </building>
+    <comps>
+      <li Class="GymExpansion.CompProperties_GymEquipment">
+        <workoutType>Isolation</workoutType>
+        <exerciseCategory>Isolation</exerciseCategory>
+        <targetMuscles>Biceps &amp; Forearms</targetMuscles>
+        <muscleGainPerDay>1.3</muscleGainPerDay>
+        <fatBurnPerDay>1.1</fatBurnPerDay>
+        <meleeXpPerTick>0.03</meleeXpPerTick>
+        <joyGainFactor>1.15</joyGainFactor>
+        <extraFoodFallPerTick>0.000012</extraFoodFallPerTick>
+        <extraRestFallPerTick>0.000010</extraRestFallPerTick>
+        <workoutDurationTicks>2100</workoutDurationTicks>
+        <animKind>PreacherCurl</animKind>
+        <activeTexPath>Things/Building/Gym/PreacherCurl_Active</activeTexPath>
+      </li>
+    </comps>
+    <designationCategory>GymExp_BuildTab</designationCategory>
+    <drawerType>RealtimeOnly</drawerType>
+  </ThingDef>
+  <!-- ISOLATION 2: Cable Crossover Machine (3x1) -->
+  <ThingDef ParentName="FurnitureWithQualityBase">
+    <defName>GymExp_CableCrossover</defName>
+    <label>cable crossover tower</label>
+    <description>A dual-stack pulley station with smooth braided steel cables and interchangeable attachments. Maintains constant tension throughout every rep—perfect for cable flyes, triceps pushdowns, face pulls, and carving crisp athletic definition.\n\n[Isolation] Premium sculpting &amp; conditioning machine for Shredded Athletes.</description>
+    <graphicData>
+      <texPath>Things/Building/Gym/CableCrossover</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(4.15, 2.30)</drawSize>
+      <shadowData>
+        <volume>(2.7, 0.9, 0.6)</volume>
+      </shadowData>
+    </graphicData>
+    <size>(3, 1)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.48</fillPercent>
+    <rotatable>true</rotatable>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0, 0, -1)</interactionCellOffset>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <researchPrerequisites>
+      <li>GymExp_Res_ModernMachines</li>
+    </researchPrerequisites>
+    <statBases>
+      <MaxHitPoints>260</MaxHitPoints>
+      <WorkToBuild>3400</WorkToBuild>
+      <Mass>95</Mass>
+      <Flammability>0.15</Flammability>
+      <Beauty>4</Beauty>
+      <JoyGainFactor>1.30</JoyGainFactor>
+    </statBases>
+    <costList>
+      <Steel>145</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <building>
+      <joyKind>GymExp_Fitness</joyKind>
+      <paintable>true</paintable>
+    </building>
+    <comps>
+      <li Class="GymExpansion.CompProperties_GymEquipment">
+        <workoutType>Isolation</workoutType>
+        <exerciseCategory>Isolation</exerciseCategory>
+        <targetMuscles>Chest, Delts &amp; Arms (Sculpt)</targetMuscles>
+        <muscleGainPerDay>1.5</muscleGainPerDay>
+        <fatBurnPerDay>1.7</fatBurnPerDay>
+        <meleeXpPerTick>0.035</meleeXpPerTick>
+        <joyGainFactor>1.30</joyGainFactor>
+        <extraFoodFallPerTick>0.000014</extraFoodFallPerTick>
+        <extraRestFallPerTick>0.000011</extraRestFallPerTick>
+        <workoutDurationTicks>2300</workoutDurationTicks>
+        <animKind>CableCrossover</animKind>
+      </li>
+    </comps>
+    <designationCategory>GymExp_BuildTab</designationCategory>
+    <drawerType>MapMeshAndRealTime</drawerType>
+  </ThingDef>
+  <!-- ISOLATION 3: Leg Extension & Curl Machine (1x2) -->
+  <ThingDef ParentName="FurnitureWithQualityBase">
+    <defName>GymExp_LegExtension</defName>
+    <label>leg extension machine</label>
+    <description>A pin-loaded selectorized leg station with padded ankle rollers and an adjustable cam lever. Precisely isolates the quadriceps and hamstrings to sharpen explosive sprint speed and knee stability without spinal loading.\n\n[Isolation] Sculpts agile lower-body muscles and supports high move speed.</description>
+    <graphicData>
+      <texPath>Things/Building/Gym/LegExtension</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1.95, 2.95)</drawSize>
+      <shadowData>
+        <volume>(0.8, 0.55, 1.5)</volume>
+      </shadowData>
+    </graphicData>
+    <size>(1, 2)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>48</pathCost>
+    <fillPercent>0.45</fillPercent>
+    <rotatable>true</rotatable>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0, 0, -1)</interactionCellOffset>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <researchPrerequisites>
+      <li>GymExp_Res_ModernMachines</li>
+    </researchPrerequisites>
+    <statBases>
+      <MaxHitPoints>210</MaxHitPoints>
+      <WorkToBuild>2500</WorkToBuild>
+      <Mass>68</Mass>
+      <Flammability>0.25</Flammability>
+      <Beauty>2</Beauty>
+      <JoyGainFactor>1.18</JoyGainFactor>
+    </statBases>
+    <costList>
+      <Steel>105</Steel>
+      <Cloth>20</Cloth>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <building>
+      <joyKind>GymExp_Fitness</joyKind>
+      <paintable>true</paintable>
+    </building>
+    <comps>
+      <li Class="GymExpansion.CompProperties_GymEquipment">
+        <workoutType>Isolation</workoutType>
+        <exerciseCategory>Isolation</exerciseCategory>
+        <targetMuscles>Quads &amp; Hamstrings</targetMuscles>
+        <muscleGainPerDay>1.4</muscleGainPerDay>
+        <fatBurnPerDay>1.4</fatBurnPerDay>
+        <meleeXpPerTick>0.025</meleeXpPerTick>
+        <joyGainFactor>1.18</joyGainFactor>
+        <extraFoodFallPerTick>0.000014</extraFoodFallPerTick>
+        <extraRestFallPerTick>0.000011</extraRestFallPerTick>
+        <workoutDurationTicks>2200</workoutDurationTicks>
+        <animKind>LegExtension</animKind>
+      </li>
+    </comps>
+    <designationCategory>GymExp_BuildTab</designationCategory>
+    <drawerType>MapMeshAndRealTime</drawerType>
+  </ThingDef>
+  <!-- ISOLATION 4: Lat Pulldown Machine (1x2) -->
+  <ThingDef ParentName="FurnitureWithQualityBase">
+    <defName>GymExp_LatPulldown</defName>
+    <label>lat pulldown machine</label>
+    <thingClass>GymExpansion.Building_GymEquipment</thingClass>
+    <description>A tall selectorized cable tower equipped with thigh lock pads and a wide ergonomic pulldown bar. Carves a wide, athletic V-taper silhouette across the latissimus dorsi while keeping fatigue comfortably low.\n\n[Isolation] Controlled back width &amp; aesthetic taper.</description>
+    <graphicData>
+      <texPath>Things/Building/Gym/LatPulldown</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1.95, 2.95)</drawSize>
+      <shadowData>
+        <volume>(0.8, 0.85, 1.5)</volume>
+      </shadowData>
+    </graphicData>
+    <size>(1, 2)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>48</pathCost>
+    <fillPercent>0.48</fillPercent>
+    <rotatable>true</rotatable>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0, 0, -1)</interactionCellOffset>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <researchPrerequisites>
+      <li>GymExp_Res_ModernMachines</li>
+    </researchPrerequisites>
+    <statBases>
+      <MaxHitPoints>220</MaxHitPoints>
+      <WorkToBuild>2600</WorkToBuild>
+      <Mass>74</Mass>
+      <Flammability>0.2</Flammability>
+      <Beauty>3</Beauty>
+      <JoyGainFactor>1.20</JoyGainFactor>
+    </statBases>
+    <costList>
+      <Steel>115</Steel>
+      <Cloth>15</Cloth>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <building>
+      <joyKind>GymExp_Fitness</joyKind>
+      <paintable>true</paintable>
+    </building>
+    <comps>
+      <li Class="GymExpansion.CompProperties_GymEquipment">
+        <workoutType>Isolation</workoutType>
+        <exerciseCategory>Isolation</exerciseCategory>
+        <targetMuscles>Latissimus Dorsi &amp; Rear Delts</targetMuscles>
+        <muscleGainPerDay>1.4</muscleGainPerDay>
+        <fatBurnPerDay>1.4</fatBurnPerDay>
+        <meleeXpPerTick>0.03</meleeXpPerTick>
+        <joyGainFactor>1.20</joyGainFactor>
+        <extraFoodFallPerTick>0.000014</extraFoodFallPerTick>
+        <extraRestFallPerTick>0.000011</extraRestFallPerTick>
+        <workoutDurationTicks>2300</workoutDurationTicks>
+        <animKind>LatPulldown</animKind>
+        <activeTexPath>Things/Building/Gym/LatPulldown_Active</activeTexPath>
+      </li>
+    </comps>
+    <designationCategory>GymExp_BuildTab</designationCategory>
+    <drawerType>RealtimeOnly</drawerType>
+  </ThingDef>
+  <!-- ISOLATION 5: Ab Crunch Bench (2x1) -->
+  <ThingDef ParentName="FurnitureWithQualityBase">
+    <defName>GymExp_AbBench</defName>
+    <label>ab crunch bench</label>
+    <description>A sleek curved decline bench with foam leg rollers engineered for weighted crunches, leg raises, and oblique twists. Strips stubborn midsection fat and chisels a rock-solid athletic core for superior dodge and balance.\n\n[Isolation] High fat-burning core station—signature machine for Shredded Athletes.</description>
+    <graphicData>
+      <texPath>Things/Building/Gym/AbBench</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2.85, 1.80)</drawSize>
+      <shadowData>
+        <volume>(1.5, 0.35, 0.65)</volume>
+      </shadowData>
+    </graphicData>
+    <size>(2, 1)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>42</pathCost>
+    <fillPercent>0.35</fillPercent>
+    <rotatable>true</rotatable>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0, 0, -1)</interactionCellOffset>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <statBases>
+      <MaxHitPoints>140</MaxHitPoints>
+      <WorkToBuild>1300</WorkToBuild>
+      <Mass>24</Mass>
+      <Flammability>0.4</Flammability>
+      <Beauty>2</Beauty>
+      <JoyGainFactor>1.12</JoyGainFactor>
+    </statBases>
+    <costList>
+      <Steel>45</Steel>
+      <Cloth>25</Cloth>
+    </costList>
+    <building>
+      <joyKind>GymExp_Fitness</joyKind>
+      <paintable>true</paintable>
+    </building>
+    <comps>
+      <li Class="GymExpansion.CompProperties_GymEquipment">
+        <workoutType>Isolation</workoutType>
+        <exerciseCategory>Isolation</exerciseCategory>
+        <targetMuscles>Abs &amp; Core Stability</targetMuscles>
+        <muscleGainPerDay>1</muscleGainPerDay>
+        <fatBurnPerDay>2.2</fatBurnPerDay>
+        <meleeXpPerTick>0.02</meleeXpPerTick>
+        <joyGainFactor>1.12</joyGainFactor>
+        <extraFoodFallPerTick>0.000014</extraFoodFallPerTick>
+        <extraRestFallPerTick>0.000010</extraRestFallPerTick>
+        <workoutDurationTicks>2100</workoutDurationTicks>
+        <animKind>AbBench</animKind>
+      </li>
+    </comps>
+    <designationCategory>GymExp_BuildTab</designationCategory>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <researchPrerequisites>
+      <li>GymExp_Res_BasicIron</li>
+    </researchPrerequisites>
+  </ThingDef>
+</Defs>

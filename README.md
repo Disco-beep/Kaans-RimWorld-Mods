@@ -1,0 +1,62 @@
+# Kaan's RimWorld Mod Collection (1.6 & 1.7)
+
+A cohesive trilogy of RimWorld **1.6 & 1.7** character progression, fitness, and martial arts mods—each designed to work **100% standalone** (Harmony only, zero DLC required, safe to add mid-save) while automatically unlocking deep cross-mod synergies when installed together!
+
+---
+
+## Included Mods
+
+### 1. [Gym Expansion](./GymExpansion) (`kaan.gymexpansion`) — v1.2.0
+> Steam Workshop: [Gym Expansion (#3849251185)](https://steamcommunity.com/sharedfiles/filedetails/?id=3849251185)
+
+![Gym Expansion Cover](./GymExpansion/About/Preview.png)
+
+A full living strength & physique simulation for RimWorld:
+- **Dynamic Physique:** Realistic height, weight, muscle mass, body fat %, BMI, and automatic visual body-type transitions (`Thin` / `Normal` / `Fat` / `Hulk`).
+- **Racial & Mod BodySize Scaling:** Automatically adapts to custom races and size mods (e.g., *Big & Small*, Giants, Gnomes) and syncs bare body weight to the Info Panel `Mass` stat.
+- **25 Custom-Animated Stations across 4 Tech Eras:** Day-1 Calisthenics Spot, Tribal Strongman (Atlas Stone, Log Press, Timber Pull-Up, Burlap Sandbag), Industrial & Modern Gym machines, plus Spacer High-G Gravity Chamber & Cryo-Recovery Pod.
+- **Spotters, PR Leaderboards & Lifting Meets:** 19 individual machine 1RM leaderboards, native `Workout` schedule assignment, sports nutrition, 6 anabolic steroids with hormonal strain & PCT.
+- **Built-In Integrations:** Zero-dependency **RimHUD** widgets & tooltips + official **RimTalk** AI dialogue integration (`10` custom Scriban pawn variables + automatic dialogue physique awareness).
+
+---
+
+### 2. [Kaan's Living Traits](./KaansLivingTraits) (`kaan.livingtraits`)
+![Kaan's Living Traits Cover](./KaansLivingTraits/About/Preview.png)
+
+A zero-texture, pure-mechanics character growth & trait expansion mod:
+- **50 Brand-New Balanced Traits:** Grounded, conflict-checked traits across Combat & Tactics, Craft & Work, Medicine & Science, Social & Leadership, Survival & Physiology, and Memorable Quirks—both spawnable on world pawns and organically earnable.
+- **40 Organic Trait Evolution Paths:** Colonists earn new traits or shed bad habits through lived deeds (work ethic, battle grit, medicine, smithing, building, farming, mining, cooking, animal kinship, diplomacy, frost/heat survival, plus optional toggleable Quirks & Grimdark paths).
+- **Overcome Incapabilities:** Start a Growth Challenge on any disabled Work Tag (`Dumb Labor`, `Firefighting`, `Social`, `Caring`, etc.) to permanently overcome backstory limitations through colony discipline.
+- **Per-Path Lock Controls, Colony Dashboard & Personal Chronicle:** 1-click lock on any track per pawn, full Mod Settings, and automatic **Gym Expansion** synergy (organically earn `Gym Rat` & accelerated athletic growth).
+
+---
+
+### 3. [Kaan's Martial Arts](./KaansMartialArts) (`kaan.martialarts`)
+![Kaan's Martial Arts Cover](./KaansMartialArts/About/Preview.png)
+
+Deep real-world & legendary martial arts disciplines with procedural multi-limb combat choreography:
+- **7 Styles & 77 Active Techniques:** Boxing, Muay Thai, BJJ & Wrestling, Karate & Taekwondo, Krav Maga—plus 2 secret unlockable master styles: **Ancient Greek Pankration (648 BC)** and **Blindfolded Mushin (Chi Sao)**.
+- **18 Biomechanical Combat Choreographies & Victim Reactions:** Distinct animations for punches, hooks, uppercuts, Dempsey Roll figure-8 weaves, teep/roundhouse/axe/360° tornado kicks, clinch & flying knees, spinning elbows, double-leg takedowns, 180° inverted Judo hip throws & German suplexes, non-lethal chokes, and style-specific live 2-pawn sparring.
+- **Complete Dojo & Weapons:** 5 animated solo training stations, 3 live 2-pawn sparring arenas (Tatami Mat, Boxing Ring, MMA Octagon), 5 martial weapons (`Brass Knuckles`, `Spartan Dory Spear`, `Bo Staff`, `Iron Tonfa`, `Combat Tanto`), `Championship Belt`, and `Combat Blindfold`.
+- **Smart Autonomous Auto-Cast & Grounded Balance:** Drafted and undrafted fighters automatically weave stances, gap-closers, disarms, and techniques with a balanced 4.5s shared cooldown.
+- **Built-In Synergies:** Automatic **Unified `Gym & Dojo` Side-by-Side Hub** + live Weight Class / Punch Force synergy with **Gym Expansion**, plus native **Combat Motion and Parry** (`WeaponMotionExtension` & `ProjectileDefenseExtension`) support.
+
+---
+
+## Building from Source
+
+All three mods target `net472` and use NuGet packages (`Krafs.Rimworld.Ref` & `Lib.Harmony`)—no local RimWorld install path edits required:
+
+```bash
+dotnet build GymExpansion/Source/GymExpansion/GymExpansion.csproj -c Release
+dotnet build KaansLivingTraits/Source/KaansLivingTraits/KaansLivingTraits.csproj -c Release
+dotnet build KaansMartialArts/Source/KaansMartialArts/KaansMartialArts.csproj -c Release
+```
+
+## Requirements
+- **RimWorld 1.6 or 1.7**
+- **[Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077)** (`brrainz.harmony`)
+- Zero DLC dependencies (all DLCs & sibling mods are optional)
+
+## License
+MIT License — see [LICENSE](./LICENSE).

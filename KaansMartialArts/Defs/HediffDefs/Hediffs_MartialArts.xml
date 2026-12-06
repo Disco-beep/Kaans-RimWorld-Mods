@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Non-Lethal Chokehold Unconsciousness (BJJ Guillotine / Rear-Naked Choke!) -->
+  <HediffDef>
+    <defName>MA_ChokedOut</defName>
+    <label>choked out</label>
+    <description>Rendered safely unconscious by a tight martial arts vascular chokehold. Wears off cleanly after a few hours without permanent organ damage—ideal for non-lethal capture.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.42, 0.76, 0.98)</defaultLabelColor>
+    <isBad>true</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-6.0</severityPerDay>
+        <showHoursToRecover>true</showHoursToRecover>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>dazed</label>
+        <minSeverity>0.01</minSeverity>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>-0.25</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <label>unconscious</label>
+        <minSeverity>0.68</minSeverity>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <setMax>0.08</setMax>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>MA_LegCrippled</defName>
+    <label>dead leg</label>
+    <description>Severe deep bruising from Muay Thai calf kicks or a BJJ heel hook. Sharply reduces movement speed until recovery.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.95, 0.56, 0.28)</defaultLabelColor>
+    <isBad>true</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-4.5</severityPerDay>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <painOffset>0.08</painOffset>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.42</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>MA_ArmLocked</defName>
+    <label>hyperextended arm</label>
+    <description>Joint hyperextension from a Kimura, Armbar, or Krav Maga weapon trap. Severely impairs manipulation and melee accuracy.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.94, 0.44, 0.34)</defaultLabelColor>
+    <isBad>true</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-4.5</severityPerDay>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <painOffset>0.10</painOffset>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.48</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>MA_EyeGouged</defName>
+    <label>temporarily blinded</label>
+    <description>Blurred, watering vision from a close-quarters Krav Maga eye rake. Heavily impairs sight and accuracy briefly.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.95, 0.38, 0.38)</defaultLabelColor>
+    <isBad>true</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-7.0</severityPerDay>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <painOffset>0.06</painOffset>
+        <capMods>
+          <li>
+            <capacity>Sight</capacity>
+            <offset>-0.55</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- Active Defensive & Focus Stance Buffs -->
+  <HediffDef>
+    <defName>MA_DefensiveGuard</defName>
+    <label>iron martial guard</label>
+    <description>Tight high-guard defensive shell deflecting incoming melee attacks and softening shock impact.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.42, 0.86, 0.98)</defaultLabelColor>
+    <isBad>false</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-18.0</severityPerDay>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MeleeDodgeChance>12</MeleeDodgeChance>
+          <ArmorRating_Blunt>0.25</ArmorRating_Blunt>
+          <ArmorRating_Sharp>0.18</ArmorRating_Sharp>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>MA_CombatFocus</defName>
+    <label>martial combat focus</label>
+    <description>Razor-sharp ring focus heightening footwork speed, melee accuracy, and reactive dodging.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.98, 0.84, 0.32)</defaultLabelColor>
+    <isBad>false</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-18.0</severityPerDay>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MeleeDodgeChance>9</MeleeDodgeChance>
+          <MeleeHitChance>8</MeleeHitChance>
+          <MoveSpeed>0.45</MoveSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>MA_FightChampion</defName>
+    <label>colony fight champion</label>
+    <description>Reigning champion of the Colony Fight Night tournament. Radiates lethal ring poise and unshakable melee confidence.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1.0, 0.84, 0.22)</defaultLabelColor>
+    <isBad>false</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-0.10</severityPerDay>
+        <showHoursToRecover>true</showHoursToRecover>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MeleeDodgeChance>4</MeleeDodgeChance>
+          <MeleeDamageFactor>0.10</MeleeDamageFactor>
+          <SocialImpact>0.15</SocialImpact>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- Combat Blindfold Hediff (Zero-DLC Standalone! Blocks Sight while giving +25% Dojo Training Speed & activating Blindfolded Mushin!) -->
+  <HediffDef>
+    <defName>MA_BlindfoldHediff</defName>
+    <label>combat blindfold</label>
+    <description>Eyes bound tightly behind a martial arts silk blindfold. Blocks normal vision (+25% Martial Arts Mastery training speed). Masters of Blindfolded Mushin (Chi Sao) negate all melee sight penalties and gain extraordinary tactile dodge, accuracy, and Eye-Gouge immunity!</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.76, 0.78, 1.00)</defaultLabelColor>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <comps>
+      <li Class="HediffCompProperties_RemoveIfApparelDropped" />
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Sight</capacity>
+            <setMax>0.15</setMax>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+</Defs>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- ========================================================================= -->
+  <!-- Official Combat Motion and Parry (choco.combatmotion) Compatibility Patch -->
+  <!-- Silent and zero-error when Combat Motion and Parry is not installed.      -->
+  <!-- ========================================================================= -->
+
+  <!-- 1. Brass Knuckles: Fist family (preserves custom fist-mounted knuckle visuals) -->
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/ThingDef[defName="MA_BrassKnuckles"]</xpath>
+    <success>Always</success>
+    <value>
+      <li Class="CombatMotion.WeaponMotionExtension" MayRequire="choco.combatmotion">
+        <family>Fist</family>
+        <gripX>0.56</gripX>
+        <gripY>0.38</gripY>
+        <tipX>0.44</tipX>
+        <tipY>0.64</tipY>
+        <preserveEffects>true</preserveEffects>
+      </li>
+    </value>
+  </Operation>
+
+  <!-- 2. Ancient Spartan Dory Spear: Spear family -->
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/ThingDef[defName="MA_SpartanDory"]</xpath>
+    <success>Always</success>
+    <value>
+      <li Class="CombatMotion.WeaponMotionExtension" MayRequire="choco.combatmotion">
+        <family>Spear</family>
+        <gripX>0.44</gripX>
+        <gripY>0.44</gripY>
+        <tipX>0.94</tipX>
+        <tipY>0.94</tipY>
+        <preserveEffects>false</preserveEffects>
+      </li>
+    </value>
+  </Operation>
+
+  <!-- 3. Hardwood Bo Staff: Spear / Quarterstaff family -->
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/ThingDef[defName="MA_BoStaff"]</xpath>
+    <success>Always</success>
+    <value>
+      <li Class="CombatMotion.WeaponMotionExtension" MayRequire="choco.combatmotion">
+        <family>Spear</family>
+        <gripX>0.48</gripX>
+        <gripY>0.48</gripY>
+        <tipX>0.92</tipX>
+        <tipY>0.92</tipY>
+        <preserveEffects>false</preserveEffects>
+      </li>
+    </value>
+  </Operation>
+
+  <!-- 4. Iron Tonfa: Club / Baton family -->
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/ThingDef[defName="MA_IronTonfa"]</xpath>
+    <success>Always</success>
+    <value>
+      <li Class="CombatMotion.WeaponMotionExtension" MayRequire="choco.combatmotion">
+        <family>Club</family>
+        <gripX>0.25</gripX>
+        <gripY>0.46</gripY>
+        <tipX>0.87</tipX>
+        <tipY>0.87</tipY>
+        <preserveEffects>false</preserveEffects>
+      </li>
+    </value>
+  </Operation>
+
+  <!-- 5. Tactical Combat Tanto: Knife family -->
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/ThingDef[defName="MA_CombatTanto"]</xpath>
+    <success>Always</success>
+    <value>
+      <li Class="CombatMotion.WeaponMotionExtension" MayRequire="choco.combatmotion">
+        <family>Knife</family>
+        <gripX>0.28</gripX>
+        <gripY>0.26</gripY>
+        <tipX>0.84</tipX>
+        <tipY>0.85</tipY>
+        <preserveEffects>false</preserveEffects>
+      </li>
+    </value>
+  </Operation>
+
+  <!-- 6. Martial Stance & Blindfolded Mushin Bullet-Deflection Synergy! -->
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/HediffDef[defName="MA_DefensiveGuard" or defName="MA_CombatFocus" or defName="MA_BlindfoldHediff"]</xpath>
+    <success>Always</success>
+    <value>
+      <li Class="CombatMotion.ProjectileDefenseExtension" MayRequire="choco.combatmotion" />
+    </value>
+  </Operation>
+</Patch>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <JoyKindDef>
+    <defName>GymExp_Fitness</defName>
+    <label>physical fitness</label>
+  </JoyKindDef>
+
+  <JoyGiverDef>
+    <defName>GymExp_WorkoutAtGym</defName>
+    <giverClass>GymExpansion.JoyGiver_GymWorkout</giverClass>
+    <baseChance>4.8</baseChance>
+    <thingDefs>
+      <!-- Base Equipment -->
+      <li>GymExp_DumbbellRack</li>
+      <li>GymExp_BenchPress</li>
+      <li>GymExp_SquatRack</li>
+      <li>GymExp_PunchingBag</li>
+      <li>GymExp_Treadmill</li>
+      <!-- 5 Compound Machines -->
+      <li>GymExp_DeadliftPlatform</li>
+      <li>GymExp_InclinePress</li>
+      <li>GymExp_PullUpTower</li>
+      <li>GymExp_TBarRow</li>
+      <li>GymExp_LegPress</li>
+      <!-- 5 Isolation Machines -->
+      <li>GymExp_PreacherCurl</li>
+      <li>GymExp_CableCrossover</li>
+      <li>GymExp_LegExtension</li>
+      <li>GymExp_LatPulldown</li>
+      <li>GymExp_AbBench</li>
+      <!-- Recovery Stations -->
+      <li>GymExp_IceBath</li>
+      <li>GymExp_Sauna</li>
+      <!-- v1.1 Eras of Iron: Calisthenics, Tribal Strongman & Spacer -->
+      <li>GymExp_CalisthenicsSpot</li>
+      <li>GymExp_AtlasStone</li>
+      <li>GymExp_LogPress</li>
+      <li>GymExp_TimberPullUp</li>
+      <li>GymExp_BurlapSandbag</li>
+      <li>GymExp_GravityChamber</li>
+      <li>GymExp_CryoRecoveryPod</li>
+    </thingDefs>
+    <jobDef>GymExp_Workout</jobDef>
+    <joyKind>GymExp_Fitness</joyKind>
+    <requiredCapacities>
+      <li>Manipulation</li>
+      <li>Moving</li>
+    </requiredCapacities>
+  </JoyGiverDef>
+
+  <JoyGiverDef>
+    <defName>GymExp_SpotBuddyJoy</defName>
+    <giverClass>GymExpansion.JoyGiver_SpotWorkout</giverClass>
+    <baseChance>2.4</baseChance>
+    <jobDef>GymExp_SpotWorkout</jobDef>
+    <joyKind>Social</joyKind>
+    <requiredCapacities>
+      <li>Manipulation</li>
+      <li>Moving</li>
+    </requiredCapacities>
+  </JoyGiverDef>
+
+</Defs>

@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 1. Testosterone Enanthate (Injectable Base Anabolic) -->
+  <ThingDef ParentName="MakeableDrugBase">
+    <defName>GymExp_TestosteroneEnanthate</defName>
+    <label>Testosterone Enanthate</label>
+    <description>A long-ester injectable synthetic androgen suspended in sterile carrier oil—the foundational compound of virtually every anabolic cycle. Dramatically accelerates nitrogen retention and muscle protein synthesis (+110% muscle gain), unlocks supraphysiological muscle growth past the natural limit, enhances recovery, and boosts melee power and drive for 5 days.\n\nWarning: Repeated or stacked use gradually accumulates Hormonal Strain. Manage cycles with PCT Complex.</description>
+    <descriptionHyperlinks>
+      <HediffDef>GymExp_TestosteroneCycle</HediffDef>
+      <HediffDef>GymExp_SteroidStrain</HediffDef>
+    </descriptionHyperlinks>
+    <graphicData>
+      <texPath>Things/Item/Gym/TestosteroneEnanthate</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.20</drawSize>
+    </graphicData>
+    <rotatable>false</rotatable>
+    <statBases>
+      <WorkToMake>700</WorkToMake>
+      <MarketValue>65</MarketValue>
+      <Mass>0.08</Mass>
+    </statBases>
+    <techLevel>Industrial</techLevel>
+    <ingestible>
+      <foodType>Processed, Fluid</foodType>
+      <preferability>NeverForNutrition</preferability>
+      <drugCategory>Medical</drugCategory>
+      <baseIngestTicks>90</baseIngestTicks>
+      <ingestSound>Ingest_Inject</ingestSound>
+      <ingestCommandString>Inject {0}</ingestCommandString>
+      <ingestReportString>Injecting {0}.</ingestReportString>
+      <chairSearchRadius>0</chairSearchRadius>
+      <outcomeDoers>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>GymExp_TestosteroneCycle</hediffDef>
+          <severity>1.0</severity>
+        </li>
+        <li Class="GymExpansion.IngestionOutcomeDoer_GymSupplement">
+          <supplementKind>Testosterone</supplementKind>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <recipeMaker>
+      <researchPrerequisite>GymExp_Res_SportsPharma</researchPrerequisite>
+      <recipeUsers>
+        <li>DrugLab</li>
+      </recipeUsers>
+      <soundWorking>Recipe_Drug</soundWorking>
+      <displayPriority>1470</displayPriority>
+    </recipeMaker>
+    <costList>
+      <Neutroamine>2</Neutroamine>
+      <MedicineHerbal>1</MedicineHerbal>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Drug">
+        <listOrder>1120</listOrder>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- 2. Dianabol / Methandrostenolone (Oral Bulking Steroid) -->
+  <ThingDef ParentName="MakeableDrugPillBase">
+    <defName>GymExp_Dianabol</defName>
+    <label>Dianabol (Methandrostenolone)</label>
+    <description>Iconic pink oral anabolic tablets popularized during the golden era of bodybuilding. Triggers explosive glycogen supercompensation and rapid mass accumulation (+145% muscle gain, plus immediate heavy bulk) for 3.5 days—making it a premier kickstart compound for Powerhouse and Enhanced Titan builds.\n\nWarning: Oral C17-alpha-alkylated hepatotoxicity causes noticeable Hormonal &amp; Liver Strain when abused.</description>
+    <descriptionHyperlinks>
+      <HediffDef>GymExp_DianabolCycle</HediffDef>
+      <HediffDef>GymExp_SteroidStrain</HediffDef>
+    </descriptionHyperlinks>
+    <graphicData>
+      <texPath>Things/Item/Gym/Dianabol</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.20</drawSize>
+    </graphicData>
+    <rotatable>false</rotatable>
+    <statBases>
+      <WorkToMake>650</WorkToMake>
+      <MarketValue>72</MarketValue>
+      <Mass>0.06</Mass>
+    </statBases>
+    <techLevel>Industrial</techLevel>
+    <ingestible>
+      <preferability>NeverForNutrition</preferability>
+      <drugCategory>Medical</drugCategory>
+      <outcomeDoers>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>GymExp_DianabolCycle</hediffDef>
+          <severity>1.0</severity>
+        </li>
+        <li Class="GymExpansion.IngestionOutcomeDoer_GymSupplement">
+          <supplementKind>Dianabol</supplementKind>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <recipeMaker>
+      <researchPrerequisite>GymExp_Res_SportsPharma</researchPrerequisite>
+      <recipeUsers>
+        <li>DrugLab</li>
+      </recipeUsers>
+      <soundWorking>Recipe_Drug</soundWorking>
+      <displayPriority>1468</displayPriority>
+    </recipeMaker>
+    <costList>
+      <Neutroamine>2</Neutroamine>
+      <RawCorn>6</RawCorn>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Drug">
+        <listOrder>1125</listOrder>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- 3. Trenbolone Acetate (Extreme Recomposition Injectable) -->
+  <ThingDef ParentName="MakeableDrugBase">
+    <defName>GymExp_Trenbolone</defName>
+    <label>Trenbolone Acetate</label>
+    <description>An infamous amber-gold veterinary-grade 19-nor injectable renowned as the strongest physique-recomposition compound ever synthesized. Delivers staggering muscle growth (+185%), brutal fat incineration (+85% fat burn), and terrifying melee strength for 4 days.\n\nSevere Warning: Causes night sweats, faster fatigue, volatile irritability ("Tren Rage"), and heavy Hormonal &amp; Cardiovascular Strain. Keep PCT Complex on hand.</description>
+    <descriptionHyperlinks>
+      <HediffDef>GymExp_TrenboloneCycle</HediffDef>
+      <HediffDef>GymExp_SteroidStrain</HediffDef>
+    </descriptionHyperlinks>
+    <graphicData>
+      <texPath>Things/Item/Gym/Trenbolone</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.20</drawSize>
+    </graphicData>
+    <rotatable>false</rotatable>
+    <statBases>
+      <WorkToMake>1100</WorkToMake>
+      <MarketValue>135</MarketValue>
+      <Mass>0.08</Mass>
+    </statBases>
+    <techLevel>Industrial</techLevel>
+    <ingestible>
+      <foodType>Processed, Fluid</foodType>
+      <preferability>NeverForNutrition</preferability>
+      <drugCategory>Hard</drugCategory>
+      <baseIngestTicks>90</baseIngestTicks>
+      <ingestSound>Ingest_Inject</ingestSound>
+      <ingestCommandString>Inject {0}</ingestCommandString>
+      <ingestReportString>Injecting {0}.</ingestReportString>
+      <chairSearchRadius>0</chairSearchRadius>
+      <outcomeDoers>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>GymExp_TrenboloneCycle</hediffDef>
+          <severity>1.0</severity>
+        </li>
+        <li Class="GymExpansion.IngestionOutcomeDoer_GymSupplement">
+          <supplementKind>Trenbolone</supplementKind>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <recipeMaker>
+      <researchPrerequisite>GymExp_Res_SportsPharma</researchPrerequisite>
+      <recipeUsers>
+        <li>DrugLab</li>
+      </recipeUsers>
+      <soundWorking>Recipe_Drug</soundWorking>
+      <displayPriority>1466</displayPriority>
+    </recipeMaker>
+    <costList>
+      <Neutroamine>4</Neutroamine>
+      <Yayo>1</Yayo>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Drug">
+        <listOrder>1130</listOrder>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- 4. Anavar / Oxandrolone (Clean Lean Cutting Oral) -->
+  <ThingDef ParentName="MakeableDrugPillBase">
+    <defName>GymExp_Anavar</defName>
+    <label>Anavar (Oxandrolone)</label>
+    <description>A refined, crisp white dihydrotestosterone-derived oral tablet prized by sprinters, martial artists, and physique athletes. Carves dense, dry lean muscle (+85% muscle gain) while torching stubborn fat (+60% fat burn) with the lowest hormonal strain of any anabolic compound.\n\nSignature PED for sculpting lightning-fast Shredded Athletes without bulky water weight.</description>
+    <descriptionHyperlinks>
+      <HediffDef>GymExp_AnavarCycle</HediffDef>
+      <HediffDef>GymExp_SteroidStrain</HediffDef>
+    </descriptionHyperlinks>
+    <graphicData>
+      <texPath>Things/Item/Gym/Anavar</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.20</drawSize>
+    </graphicData>
+    <rotatable>false</rotatable>
+    <statBases>
+      <WorkToMake>850</WorkToMake>
+      <MarketValue>95</MarketValue>
+      <Mass>0.06</Mass>
+    </statBases>
+    <techLevel>Industrial</techLevel>
+    <ingestible>
+      <preferability>NeverForNutrition</preferability>
+      <drugCategory>Medical</drugCategory>
+      <outcomeDoers>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>GymExp_AnavarCycle</hediffDef>
+          <severity>1.0</severity>
+        </li>
+        <li Class="GymExpansion.IngestionOutcomeDoer_GymSupplement">
+          <supplementKind>Anavar</supplementKind>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <recipeMaker>
+      <researchPrerequisite>GymExp_Res_SportsPharma</researchPrerequisite>
+      <recipeUsers>
+        <li>DrugLab</li>
+      </recipeUsers>
+      <soundWorking>Recipe_Drug</soundWorking>
+      <displayPriority>1464</displayPriority>
+    </recipeMaker>
+    <costList>
+      <Neutroamine>3</Neutroamine>
+      <MedicineIndustrial>1</MedicineIndustrial>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Drug">
+        <listOrder>1135</listOrder>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- 5. Deca-Durabolin / Nandrolone Decanoate (Mass & Joint Recovery Injectable) -->
+  <ThingDef ParentName="MakeableDrugBase">
+    <defName>GymExp_DecaDurabolin</defName>
+    <label>Deca-Durabolin (Nandrolone)</label>
+    <description>A smooth, slow-release injectable 19-nor anabolic famous for lubricating aching joints, boosting collagen synthesis, and packing thick, durable strength onto heavy compound lifters (+125% muscle gain, reduced pain, and faster natural healing for 6 days).\n\nIdeal companion to Testosterone Enanthate during heavy off-season bulks.</description>
+    <descriptionHyperlinks>
+      <HediffDef>GymExp_DecaCycle</HediffDef>
+      <HediffDef>GymExp_SteroidStrain</HediffDef>
+    </descriptionHyperlinks>
+    <graphicData>
+      <texPath>Things/Item/Gym/DecaDurabolin</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.20</drawSize>
+    </graphicData>
+    <rotatable>false</rotatable>
+    <statBases>
+      <WorkToMake>900</WorkToMake>
+      <MarketValue>88</MarketValue>
+      <Mass>0.08</Mass>
+    </statBases>
+    <techLevel>Industrial</techLevel>
+    <ingestible>
+      <foodType>Processed, Fluid</foodType>
+      <preferability>NeverForNutrition</preferability>
+      <drugCategory>Medical</drugCategory>
+      <baseIngestTicks>90</baseIngestTicks>
+      <ingestSound>Ingest_Inject</ingestSound>
+      <ingestCommandString>Inject {0}</ingestCommandString>
+      <ingestReportString>Injecting {0}.</ingestReportString>
+      <chairSearchRadius>0</chairSearchRadius>
+      <outcomeDoers>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>GymExp_DecaCycle</hediffDef>
+          <severity>1.0</severity>
+        </li>
+        <li Class="GymExpansion.IngestionOutcomeDoer_GymSupplement">
+          <supplementKind>Deca</supplementKind>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <recipeMaker>
+      <researchPrerequisite>GymExp_Res_SportsPharma</researchPrerequisite>
+      <recipeUsers>
+        <li>DrugLab</li>
+      </recipeUsers>
+      <soundWorking>Recipe_Drug</soundWorking>
+      <displayPriority>1462</displayPriority>
+    </recipeMaker>
+    <costList>
+      <Neutroamine>3</Neutroamine>
+      <MedicineHerbal>2</MedicineHerbal>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Drug">
+        <listOrder>1140</listOrder>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- 6. Winstrol / Stanozolol (Dry Athletic Speed & Cutting Oral) -->
+  <ThingDef ParentName="MakeableDrugPillBase">
+    <defName>GymExp_Winstrol</defName>
+    <label>Winstrol (Stanozolol)</label>
+    <description>A fast-acting, ultra-dry cutting and sprint-performance compound favored by track athletes and combat specialists. Strips subcutaneous water and body fat (+50% fat burn), adds crisp lean strength (+75% muscle gain), and noticeably boosts movement speed and melee dodge for 3.5 days—at the cost of mild joint dryness.</description>
+    <descriptionHyperlinks>
+      <HediffDef>GymExp_WinstrolCycle</HediffDef>
+      <HediffDef>GymExp_SteroidStrain</HediffDef>
+    </descriptionHyperlinks>
+    <graphicData>
+      <texPath>Things/Item/Gym/Winstrol</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.20</drawSize>
+    </graphicData>
+    <rotatable>false</rotatable>
+    <statBases>
+      <WorkToMake>780</WorkToMake>
+      <MarketValue>82</MarketValue>
+      <Mass>0.06</Mass>
+    </statBases>
+    <techLevel>Industrial</techLevel>
+    <ingestible>
+      <preferability>NeverForNutrition</preferability>
+      <drugCategory>Medical</drugCategory>
+      <outcomeDoers>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>GymExp_WinstrolCycle</hediffDef>
+          <severity>1.0</severity>
+        </li>
+        <li Class="GymExpansion.IngestionOutcomeDoer_GymSupplement">
+          <supplementKind>Winstrol</supplementKind>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <recipeMaker>
+      <researchPrerequisite>GymExp_Res_SportsPharma</researchPrerequisite>
+      <recipeUsers>
+        <li>DrugLab</li>
+      </recipeUsers>
+      <soundWorking>Recipe_Drug</soundWorking>
+      <displayPriority>1460</displayPriority>
+    </recipeMaker>
+    <costList>
+      <Neutroamine>2</Neutroamine>
+      <RawHops>4</RawHops>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Drug">
+        <listOrder>1145</listOrder>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- 7. PCT Complex (Clomid & Nolvadex Post-Cycle Recovery) -->
+  <ThingDef ParentName="MakeableDrugPillBase">
+    <defName>GymExp_PCTComplex</defName>
+    <label>PCT Complex (Clomid &amp; Nolvadex)</label>
+    <description>A pharmaceutical Post-Cycle Therapy blister pack combining selective estrogen receptor modulators (Clomiphene &amp; Tamoxifen) with hepatic support extracts. Rapidly restores natural endocrine balance and clears 55% of accumulated Steroid Hormonal Strain per dose—essential for keeping enhanced colonists healthy long-term.</description>
+    <descriptionHyperlinks>
+      <HediffDef>GymExp_SteroidStrain</HediffDef>
+    </descriptionHyperlinks>
+    <graphicData>
+      <texPath>Things/Item/Gym/PCTComplex</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.20</drawSize>
+    </graphicData>
+    <rotatable>false</rotatable>
+    <statBases>
+      <WorkToMake>550</WorkToMake>
+      <MarketValue>48</MarketValue>
+      <Mass>0.05</Mass>
+    </statBases>
+    <techLevel>Industrial</techLevel>
+    <ingestible>
+      <preferability>NeverForNutrition</preferability>
+      <drugCategory>Medical</drugCategory>
+      <outcomeDoers>
+        <li Class="GymExpansion.IngestionOutcomeDoer_GymSupplement">
+          <supplementKind>PCT</supplementKind>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <recipeMaker>
+      <researchPrerequisite>GymExp_Res_SportsPharma</researchPrerequisite>
+      <recipeUsers>
+        <li>DrugLab</li>
+      </recipeUsers>
+      <soundWorking>Recipe_Drug</soundWorking>
+      <displayPriority>1458</displayPriority>
+    </recipeMaker>
+    <costList>
+      <Neutroamine>1</Neutroamine>
+      <MedicineHerbal>2</MedicineHerbal>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Drug">
+        <listOrder>1150</listOrder>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

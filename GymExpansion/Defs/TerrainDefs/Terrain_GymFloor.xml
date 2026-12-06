@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <TerrainDef ParentName="FloorBase">
+    <defName>GymExp_RubberFloor</defName>
+    <label>rubber gym mat</label>
+    <description>High-density vulcanized interlocking rubber tiles speckled with traction flecks. Absorbs dropped barbells, resists sweat and dirt, cleans quickly, and gives your colony fitness center an unmistakable athletic finish.</description>
+    <texturePath>Terrain/Surfaces/GymRubberFloor</texturePath>
+    <edgeType>Hard</edgeType>
+    <renderPrecedence>245</renderPrecedence>
+    <isPaintable>true</isPaintable>
+    <designationCategory>GymExp_BuildTab</designationCategory>
+    <statBases>
+      <Beauty>2</Beauty>
+      <Cleanliness>0.25</Cleanliness>
+      <WorkToBuild>180</WorkToBuild>
+      <CleaningTimeFactor>0.70</CleaningTimeFactor>
+      <Flammability>0.35</Flammability>
+    </statBases>
+    <costList>
+      <Steel>1</Steel>
+      <Cloth>2</Cloth>
+    </costList>
+    <uiOrder>2250</uiOrder>
+    <researchPrerequisites>
+      <li>GymExp_Res_BasicIron</li>
+    </researchPrerequisites>
+  </TerrainDef>
+</Defs>

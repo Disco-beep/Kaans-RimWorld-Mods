@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Kaan's Martial Arts</name>
+  <author>Kaan</author>
+  <packageId>kaan.martialarts</packageId>
+  <supportedVersions>
+    <li>1.6</li>
+    <li>1.7</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+      <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>kaan.gymexpansion</li>
+    <li>choco.combatmotion</li>
+    <li>Ludeon.RimWorld</li>
+    <li>Ludeon.RimWorld.Royalty</li>
+    <li>Ludeon.RimWorld.Ideology</li>
+    <li>Ludeon.RimWorld.Biotech</li>
+    <li>Ludeon.RimWorld.Anomaly</li>
+    <li>Ludeon.RimWorld.Odyssey</li>
+  </loadAfter>
+  <description>Discipline, technique, and raw combat mastery on the Rim.
+
+Kaan's Martial Arts brings 5 grounded real-world fighting disciplines—plus 2 secret unlockable master disciplines: Ancient Greek Pankration (648 BC) and Blindfolded Mushin (Chi Sao)—to RimWorld 1.6 &amp; 1.7! Every discipline features 0-100 Mastery, Belt Ranks (White to Black Belt &amp; Grandmaster), and 10 progressive active combat techniques (70 core moves + 7 bonus Blunt-weapon integrated moves = 77 total techniques!).
+
+Unarmed-focused at its core with animated punching fists, yet seamlessly compatible with Blunt and Sharp/Piercing weapons: wielding any Blunt weapon (Brass Knuckles, Bo Staff, Iron Tonfa, clubs, maces, hammers) works simultaneously with your fighting style and unlocks bonus weapon-integrated maneuvers, while sharp blades &amp; spears (Combat Tanto, Spartan Dory Spear) gain tactical precision and Heavyweight fighters / high-belt masters scale real Armor Penetration to crack heavy armor and mechanoids.
+
+Build a complete Dojo with 5 custom-animated solo training stations (Speed Bag, Wing Chun Wooden Dummy, Makiwara Post, Grappling Dummy, Heavy Tire) and 3 live 2-colonist Sparring Arenas (Tatami Mat, Boxing Ring, MMA Octagon Cage), then host Colony Fight Night championships!
+
+Works 100% standalone (Harmony only) and automatically integrates with Kaan's Gym Expansion—importing live Weight Classes (Featherweight to Super Heavyweight), Muscle Mass, Lean Athlete speed, and Punch Force PRs directly into Knockout Power, Knockback, Grappling, and Armor Penetration!</description>
+</ModMetaData>

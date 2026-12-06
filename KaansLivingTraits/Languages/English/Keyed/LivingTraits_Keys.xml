@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LT_TabLabel>Growth</LT_TabLabel>
+  <LT_SettingsTitle>Kaan's Living Traits</LT_SettingsTitle>
+  <LT_GrowthSpeed>Trait Growth Speed Multiplier</LT_GrowthSpeed>
+  <LT_MaxTraits>Max Total Traits per Colonist</LT_MaxTraits>
+  <LT_AllowNegative>Allow Grimdark Negative Trait Evolution (e.g. Bloodlust, Depressive)</LT_AllowNegative>
+  <LT_AllowOvercome>Enable Overcoming Incapabilities (Dumb Labor, Firefighting, etc.)</LT_AllowOvercome>
+  <LT_AllowShedBad>Allow Overcoming &amp; Removing Negative Traits (Lazy, Wimp, Abrasive...)</LT_AllowShedBad>
+  <LT_ShowLetters>Show Letter Notifications on Trait Breakthroughs</LT_ShowLetters>
+  <LT_OvercomeDays>Days Required to Overcome an Incapability</LT_OvercomeDays>
+</LanguageData>

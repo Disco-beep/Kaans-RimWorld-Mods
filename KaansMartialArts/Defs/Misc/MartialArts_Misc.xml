@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Architect Menu Tab: Dojo -->
+  <DesignationCategoryDef>
+    <defName>MA_BuildTab</defName>
+    <label>Dojo</label>
+    <order>445</order>
+    <specialDesignatorClasses>
+      <li>Designator_Cancel</li>
+      <li>Designator_Deconstruct</li>
+    </specialDesignatorClasses>
+  </DesignationCategoryDef>
+
+  <!-- Bottom-Bar Main Tab: Dojo -->
+  <MainButtonDef>
+    <defName>MA_DojoTab</defName>
+    <label>dojo</label>
+    <description>Open the Colony Dojo &amp; Martial Arts Center to inspect fighters, belts, weight classes, active fighting styles, and host Colony Fight Nights.</description>
+    <tabWindowClass>KaansMartialArts.MainTabWindow_Dojo</tabWindowClass>
+    <order>84</order>
+    <minimized>false</minimized>
+  </MainButtonDef>
+
+  <!-- Dedicated Room Role: Dojo -->
+  <RoomRoleDef>
+    <defName>MA_DojoRoom</defName>
+    <label>dojo</label>
+    <workerClass>KaansMartialArts.RoomRoleWorker_Dojo</workerClass>
+    <relatedStats>
+      <li>Impressiveness</li>
+      <li>Beauty</li>
+      <li>Space</li>
+      <li>Cleanliness</li>
+    </relatedStats>
+  </RoomRoleDef>
+
+  <!-- Dojo Tatami Flooring -->
+  <TerrainDef ParentName="FloorBase">
+    <defName>MA_DojoTatamiFloor</defName>
+    <label>dojo tatami mat floor</label>
+    <description>Tightly woven traditional straw tatami mats with dark charcoal fabric edging. Cushions throws and takedowns while giving any Dojo a serene, disciplined atmosphere.</description>
+    <renderPrecedence>242</renderPrecedence>
+    <texturePath>Terrain/Surfaces/DojoTatamiFloor</texturePath>
+    <designationCategory>MA_BuildTab</designationCategory>
+    <researchPrerequisites>
+      <li>MA_Res_TraditionalDojo</li>
+    </researchPrerequisites>
+    <statBases>
+      <WorkToBuild>160</WorkToBuild>
+      <Beauty>2</Beauty>
+      <Cleanliness>0.2</Cleanliness>
+      <Flammability>0.4</Flammability>
+    </statBases>
+    <costList>
+      <Cloth>4</Cloth>
+      <WoodLog>2</WoodLog>
+    </costList>
+  </TerrainDef>
+
+  <!-- Jobs -->
+  <JobDef>
+    <defName>MA_DojoTrain</defName>
+    <driverClass>KaansMartialArts.JobDriver_DojoTrain</driverClass>
+    <reportString>training martial arts at TargetA.</reportString>
+    <joyDuration>2300</joyDuration>
+    <joyMaxParticipants>1</joyMaxParticipants>
+    <joySkill>Melee</joySkill>
+    <joyXpPerTick>0.04</joyXpPerTick>
+    <joyKind>MA_MartialTraining</joyKind>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <JobDef>
+    <defName>MA_LiveSpar</defName>
+    <driverClass>KaansMartialArts.JobDriver_LiveSpar</driverClass>
+    <reportString>sparring in TargetA.</reportString>
+    <joyDuration>2400</joyDuration>
+    <joyMaxParticipants>2</joyMaxParticipants>
+    <joySkill>Melee</joySkill>
+    <joyXpPerTick>0.055</joyXpPerTick>
+    <joyKind>MA_MartialTraining</joyKind>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <!-- Joy Kind & Autonomous Joy Givers -->
+  <JoyKindDef>
+    <defName>MA_MartialTraining</defName>
+    <label>martial arts</label>
+  </JoyKindDef>
+
+  <JoyGiverDef>
+    <defName>MA_TrainAtDojo</defName>
+    <giverClass>KaansMartialArts.JoyGiver_DojoTrain</giverClass>
+    <baseChance>4.2</baseChance>
+    <thingDefs>
+      <li>MA_SpeedBag</li>
+      <li>MA_WoodenDummy</li>
+      <li>MA_MakiwaraPost</li>
+      <li>MA_GrapplingDummy</li>
+      <li>MA_HeavyTire</li>
+    </thingDefs>
+    <jobDef>MA_DojoTrain</jobDef>
+    <joyKind>MA_MartialTraining</joyKind>
+    <requiredCapacities>
+      <li>Manipulation</li>
+      <li>Moving</li>
+    </requiredCapacities>
+  </JoyGiverDef>
+
+  <JoyGiverDef>
+    <defName>MA_LiveSparringJoy</defName>
+    <giverClass>KaansMartialArts.JoyGiver_LiveSpar</giverClass>
+    <baseChance>4.6</baseChance>
+    <jobDef>MA_LiveSpar</jobDef>
+    <joyKind>MA_MartialTraining</joyKind>
+    <requiredCapacities>
+      <li>Manipulation</li>
+      <li>Moving</li>
+    </requiredCapacities>
+  </JoyGiverDef>
+
+</Defs>

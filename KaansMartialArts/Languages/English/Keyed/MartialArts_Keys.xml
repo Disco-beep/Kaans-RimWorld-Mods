@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Mod Settings -->
+  <MA_SettingsTitle>Kaan's Martial Arts</MA_SettingsTitle>
+  <MA_SettingTrainSpeed>Mastery Training Speed Multiplier: {0}x</MA_SettingTrainSpeed>
+  <MA_SettingPassiveBonuses>Enable Passive Martial Combat Bonuses</MA_SettingPassiveBonuses>
+  <MA_SettingPassiveBonusesDesc>Style Mastery grants balanced passive melee damage and dodge bonuses for unarmed and compatible melee styles.</MA_SettingPassiveBonusesDesc>
+  <MA_SettingHeavyAP>Enable Level &amp; Heavyweight Armor Penetration</MA_SettingHeavyAP>
+  <MA_SettingHeavyAPDesc>High Belt Ranks and Heavyweight / Super Heavyweight fighters (automatically synced with Gym Expansion!) gain progressive Armor Penetration.</MA_SettingHeavyAPDesc>
+  <MA_SettingBluntSynergy>Enable Blunt Weapon Simultaneous Synergy</MA_SettingBluntSynergy>
+  <MA_SettingBluntSynergyDesc>Wielding any Blunt weapon (Bo Staff, Tonfa, Brass Knuckles, clubs, maces) works simultaneously with Martial Arts and unlocks bonus Blunt techniques.</MA_SettingBluntSynergyDesc>
+  <MA_SettingSharpSynergy>Enable Sharp / Piercing Weapon Synergy</MA_SettingSharpSynergy>
+  <MA_SettingSharpSynergyDesc>Allows knives, tantos, spears, and blades to receive tactical martial precision bonuses.</MA_SettingSharpSynergyDesc>
+  <MA_SettingAutoCast>Enable Auto-Cast Techniques by Default</MA_SettingAutoCast>
+  <MA_SettingAutoCastDesc>Colonists automatically weave unlocked Martial Arts techniques during melee fights (can be toggled per pawn).</MA_SettingAutoCastDesc>
+  <MA_SettingCallouts>Show Floating Combat &amp; Sparring Callouts</MA_SettingCallouts>
+  <MA_SettingCalloutsDesc>Displays crisp floating callouts ("KNOCKOUT!", "DISARMED!", "CHOKED OUT!", "Clean jab!") during sparring and combat.</MA_SettingCalloutsDesc>
+  <MA_SettingReset>Reset to Defaults</MA_SettingReset>
+
+  <!-- UI & Interactions -->
+  <MA_TabLabel>Martial Arts</MA_TabLabel>
+  <MA_OrderTrain>Train martial arts at {0}</MA_OrderTrain>
+  <MA_OrderPracticeArena>Practice drills in {0}</MA_OrderPracticeArena>
+  <MA_OrderSparWith>Spar live with {0} in {1}</MA_OrderSparWith>
+  <MA_OutOfRange>{0} target is out of range!</MA_OutOfRange>
+  <MA_BeltPromotedMsg>{0} earned their {1} in {2}!</MA_BeltPromotedMsg>
+
+  <!-- Fight Night -->
+  <MA_FightNightNeedTwo>You need at least 2 healthy colonists to host Colony Fight Night!</MA_FightNightNeedTwo>
+  <MA_FightNightNeedArena>Build a Tatami Sparring Mat, Boxing Ring, or MMA Octagon Cage first to host Colony Fight Night!</MA_FightNightNeedArena>
+  <MA_FightNightLetterTitle>Colony Fight Night Champion!</MA_FightNightLetterTitle>
+  <MA_FightNightLetterBody>Colony Fight Night lit up the {6}!\n\nIn a thrilling main event, {0}{1} defeated {4} ({5}) using {2} ({3}) to claim the title of Colony Fight Champion!\n\nAll spectators gained a mood boost, both fighters gained heavy Mastery experience, and {0} receives the 10-day Colony Fight Champion buff.</MA_FightNightLetterBody>
+
+</LanguageData>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ThoughtDef>
+    <defName>MA_GoodTraining</defName>
+    <durationDays>0.75</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>sharpened martial technique</label>
+        <description>Drilling strikes and footwork left my mind calm and my reflexes sharp.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>MA_GreatSparring</defName>
+    <durationDays>1.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>exhilarating sparring session</label>
+        <description>Trading clean rounds in the ring gets the blood pumping like nothing else!</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>MA_SparringPartnerOpinion</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>10</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackLimitForSameOtherPawn>2</stackLimitForSameOtherPawn>
+    <stages>
+      <li>
+        <label>sparring partner</label>
+        <baseOpinionOffset>8</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>MA_ImpressiveDojo</defName>
+    <durationDays>0.75</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li><label>decent dojo</label><description>Trained in a decent dojo.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>slightly impressive dojo</label><description>Our dojo has a great atmosphere.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>somewhat impressive dojo</label><description>A clean, inspiring martial arts hall.</description><baseMoodEffect>3</baseMoodEffect></li>
+      <li><label>very impressive dojo</label><description>Training in such an impressive dojo makes me feel unstoppable.</description><baseMoodEffect>4</baseMoodEffect></li>
+      <li><label>extremely impressive dojo</label><description>A grandmaster-worthy fighting sanctuary!</description><baseMoodEffect>5</baseMoodEffect></li>
+      <li><label>unbelievably impressive dojo</label><description>The greatest martial arts dojo on the Rim!</description><baseMoodEffect>6</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>MA_FightNightFun</defName>
+    <durationDays>2.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>colony fight night</label>
+        <description>Cheering around the ring during Colony Fight Night was electric!</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>MA_FightChampionThought</defName>
+    <durationDays>10</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>colony fight champion</label>
+        <description>I won Colony Fight Night—nobody in this settlement can step into the ring with me!</description>
+        <baseMoodEffect>8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>MA_BeltPromoted</defName>
+    <durationDays>4.0</durationDays>
+    <stackLimit>2</stackLimit>
+    <stages>
+      <li>
+        <label>earned new martial belt</label>
+        <description>All those hours of drilling and sparring paid off—I earned my next belt rank!</description>
+        <baseMoodEffect>7</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

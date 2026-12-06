@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <MainButtonDef>
+    <defName>GymExp_MainTab</defName>
+    <label>gym</label>
+    <description>Manage your colony's dynamic height, weight, muscle and fat ratios, assign Lean or Bulk training goals, inspect gym equipment, and monitor anabolic steroid cycles.</description>
+    <tabWindowClass>GymExpansion.MainTabWindow_Gym</tabWindowClass>
+    <order>67</order>
+    <validWithoutMap>false</validWithoutMap>
+    <closesWorldView>true</closesWorldView>
+  </MainButtonDef>
+
+</Defs>

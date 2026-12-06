@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <RimHUD.CustomValueDef MayRequire="Jaxe.RimHUD">
+    <defName>GymExp_RimHud_Physique</defName>
+    <label>Physique (Height &amp; Weight)</label>
+    <description>Displays the colonist's height, weight, and physique archetype. Click to open the Physique tab.</description>
+    <apiVersion>1</apiVersion>
+    <defClass>GymExpansion.RimHud_PhysiqueValue</defClass>
+    <textStyle>Small</textStyle>
+  </RimHUD.CustomValueDef>
+
+  <RimHUD.CustomValueDef MayRequire="Jaxe.RimHUD">
+    <defName>GymExp_RimHud_PRs</defName>
+    <label>Gym PRs (Bench / Squat / Deadlift)</label>
+    <description>Displays the colonist's Bench Press, Squat, and Deadlift personal records in kg.</description>
+    <apiVersion>1</apiVersion>
+    <defClass>GymExpansion.RimHud_PRValue</defClass>
+    <textStyle>Small</textStyle>
+  </RimHUD.CustomValueDef>
+
+  <RimHUD.CustomBarDef MayRequire="Jaxe.RimHUD">
+    <defName>GymExp_RimHud_MuscleBar</defName>
+    <label>Muscle Mass Bar</label>
+    <description>Displays a live progress bar for the colonist's skeletal muscle mass and percentage.</description>
+    <apiVersion>1</apiVersion>
+    <defClass>GymExpansion.RimHud_MuscleBar</defClass>
+    <textStyle>Small</textStyle>
+    <colorStyle>LowToMain</colorStyle>
+  </RimHUD.CustomBarDef>
+
+  <RimHUD.CustomBarDef MayRequire="Jaxe.RimHUD">
+    <defName>GymExp_RimHud_BodyFatBar</defName>
+    <label>Body Fat Bar</label>
+    <description>Displays a live progress bar for the colonist's body fat mass and percentage.</description>
+    <apiVersion>1</apiVersion>
+    <defClass>GymExpansion.RimHud_BodyFatBar</defClass>
+    <textStyle>Small</textStyle>
+    <colorStyle>MainToLow</colorStyle>
+  </RimHUD.CustomBarDef>
+
+</Defs>

@@ -1,0 +1,481 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <HediffDef>
+    <defName>GymExp_CryoRegen</defName>
+    <label>cryo-cellular regeneration</label>
+    <description>Sub-zero glitterworld cryo-therapy has flushed all muscular inflammation, repaired torn fibers, and accelerated cellular recovery. Blocks workout soreness, eases pain, and boosts immunity.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.38, 0.90, 1.00)</defaultLabelColor>
+    <isBad>false</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-0.65</severityPerDay>
+        <showHoursToRecover>true</showHoursToRecover>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <painFactor>0.72</painFactor>
+        <restFallFactor>0.88</restFallFactor>
+        <statOffsets>
+          <ImmunityGainSpeed>0.12</ImmunityGainSpeed>
+        </statOffsets>
+        <statFactors>
+          <InjuryHealingFactor>1.25</InjuryHealingFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- Training & Supplement Hediffs -->
+  <HediffDef>
+    <defName>GymExp_WorkoutPump</defName>
+    <label>workout pump</label>
+    <description>Blood-engorged, activated muscle fibers fresh from resistance training. Boosts melee damage, carrying capacity, and keeps the body primed to convert meals into lean muscle.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.95, 0.55, 0.25)</defaultLabelColor>
+    <isBad>false</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-1.2</severityPerDay>
+        <showHoursToRecover>true</showHoursToRecover>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MeleeDamageFactor>0.04</MeleeDamageFactor>
+          <CarryingCapacity>6</CarryingCapacity>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>GymExp_CardioEndurance</defName>
+    <label>cardio conditioning</label>
+    <description>Elevated VO2 max and cardiovascular stamina built through running, boxing, and high-rep isolation circuits. Increases movement speed and slows rest drain.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.35, 0.85, 0.65)</defaultLabelColor>
+    <isBad>false</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-0.25</severityPerDay>
+        <showHoursToRecover>true</showHoursToRecover>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>warmed up</label>
+        <minSeverity>0.01</minSeverity>
+        <restFallFactor>0.96</restFallFactor>
+        <statOffsets>
+          <MoveSpeed>0.08</MoveSpeed>
+        </statOffsets>
+      </li>
+      <li>
+        <label>conditioned</label>
+        <minSeverity>0.50</minSeverity>
+        <restFallFactor>0.90</restFallFactor>
+        <statOffsets>
+          <MoveSpeed>0.16</MoveSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>GymExp_ProteinBoost</defName>
+    <label>protein synthesis boost</label>
+    <description>Rich dietary amino acids circulating in the bloodstream. Amplifies muscle mass gained from resistance training by +35%.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.45, 0.78, 0.98)</defaultLabelColor>
+    <isBad>false</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-1.0</severityPerDay>
+        <showHoursToRecover>true</showHoursToRecover>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <WorkSpeedGlobal>0.02</WorkSpeedGlobal>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>GymExp_PreWorkoutHigh</defName>
+    <label>pre-workout surge</label>
+    <description>Stimulant-fueled focus and vascular drive from a pre-workout mix. Accelerates workout gains by +20% and boosts alertness.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.98, 0.85, 0.25)</defaultLabelColor>
+    <isBad>false</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-2.0</severityPerDay>
+        <showHoursToRecover>true</showHoursToRecover>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <restFallFactor>0.85</restFallFactor>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>0.08</offset>
+          </li>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>0.05</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>GymExp_MuscleSoreness</defName>
+    <label>muscle soreness</label>
+    <description>Mild delayed-onset muscle soreness after heavy lifting. A sign of muscle fibers repairing and growing stronger.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.85, 0.65, 0.45)</defaultLabelColor>
+    <isBad>false</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-1.5</severityPerDay>
+        <showHoursToRecover>true</showHoursToRecover>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <painOffset>0.04</painOffset>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>GymExp_MuscleStrain</defName>
+    <label>muscle strain</label>
+    <description>An acute overtraining strain caused by pushing heavy compound lifts while exhausted or overloaded. Reduces mobility and lifting capacity until rested or soothed in an Ice Bath or Gym Sauna.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.92, 0.45, 0.35)</defaultLabelColor>
+    <isBad>true</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-0.55</severityPerDay>
+        <showHoursToRecover>true</showHoursToRecover>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <painOffset>0.12</painOffset>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.14</offset>
+          </li>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.10</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>GymExp_IceBathRecovery</defName>
+    <label>cold-plunge recovery</label>
+    <description>Invigorating cold-water immersion after heavy training. Reduces inflammation and pain sensitivity while keeping soreness at bay for a full day.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.42, 0.84, 0.96)</defaultLabelColor>
+    <isBad>false</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-1.0</severityPerDay>
+        <showHoursToRecover>true</showHoursToRecover>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <painFactor>0.82</painFactor>
+        <restFallFactor>0.90</restFallFactor>
+        <statOffsets>
+          <MoveSpeed>0.10</MoveSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>GymExp_SaunaRelaxed</defName>
+    <label>sauna recovery</label>
+    <description>Deep dry-heat muscular relaxation from the gym cedar sauna. Boosts natural healing, eases fatigue, and protects against training soreness.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.96, 0.72, 0.42)</defaultLabelColor>
+    <isBad>false</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-1.0</severityPerDay>
+        <showHoursToRecover>true</showHoursToRecover>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <naturalHealingFactor>1.25</naturalHealingFactor>
+        <restFallFactor>0.88</restFallFactor>
+        <statOffsets>
+          <MentalBreakThreshold>-0.04</MentalBreakThreshold>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>GymExp_ColonyChampion</defName>
+    <label>colony strongest champion</label>
+    <description>Reigning winner of the Colony Lifting Meet! Carries undeniable confidence and competitive drive for 10 days.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.98, 0.84, 0.28)</defaultLabelColor>
+    <isBad>false</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-0.10</severityPerDay>
+        <showHoursToRecover>true</showHoursToRecover>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MeleeDamageFactor>0.05</MeleeDamageFactor>
+          <CarryingCapacity>8</CarryingCapacity>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- === ANABOLIC STEROID CYCLES (Balanced risk-reward: train on-cycle to grow past the natural limit!) === -->
+
+  <HediffDef>
+    <defName>GymExp_TestosteroneCycle</defName>
+    <label>Testosterone Enanthate</label>
+    <description>Elevated exogenous testosterone levels. Unlocks supraphysiological muscle growth (+55% training muscle gain), improves recovery, and moderately raises melee strength.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.95, 0.42, 0.32)</defaultLabelColor>
+    <isBad>false</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-0.20</severityPerDay>
+        <showHoursToRecover>true</showHoursToRecover>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <restFallFactor>0.94</restFallFactor>
+        <statOffsets>
+          <MeleeDamageFactor>0.08</MeleeDamageFactor>
+          <CarryingCapacity>8</CarryingCapacity>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>GymExp_DianabolCycle</defName>
+    <label>Dianabol</label>
+    <description>Active Methandrostenolone cycle. Supercharges glycogen storage and hypertrophy (+75% training muscle gain) with solid pressing and carrying strength, at the cost of higher hunger and strain.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.96, 0.38, 0.56)</defaultLabelColor>
+    <isBad>false</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-0.28</severityPerDay>
+        <showHoursToRecover>true</showHoursToRecover>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <hungerRateFactor>1.18</hungerRateFactor>
+        <statOffsets>
+          <MeleeDamageFactor>0.12</MeleeDamageFactor>
+          <CarryingCapacity>12</CarryingCapacity>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>GymExp_TrenboloneCycle</defName>
+    <label>Trenbolone Acetate</label>
+    <description>Extreme 19-nor anabolic state. Produces massive training hypertrophy (+100%) and fat stripping (+55%) alongside fierce melee power, but causes restless sleep, elevated aggression, and heavy hormonal strain.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.98, 0.22, 0.22)</defaultLabelColor>
+    <isBad>false</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-0.25</severityPerDay>
+        <showHoursToRecover>true</showHoursToRecover>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <restFallFactor>1.30</restFallFactor>
+        <hungerRateFactor>1.25</hungerRateFactor>
+        <painFactor>0.88</painFactor>
+        <statOffsets>
+          <MeleeDamageFactor>0.16</MeleeDamageFactor>
+          <CarryingCapacity>15</CarryingCapacity>
+          <MentalBreakThreshold>0.12</MentalBreakThreshold>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>GymExp_AnavarCycle</defName>
+    <label>Anavar</label>
+    <description>Clean Oxandrolone cutting cycle. Preserves and builds lean, striated muscle (+45%) while stripping body fat (+42%) with minimal hormonal strain—ideal for Shredded Athletes.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.36, 0.90, 0.85)</defaultLabelColor>
+    <isBad>false</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-0.25</severityPerDay>
+        <showHoursToRecover>true</showHoursToRecover>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MoveSpeed>0.10</MoveSpeed>
+          <MeleeDodgeChance>1.5</MeleeDodgeChance>
+          <MeleeDamageFactor>0.05</MeleeDamageFactor>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>GymExp_DecaCycle</defName>
+    <label>Deca-Durabolin</label>
+    <description>Long-acting Nandrolone cycle. Stimulates dense muscle mass (+65%), cushions joints, dulls minor pain, and enhances natural injury recovery.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.68, 0.48, 0.96)</defaultLabelColor>
+    <isBad>false</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-0.16</severityPerDay>
+        <showHoursToRecover>true</showHoursToRecover>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <painFactor>0.85</painFactor>
+        <naturalHealingFactor>1.20</naturalHealingFactor>
+        <statOffsets>
+          <MeleeDamageFactor>0.10</MeleeDamageFactor>
+          <CarryingCapacity>10</CarryingCapacity>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>GymExp_WinstrolCycle</defName>
+    <label>Winstrol</label>
+    <description>Dry Stanozolol athletic cycle. Sharpens sprint velocity, melee dodge, and lean muscle hardening (+40% muscle, +35% fat burn), with mild joint stiffness.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.96, 0.76, 0.30)</defaultLabelColor>
+    <isBad>false</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-0.28</severityPerDay>
+        <showHoursToRecover>true</showHoursToRecover>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <painOffset>0.04</painOffset>
+        <statOffsets>
+          <MoveSpeed>0.16</MoveSpeed>
+          <MeleeDodgeChance>2.2</MeleeDodgeChance>
+          <WorkSpeedGlobal>0.04</WorkSpeedGlobal>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- Hormonal / Organ Strain from Steroid Abuse -->
+  <HediffDef>
+    <defName>GymExp_SteroidStrain</defName>
+    <label>steroid hormonal strain</label>
+    <description>Accumulated endocrine suppression, elevated blood pressure, and hepatic load from anabolic steroid use—especially when stacking multiple compounds. Clears gradually off-cycle or rapidly with PCT Complex (Clomid &amp; Nolvadex).</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.90, 0.30, 0.25)</defaultLabelColor>
+    <isBad>true</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-0.08</severityPerDay>
+        <showHoursToRecover>true</showHoursToRecover>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>mild</label>
+        <minSeverity>0.01</minSeverity>
+      </li>
+      <li>
+        <label>elevated</label>
+        <minSeverity>0.45</minSeverity>
+        <restFallFactor>1.12</restFallFactor>
+        <capMods>
+          <li>
+            <capacity>BloodFiltration</capacity>
+            <offset>-0.10</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <label>severe</label>
+        <minSeverity>0.75</minSeverity>
+        <painOffset>0.08</painOffset>
+        <restFallFactor>1.25</restFallFactor>
+        <capMods>
+          <li>
+            <capacity>BloodFiltration</capacity>
+            <offset>-0.25</offset>
+          </li>
+          <li>
+            <capacity>BloodPumping</capacity>
+            <offset>-0.15</offset>
+          </li>
+        </capMods>
+        <statOffsets>
+          <MentalBreakThreshold>0.10</MentalBreakThreshold>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+</Defs>

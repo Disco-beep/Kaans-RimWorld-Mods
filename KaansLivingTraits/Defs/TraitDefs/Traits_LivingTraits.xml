@@ -1,0 +1,893 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ================================================================== -->
+  <!-- I. COMBAT & TACTICAL TRAITS (1 - 10)                               -->
+  <!-- ================================================================== -->
+
+  <!-- 1. Deadeye -->
+  <TraitDef>
+    <defName>LT_Deadeye</defName>
+    <commonality>0.45</commonality>
+    <degreeDatas>
+      <li>
+        <label>deadeye</label>
+        <description>[PAWN_nameDef] possesses a razor-sharp eye for wind, lead, and distance. [PAWN_pronoun] lines up lethal shots with uncanny speed and precision.</description>
+        <skillGains><Shooting>3</Shooting></skillGains>
+        <statOffsets><ShootingAccuracyPawn>2.5</ShootingAccuracyPawn></statOffsets>
+        <statFactors><AimingDelayFactor>0.92</AimingDelayFactor></statFactors>
+      </li>
+    </degreeDatas>
+    <conflictingTraits><li>Brawler</li></conflictingTraits>
+  </TraitDef>
+
+  <!-- 2. Shieldwall -->
+  <TraitDef>
+    <defName>LT_Shieldwall</defName>
+    <commonality>0.45</commonality>
+    <degreeDatas>
+      <li>
+        <label>shieldwall</label>
+        <description>[PAWN_nameDef] plants [PAWN_possessive] feet like an anchor in melee, shrugging off slashes and heavy blows that would drop lesser fighters.</description>
+        <skillGains><Melee>2</Melee></skillGains>
+        <statOffsets>
+          <ArmorRating_Blunt>0.12</ArmorRating_Blunt>
+          <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+          <MoveSpeed>-0.18</MoveSpeed>
+        </statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <!-- 3. Adrenaline Junkie -->
+  <TraitDef>
+    <defName>LT_AdrenalineJunkie</defName>
+    <commonality>0.45</commonality>
+    <degreeDatas>
+      <li>
+        <label>adrenaline junkie</label>
+        <description>[PAWN_nameDef] thrives on danger and raw momentum—moving briskly, hitting harder in brawls, and keeping steady nerves under pressure.</description>
+        <statOffsets>
+          <MoveSpeed>0.32</MoveSpeed>
+          <MentalBreakThreshold>-0.05</MentalBreakThreshold>
+        </statOffsets>
+        <statFactors><MeleeDamageFactor>1.12</MeleeDamageFactor></statFactors>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <!-- 4. Cold-Blooded -->
+  <TraitDef>
+    <defName>LT_ColdBlooded</defName>
+    <commonality>0.40</commonality>
+    <degreeDatas>
+      <li>
+        <label>cold-blooded</label>
+        <description>[PAWN_nameDef] stays eerily calm under fire, snapping off quick shots without flinching, though [PAWN_possessive] icy demeanor alienates others.</description>
+        <statOffsets>
+          <MentalBreakThreshold>-0.06</MentalBreakThreshold>
+          <SocialImpact>-0.18</SocialImpact>
+        </statOffsets>
+        <statFactors><AimingDelayFactor>0.88</AimingDelayFactor></statFactors>
+      </li>
+    </degreeDatas>
+    <conflictingTraits><li>Kind</li></conflictingTraits>
+  </TraitDef>
+
+  <!-- 5. Duelist -->
+  <TraitDef>
+    <defName>LT_Duelist</defName>
+    <commonality>0.45</commonality>
+    <degreeDatas>
+      <li>
+        <label>duelist</label>
+        <description>[PAWN_nameDef] fights with disciplined footwork and sharp parries, excelling in close-quarters duels.</description>
+        <skillGains><Melee>3</Melee></skillGains>
+        <statOffsets>
+          <MeleeDodgeChance>5</MeleeDodgeChance>
+          <MeleeHitChance>2.5</MeleeHitChance>
+        </statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <!-- 6. Scavenger -->
+  <TraitDef>
+    <defName>LT_Scavenger</defName>
+    <commonality>0.50</commonality>
+    <degreeDatas>
+      <li>
+        <label>scavenger</label>
+        <description>Used to surviving on the fringes, [PAWN_nameDef] moves fast, packs heavy loads, and effortlessly forages food on the road.</description>
+        <statOffsets>
+          <MoveSpeed>0.25</MoveSpeed>
+          <CarryingCapacity>20</CarryingCapacity>
+          <ForagedNutritionPerDay>0.45</ForagedNutritionPerDay>
+        </statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <!-- 7. Sapper / Demolitionist -->
+  <TraitDef>
+    <defName>LT_Demolitionist</defName>
+    <commonality>0.40</commonality>
+    <degreeDatas>
+      <li>
+        <label>sapper</label>
+        <description>[PAWN_nameDef] knows rock seams, metal salvage, and battlefield hazards inside out—digging fast and sidestepping traps with ease.</description>
+        <statOffsets>
+          <MiningSpeed>0.22</MiningSpeed>
+          <SmeltingSpeed>0.20</SmeltingSpeed>
+        </statOffsets>
+        <statFactors><TrapSpringChance>0.65</TrapSpringChance></statFactors>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <!-- 8. Flanker -->
+  <TraitDef>
+    <defName>LT_Flanker</defName>
+    <commonality>0.45</commonality>
+    <degreeDatas>
+      <li>
+        <label>flanker</label>
+        <description>[PAWN_nameDef] darts between cover and closes angles rapidly, evading counter-strikes while firing swiftly on the move.</description>
+        <statOffsets>
+          <MoveSpeed>0.38</MoveSpeed>
+          <MeleeDodgeChance>3.5</MeleeDodgeChance>
+        </statOffsets>
+        <statFactors><AimingDelayFactor>0.92</AimingDelayFactor></statFactors>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <!-- 9. Unbreakable -->
+  <TraitDef>
+    <defName>LT_Unbreakable</defName>
+    <commonality>0.35</commonality>
+    <degreeDatas>
+      <li>
+        <label>unbreakable</label>
+        <description>[PAWN_nameDef] refuses to fall until [PAWN_possessive] body simply gives out, enduring punishing pain and despair without wavering.</description>
+        <statOffsets>
+          <PainShockThreshold>0.22</PainShockThreshold>
+          <MentalBreakThreshold>-0.07</MentalBreakThreshold>
+        </statOffsets>
+      </li>
+    </degreeDatas>
+    <conflictingTraits><li>Wimp</li></conflictingTraits>
+  </TraitDef>
+
+  <!-- 10. Cautious Scout -->
+  <TraitDef>
+    <defName>LT_CautiousScout</defName>
+    <commonality>0.45</commonality>
+    <degreeDatas>
+      <li>
+        <label>cautious scout</label>
+        <description>[PAWN_nameDef] reads terrain and tracks prey silently, rarely springing traps or startling wildlife while lining up clean shots.</description>
+        <statOffsets>
+          <HuntingStealth>0.22</HuntingStealth>
+          <ShootingAccuracyPawn>1.5</ShootingAccuracyPawn>
+        </statOffsets>
+        <statFactors><TrapSpringChance>0.55</TrapSpringChance></statFactors>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <!-- ================================================================== -->
+  <!-- II. CRAFT, WORK & ENGINEERING TRAITS (11 - 20)                     -->
+  <!-- ================================================================== -->
+
+  <!-- 11. Master Smith -->
+  <TraitDef>
+    <defName>LT_MasterSmith</defName>
+    <commonality>0.45</commonality>
+    <degreeDatas>
+      <li>
+        <label>master smith</label>
+        <description>[PAWN_nameDef] feels right at home beside an anvil and workbench, forging weapons and smelting steel with practiced speed.</description>
+        <skillGains><Crafting>3</Crafting></skillGains>
+        <statOffsets>
+          <GeneralLaborSpeed>0.18</GeneralLaborSpeed>
+          <SmeltingSpeed>0.22</SmeltingSpeed>
+        </statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <!-- 12. Master Builder -->
+  <TraitDef>
+    <defName>LT_MasterBuilder</defName>
+    <commonality>0.45</commonality>
+    <degreeDatas>
+      <li>
+        <label>master builder</label>
+        <description>[PAWN_nameDef] raises walls, roofs, and complex machinery cleanly and rapidly, rarely botching a blueprint.</description>
+        <skillGains><Construction>3</Construction></skillGains>
+        <statOffsets>
+          <ConstructionSpeed>0.22</ConstructionSpeed>
+          <ConstructSuccessChance>0.14</ConstructSuccessChance>
+        </statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <!-- 13. Green Thumb -->
+  <TraitDef>
+    <defName>LT_GreenThumb</defName>
+    <commonality>0.50</commonality>
+    <degreeDatas>
+      <li>
+        <label>green thumb</label>
+        <description>[PAWN_nameDef] has an intuitive gift with soil and crops, sowing rapidly and coaxing richer harvests from every field.</description>
+        <skillGains><Plants>3</Plants></skillGains>
+        <statOffsets>
+          <PlantWorkSpeed>0.22</PlantWorkSpeed>
+          <PlantHarvestYield>0.15</PlantHarvestYield>
+        </statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <!-- 14. Deep Miner -->
+  <TraitDef>
+    <defName>LT_DeepMiner</defName>
+    <commonality>0.45</commonality>
+    <degreeDatas>
+      <li>
+        <label>deep miner</label>
+        <description>[PAWN_nameDef] swings a pickaxe with effortless rhythm, cutting straight through granite and extracting maximum ore from every vein.</description>
+        <skillGains><Mining>3</Mining></skillGains>
+        <statOffsets>
+          <MiningSpeed>0.25</MiningSpeed>
+          <MiningYield>0.15</MiningYield>
+        </statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <!-- 15. Head Chef -->
+  <TraitDef>
+    <defName>LT_HeadChef</defName>
+    <commonality>0.50</commonality>
+    <degreeDatas>
+      <li>
+        <label>head chef</label>
+        <description>[PAWN_nameDef] runs a spotless, lightning-fast kitchen—prepping meals rapidly while almost never causing food poisoning.</description>
+        <skillGains><Cooking>3</Cooking></skillGains>
+        <statOffsets><CookSpeed>0.24</CookSpeed></statOffsets>
+        <statFactors><FoodPoisonChance>0.40</FoodPoisonChance></statFactors>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <!-- 16. Meticulous -->
+  <TraitDef>
+    <defName>LT_Meticulous</defName>
+    <commonality>0.50</commonality>
+    <degreeDatas>
+      <li>
+        <label>meticulous</label>
+        <description>[PAWN_nameDef] refuses to rush anything. [PAWN_pronoun] works a little slower overall, but [PAWN_possessive] construction and medical care are remarkably thorough.</description>
+        <statOffsets>
+          <WorkSpeedGlobal>-0.10</WorkSpeedGlobal>
+          <ConstructSuccessChance>0.16</ConstructSuccessChance>
+          <MedicalTendQuality>0.15</MedicalTendQuality>
+          <MedicalSurgerySuccessChance>0.12</MedicalSurgerySuccessChance>
+        </statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <!-- 17. Workaholic -->
+  <TraitDef>
+    <defName>LT_Workaholic</defName>
+    <commonality>0.45</commonality>
+    <degreeDatas>
+      <li>
+        <label>workaholic</label>
+        <description>[PAWN_nameDef] pours every ounce of energy into getting jobs done faster, tiring slightly sooner and neglecting idle chatter.</description>
+        <statOffsets>
+          <WorkSpeedGlobal>0.22</WorkSpeedGlobal>
+          <SocialImpact>-0.12</SocialImpact>
+        </statOffsets>
+        <statFactors><RestFallRateFactor>1.14</RestFallRateFactor></statFactors>
+      </li>
+    </degreeDatas>
+    <conflictingTraits><li>Industriousness</li></conflictingTraits>
+  </TraitDef>
+
+  <!-- 18. Tinkerer -->
+  <TraitDef>
+    <defName>LT_Tinkerer</defName>
+    <commonality>0.45</commonality>
+    <degreeDatas>
+      <li>
+        <label>tinkerer</label>
+        <description>[PAWN_nameDef] loves taking apart gears and circuits—fixing broken machinery reliably and working briskly at the bench.</description>
+        <skillGains>
+          <Crafting>2</Crafting>
+          <Intellectual>2</Intellectual>
+        </skillGains>
+        <statOffsets>
+          <FixBrokenDownBuildingSuccessChance>0.20</FixBrokenDownBuildingSuccessChance>
+          <GeneralLaborSpeed>0.12</GeneralLaborSpeed>
+        </statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <!-- 19. Pack Mule -->
+  <TraitDef>
+    <defName>LT_PackMule</defName>
+    <commonality>0.50</commonality>
+    <degreeDatas>
+      <li>
+        <label>pack mule</label>
+        <description>[PAWN_nameDef] can haul astonishing loads across the map and on caravans without slowing down.</description>
+        <statOffsets>
+          <CarryingCapacity>38</CarryingCapacity>
+          <MoveSpeed>0.15</MoveSpeed>
+        </statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <!-- 20. Neat Freak -->
+  <TraitDef>
+    <defName>LT_NeatFreak</defName>
+    <commonality>0.50</commonality>
+    <degreeDatas>
+      <li>
+        <label>neat freak</label>
+        <description>[PAWN_nameDef] scrubs floors at blistering speed and keeps tidy workspaces, though mess and chaos fray [PAWN_possessive] nerves a bit quicker.</description>
+        <statOffsets>
+          <CleaningSpeed>0.38</CleaningSpeed>
+          <WorkSpeedGlobal>0.08</WorkSpeedGlobal>
+          <MentalBreakThreshold>0.04</MentalBreakThreshold>
+        </statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <!-- ================================================================== -->
+  <!-- III. MEDICINE, SCIENCE & INTELLECTUAL TRAITS (21 - 28)             -->
+  <!-- ================================================================== -->
+
+  <!-- 21. Field Medic -->
+  <TraitDef>
+    <defName>LT_FieldMedic</defName>
+    <commonality>0.45</commonality>
+    <degreeDatas>
+      <li>
+        <label>field medic</label>
+        <description>Trained to patch bleeding wounds under pressure, [PAWN_nameDef] bandages patients swiftly and cleanly.</description>
+        <skillGains><Medicine>3</Medicine></skillGains>
+        <statOffsets>
+          <MedicalTendSpeed>0.28</MedicalTendSpeed>
+          <MedicalTendQuality>0.14</MedicalTendQuality>
+        </statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <!-- 22. Steady Hands -->
+  <TraitDef>
+    <defName>LT_SteadyHands</defName>
+    <commonality>0.40</commonality>
+    <degreeDatas>
+      <li>
+        <label>steady hands</label>
+        <description>[PAWN_nameDef]'s fingers never tremble during delicate operations, dramatically boosting surgical speed and safety.</description>
+        <skillGains><Medicine>2</Medicine></skillGains>
+        <statOffsets>
+          <MedicalSurgerySuccessChance>0.18</MedicalSurgerySuccessChance>
+          <MedicalOperationSpeed>0.18</MedicalOperationSpeed>
+        </statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <!-- 23. Polymath -->
+  <TraitDef>
+    <defName>LT_Polymath</defName>
+    <commonality>0.38</commonality>
+    <degreeDatas>
+      <li>
+        <label>polymath</label>
+        <description>[PAWN_nameDef] connects ideas across every discipline, absorbing new skills rapidly and advancing colony research.</description>
+        <statOffsets>
+          <GlobalLearningFactor>0.28</GlobalLearningFactor>
+          <ResearchSpeed>0.14</ResearchSpeed>
+        </statOffsets>
+      </li>
+    </degreeDatas>
+    <conflictingTraits><li>SlowLearner</li></conflictingTraits>
+  </TraitDef>
+
+  <!-- 24. Lab Rat -->
+  <TraitDef>
+    <defName>LT_LabRat</defName>
+    <commonality>0.45</commonality>
+    <degreeDatas>
+      <li>
+        <label>lab rat</label>
+        <description>[PAWN_nameDef] lives for the research bench, flying through scientific projects while rarely bothering with brisk outdoor sprints.</description>
+        <skillGains><Intellectual>3</Intellectual></skillGains>
+        <statOffsets>
+          <ResearchSpeed>0.28</ResearchSpeed>
+          <MoveSpeed>-0.18</MoveSpeed>
+        </statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <!-- 25. Herbalist -->
+  <TraitDef>
+    <defName>LT_Herbalist</defName>
+    <commonality>0.45</commonality>
+    <degreeDatas>
+      <li>
+        <label>herbalist</label>
+        <description>[PAWN_nameDef] knows every medicinal root and tincture on the Rim, harvesting herbs richly and synthesizing remedies quickly.</description>
+        <skillGains>
+          <Plants>2</Plants>
+          <Medicine>2</Medicine>
+        </skillGains>
+        <statOffsets>
+          <DrugSynthesisSpeed>0.20</DrugSynthesisSpeed>
+          <PlantHarvestYield>0.12</PlantHarvestYield>
+        </statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <!-- 26. Tactician -->
+  <TraitDef>
+    <defName>LT_Tactician</defName>
+    <commonality>0.40</commonality>
+    <degreeDatas>
+      <li>
+        <label>tactician</label>
+        <description>[PAWN_nameDef] thinks three moves ahead in war and diplomacy alike, combining battlefield marksmanship with keen strategic study.</description>
+        <skillGains>
+          <Intellectual>2</Intellectual>
+          <Shooting>2</Shooting>
+        </skillGains>
+        <statOffsets>
+          <ResearchSpeed>0.12</ResearchSpeed>
+          <NegotiationAbility>0.12</NegotiationAbility>
+        </statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <!-- 27. Chemist -->
+  <TraitDef>
+    <defName>LT_Chemist</defName>
+    <commonality>0.40</commonality>
+    <degreeDatas>
+      <li>
+        <label>chemist</label>
+        <description>[PAWN_nameDef] brews pharmaceuticals, medicine, and refined compounds at lightning speed in the drug lab.</description>
+        <skillGains><Intellectual>2</Intellectual></skillGains>
+        <statOffsets>
+          <DrugCookingSpeed>0.30</DrugCookingSpeed>
+          <DrugSynthesisSpeed>0.24</DrugSynthesisSpeed>
+        </statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <!-- 28. Prodigy -->
+  <TraitDef>
+    <defName>LT_Prodigy</defName>
+    <commonality>0.30</commonality>
+    <degreeDatas>
+      <li>
+        <label>prodigy</label>
+        <description>Naturally gifted across arts, craft, and intellect, [PAWN_nameDef] picks up every discipline at a breathtaking pace.</description>
+        <skillGains>
+          <Intellectual>1</Intellectual>
+          <Crafting>1</Crafting>
+          <Artistic>1</Artistic>
+        </skillGains>
+        <statOffsets><GlobalLearningFactor>0.42</GlobalLearningFactor></statOffsets>
+      </li>
+    </degreeDatas>
+    <conflictingTraits><li>SlowLearner</li></conflictingTraits>
+  </TraitDef>
+
+  <!-- ================================================================== -->
+  <!-- IV. SOCIAL, LEADERSHIP & TRADE TRAITS (29 - 36)                    -->
+  <!-- ================================================================== -->
+
+  <!-- 29. Silver Tongue -->
+  <TraitDef>
+    <defName>LT_SilverTongue</defName>
+    <commonality>0.45</commonality>
+    <degreeDatas>
+      <li>
+        <label>silver tongue</label>
+        <description>[PAWN_nameDef] can talk almost anyone into a bargain, negotiating stellar trade prices and diplomatic peace deals.</description>
+        <skillGains><Social>3</Social></skillGains>
+        <statOffsets>
+          <TradePriceImprovement>0.22</TradePriceImprovement>
+          <NegotiationAbility>0.24</NegotiationAbility>
+        </statOffsets>
+      </li>
+    </degreeDatas>
+    <conflictingTraits><li>Abrasive</li></conflictingTraits>
+  </TraitDef>
+
+  <!-- 30. Natural Leader -->
+  <TraitDef>
+    <defName>LT_NaturalLeader</defName>
+    <commonality>0.40</commonality>
+    <degreeDatas>
+      <li>
+        <label>natural leader</label>
+        <description>People instinctively listen when [PAWN_nameDef] speaks. [PAWN_pronoun] inspires confidence, keeps cool under stress, and handles tense arrests firmly.</description>
+        <skillGains><Social>3</Social></skillGains>
+        <statOffsets>
+          <SocialImpact>0.24</SocialImpact>
+          <ArrestSuccessChance>0.20</ArrestSuccessChance>
+          <MentalBreakThreshold>-0.04</MentalBreakThreshold>
+        </statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <!-- 31. Empath -->
+  <TraitDef>
+    <defName>LT_Empath</defName>
+    <commonality>0.45</commonality>
+    <degreeDatas>
+      <li>
+        <label>empath</label>
+        <description>[PAWN_nameDef] reads feelings effortlessly, comforting teammates with genuine warmth and offering gentle, attentive care.</description>
+        <skillGains><Social>2</Social></skillGains>
+        <statOffsets>
+          <SocialImpact>0.22</SocialImpact>
+          <MedicalTendQuality>0.12</MedicalTendQuality>
+        </statOffsets>
+      </li>
+    </degreeDatas>
+    <conflictingTraits><li>Psychopath</li></conflictingTraits>
+  </TraitDef>
+
+  <!-- 32. Beast Whisperer -->
+  <TraitDef>
+    <defName>LT_BeastWhisperer</defName>
+    <commonality>0.45</commonality>
+    <degreeDatas>
+      <li>
+        <label>beast whisperer</label>
+        <description>Wild animals calm down almost immediately around [PAWN_nameDef], making taming, training, and ranching second nature.</description>
+        <skillGains><Animals>3</Animals></skillGains>
+        <statOffsets>
+          <TameAnimalChance>0.24</TameAnimalChance>
+          <TrainAnimalChance>0.24</TrainAnimalChance>
+          <AnimalGatherYield>0.16</AnimalGatherYield>
+        </statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <!-- 33. Shrewd Trader -->
+  <TraitDef>
+    <defName>LT_ShrewdTrader</defName>
+    <commonality>0.45</commonality>
+    <degreeDatas>
+      <li>
+        <label>shrewd trader</label>
+        <description>[PAWN_nameDef] knows the real value of silver and salvage on the Rim, squeezing profit out of every caravan and orbital trader.</description>
+        <skillGains><Social>2</Social></skillGains>
+        <statOffsets>
+          <TradePriceImprovement>0.28</TradePriceImprovement>
+          <NegotiationAbility>0.14</NegotiationAbility>
+        </statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <!-- 34. Lone Wolf -->
+  <TraitDef>
+    <defName>LT_LoneWolf</defName>
+    <commonality>0.50</commonality>
+    <degreeDatas>
+      <li>
+        <label>lone wolf</label>
+        <description>[PAWN_nameDef] prefers solitude over small talk—staying focused, stealthy in the wilds, and productive when left alone.</description>
+        <statOffsets>
+          <WorkSpeedGlobal>0.12</WorkSpeedGlobal>
+          <HuntingStealth>0.16</HuntingStealth>
+          <SocialImpact>-0.24</SocialImpact>
+        </statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <!-- 35. Charming -->
+  <TraitDef>
+    <defName>LT_Charming</defName>
+    <commonality>0.45</commonality>
+    <degreeDatas>
+      <li>
+        <label>charming</label>
+        <description>[PAWN_nameDef] carries an effortless smile and magnetic presence that wins people over within minutes.</description>
+        <skillGains><Social>2</Social></skillGains>
+        <statOffsets>
+          <SocialImpact>0.22</SocialImpact>
+          <PawnBeauty>0.5</PawnBeauty>
+        </statOffsets>
+      </li>
+    </degreeDatas>
+    <conflictingTraits><li>Abrasive</li></conflictingTraits>
+  </TraitDef>
+
+  <!-- 36. Intimidating -->
+  <TraitDef>
+    <defName>LT_Intimidating</defName>
+    <commonality>0.45</commonality>
+    <degreeDatas>
+      <li>
+        <label>intimidating</label>
+        <description>[PAWN_nameDef] projects an imposing, no-nonsense aura—making arrests effortless and hitting hard up close, though friendly chats feel tense.</description>
+        <statOffsets>
+          <ArrestSuccessChance>0.30</ArrestSuccessChance>
+          <SocialImpact>-0.14</SocialImpact>
+        </statOffsets>
+        <statFactors><MeleeDamageFactor>1.10</MeleeDamageFactor></statFactors>
+      </li>
+    </degreeDatas>
+    <conflictingTraits><li>Kind</li></conflictingTraits>
+  </TraitDef>
+
+  <!-- ================================================================== -->
+  <!-- V. SURVIVAL, PHYSIOLOGY & RIM LIFESTYLE TRAITS (37 - 44)           -->
+  <!-- ================================================================== -->
+
+  <!-- 37. Iron Stomach -->
+  <TraitDef>
+    <defName>LT_IronStomach</defName>
+    <commonality>0.50</commonality>
+    <degreeDatas>
+      <li>
+        <label>iron stomach</label>
+        <description>[PAWN_nameDef] can digest questionable Rim rations without flinching, shrugging off food poisoning while needing slightly less food.</description>
+        <hungerRateFactor>0.88</hungerRateFactor>
+        <statFactors>
+          <FoodPoisonChance>0.25</FoodPoisonChance>
+          <ImmunityGainSpeed>1.12</ImmunityGainSpeed>
+        </statFactors>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <!-- 38. Frostborn -->
+  <TraitDef>
+    <defName>LT_Frostborn</defName>
+    <commonality>0.45</commonality>
+    <degreeDatas>
+      <li>
+        <label>frostborn</label>
+        <description>Hardened by bitter winters, [PAWN_nameDef] stays remarkably comfortable in freezing cold and icy blizzards.</description>
+        <statOffsets>
+          <ComfyTemperatureMin>-15</ComfyTemperatureMin>
+          <Insulation_Cold>10</Insulation_Cold>
+        </statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <!-- 39. Desert Nomad -->
+  <TraitDef>
+    <defName>LT_DesertNomad</defName>
+    <commonality>0.45</commonality>
+    <degreeDatas>
+      <li>
+        <label>desert nomad</label>
+        <description>Accustomed to scorching dunes and sun-baked plains, [PAWN_nameDef] endures extreme heat effortlessly and strides swiftly across open ground.</description>
+        <statOffsets>
+          <ComfyTemperatureMax>15</ComfyTemperatureMax>
+          <Insulation_Heat>10</Insulation_Heat>
+          <MoveSpeed>0.18</MoveSpeed>
+        </statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <!-- 40. Thick-Skinned -->
+  <TraitDef>
+    <defName>LT_ThickSkinned</defName>
+    <commonality>0.45</commonality>
+    <degreeDatas>
+      <li>
+        <label>thick-skinned</label>
+        <description>Calloused and tough from years of harsh frontier work, [PAWN_nameDef] naturally shrugs off scrapes, bruises, and mild pain.</description>
+        <statOffsets>
+          <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.12</ArmorRating_Blunt>
+          <PainShockThreshold>0.10</PainShockThreshold>
+        </statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <!-- 41. Light-Footed -->
+  <TraitDef>
+    <defName>LT_LightFooted</defName>
+    <commonality>0.45</commonality>
+    <degreeDatas>
+      <li>
+        <label>light-footed</label>
+        <description>[PAWN_nameDef] moves with quiet, catlike balance—walking faster, hunting stealthily, and rarely triggering floor traps.</description>
+        <statOffsets>
+          <MoveSpeed>0.30</MoveSpeed>
+          <HuntingStealth>0.20</HuntingStealth>
+        </statOffsets>
+        <statFactors><TrapSpringChance>0.60</TrapSpringChance></statFactors>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <!-- 42. Fast Healer -->
+  <TraitDef>
+    <defName>LT_FastHealer</defName>
+    <commonality>0.40</commonality>
+    <degreeDatas>
+      <li>
+        <label>fast healer</label>
+        <description>[PAWN_nameDef]'s cuts knit closed and infections clear noticeably faster than normal.</description>
+        <statFactors>
+          <InjuryHealingFactor>1.28</InjuryHealingFactor>
+          <ImmunityGainSpeed>1.14</ImmunityGainSpeed>
+        </statFactors>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <!-- 43. Early Bird -->
+  <TraitDef>
+    <defName>LT_EarlyBird</defName>
+    <commonality>0.45</commonality>
+    <degreeDatas>
+      <li>
+        <label>early bird</label>
+        <description>[PAWN_nameDef] wakes refreshed and energized, tiring more slowly throughout the day and tackling chores with crisp focus.</description>
+        <statOffsets><WorkSpeedGlobal>0.08</WorkSpeedGlobal></statOffsets>
+        <statFactors><RestFallRateFactor>0.84</RestFallRateFactor></statFactors>
+      </li>
+    </degreeDatas>
+    <conflictingTraits><li>NightOwl</li></conflictingTraits>
+  </TraitDef>
+
+  <!-- 44. Stoic -->
+  <TraitDef>
+    <defName>LT_Stoic</defName>
+    <commonality>0.45</commonality>
+    <degreeDatas>
+      <li>
+        <label>stoic</label>
+        <description>[PAWN_nameDef] bears grief, pain, and hardship in quiet silence—hard to break mentally or physically, though emotionally reserved.</description>
+        <statOffsets>
+          <MentalBreakThreshold>-0.10</MentalBreakThreshold>
+          <PainShockThreshold>0.12</PainShockThreshold>
+          <SocialImpact>-0.10</SocialImpact>
+        </statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <!-- ================================================================== -->
+  <!-- VI. MEMORABLE QUIRKS & TRADEOFF TRAITS (45 - 50)                   -->
+  <!-- ================================================================== -->
+
+  <!-- 45. Clumsy -->
+  <TraitDef>
+    <defName>LT_Clumsy</defName>
+    <commonality>0.40</commonality>
+    <degreeDatas>
+      <li>
+        <label>clumsy</label>
+        <description>[PAWN_nameDef] drops hammers and stumbles over traps more than anyone else, yet [PAWN_possessive] goofy charm somehow makes everyone like [PAWN_objective].</description>
+        <statOffsets>
+          <ConstructSuccessChance>-0.12</ConstructSuccessChance>
+          <GeneralLaborSpeed>-0.08</GeneralLaborSpeed>
+          <SocialImpact>0.14</SocialImpact>
+        </statOffsets>
+        <statFactors><TrapSpringChance>1.45</TrapSpringChance></statFactors>
+      </li>
+    </degreeDatas>
+    <conflictingTraits><li>LT_LightFooted</li><li>LT_CautiousScout</li></conflictingTraits>
+  </TraitDef>
+
+  <!-- 46. Big Appetite -->
+  <TraitDef>
+    <defName>LT_BigAppetite</defName>
+    <commonality>0.45</commonality>
+    <degreeDatas>
+      <li>
+        <label>big appetite</label>
+        <description>[PAWN_nameDef] eats hearty portions every single day, fueling extra hauling strength and heavier melee blows.</description>
+        <hungerRateFactor>1.25</hungerRateFactor>
+        <statOffsets><CarryingCapacity>22</CarryingCapacity></statOffsets>
+        <statFactors><MeleeDamageFactor>1.08</MeleeDamageFactor></statFactors>
+      </li>
+    </degreeDatas>
+    <conflictingTraits><li>LT_Frugal</li></conflictingTraits>
+  </TraitDef>
+
+  <!-- 47. Heavy Sleeper -->
+  <TraitDef>
+    <defName>LT_HeavySleeper</defName>
+    <commonality>0.45</commonality>
+    <degreeDatas>
+      <li>
+        <label>heavy sleeper</label>
+        <description>[PAWN_nameDef] needs extra hours under the blanket, but deep restorative sleep leaves [PAWN_objective] calmer and faster to heal.</description>
+        <statOffsets><MentalBreakThreshold>-0.06</MentalBreakThreshold></statOffsets>
+        <statFactors>
+          <RestFallRateFactor>1.18</RestFallRateFactor>
+          <InjuryHealingFactor>1.16</InjuryHealingFactor>
+        </statFactors>
+      </li>
+    </degreeDatas>
+    <conflictingTraits><li>QuickSleeper</li><li>LT_EarlyBird</li></conflictingTraits>
+  </TraitDef>
+
+  <!-- 48. Glass Cannon -->
+  <TraitDef>
+    <defName>LT_GlassCannon</defName>
+    <commonality>0.40</commonality>
+    <degreeDatas>
+      <li>
+        <label>glass cannon</label>
+        <description>[PAWN_nameDef] unleashes ferocious strikes and rapid snapshots, but goes down quickly the moment serious pain lands.</description>
+        <statOffsets><PainShockThreshold>-0.18</PainShockThreshold></statOffsets>
+        <statFactors>
+          <MeleeDamageFactor>1.20</MeleeDamageFactor>
+          <AimingDelayFactor>0.88</AimingDelayFactor>
+        </statFactors>
+      </li>
+    </degreeDatas>
+    <conflictingTraits><li>Tough</li><li>LT_Unbreakable</li></conflictingTraits>
+  </TraitDef>
+
+  <!-- 49. Frugal -->
+  <TraitDef>
+    <defName>LT_Frugal</defName>
+    <commonality>0.45</commonality>
+    <degreeDatas>
+      <li>
+        <label>frugal</label>
+        <description>[PAWN_nameDef] stretches every ration and silver coin—eating less than peers and haggling sharp discounts with traders.</description>
+        <hungerRateFactor>0.82</hungerRateFactor>
+        <statOffsets><TradePriceImprovement>0.16</TradePriceImprovement></statOffsets>
+      </li>
+    </degreeDatas>
+    <conflictingTraits><li>Greedy</li><li>LT_BigAppetite</li></conflictingTraits>
+  </TraitDef>
+
+  <!-- 50. Daredevil -->
+  <TraitDef>
+    <defName>LT_Daredevil</defName>
+    <commonality>0.40</commonality>
+    <degreeDatas>
+      <li>
+        <label>daredevil</label>
+        <description>[PAWN_nameDef] lives on the razor's edge—dashing swiftly, dodging deftly, and snap-firing rapidly, though boredom and stress push [PAWN_objective] closer to snapping.</description>
+        <statOffsets>
+          <MoveSpeed>0.34</MoveSpeed>
+          <MeleeDodgeChance>4.5</MeleeDodgeChance>
+          <MentalBreakThreshold>0.05</MentalBreakThreshold>
+        </statOffsets>
+        <statFactors><AimingDelayFactor>0.90</AimingDelayFactor></statFactors>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+</Defs>

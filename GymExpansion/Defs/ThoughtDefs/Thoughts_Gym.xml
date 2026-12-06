@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ThoughtDef>
+    <defName>GymExp_PostWorkoutGlow</defName>
+    <durationDays>0.75</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>great workout</label>
+        <description>I got a solid workout in! My endorphins are pumping and I feel stronger already.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>GymExp_GreatShape</defName>
+    <durationDays>1.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>in great shape</label>
+        <description>Checked the scale—my physique is looking fantastic! All that training is paying off.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>GymExp_OutOfShape</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>out of shape</label>
+        <description>Checked the scale and I'm not thrilled with the numbers. Time to adjust my diet and hit the gym.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>GymExp_TrenRage</defName>
+    <durationDays>2.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>trenbolone aggression</label>
+        <description>My blood feels like liquid fire and everyone around me is moving way too slow. I need to lift something heavy before I snap.</description>
+        <baseMoodEffect>-6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>GymExp_AnabolicConfidence</defName>
+    <durationDays>2.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>anabolic drive</label>
+        <description>I feel unstoppable, sharp, and brimming with energy. Every training session feels effortless.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>GymExp_NewPR</defName>
+    <durationDays>1.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>smashed a personal record!</label>
+        <description>I just hit a brand-new gym PR! Nothing beats the rush of pushing past my previous best.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>GymExp_GymRatJoy</defName>
+    <durationDays>1.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>iron therapy</label>
+        <description>Clanking plates and pushing through tough sets—this is my happy place.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>GymExp_MissedGym</defName>
+    <durationDays>1.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>missed gym days</label>
+        <description>It's been days since my last real workout! I feel like my gains are shrinking by the hour.</description>
+        <baseMoodEffect>-4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>GymExp_RecoveryBliss</defName>
+    <durationDays>1.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>rejuvenated recovery</label>
+        <description>My aching muscles feel completely refreshed after that recovery session.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>GymExp_ImpressiveGym</defName>
+    <durationDays>1.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li IsNull="True" />
+      <li IsNull="True" />
+      <li>
+        <label>decent gym</label>
+        <description>I trained in a decent colony gym.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+      <li>
+        <label>slightly impressive gym</label>
+        <description>I trained in a nice, clean colony gym.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>somewhat impressive gym</label>
+        <description>I trained in a really well-equipped gym.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>very impressive gym</label>
+        <description>Our colony gym is seriously impressive—it makes every session fly by.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+      <li>
+        <label>extremely impressive gym</label>
+        <description>Training in an elite gym like ours feels like being a world-class athlete.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+      <li>
+        <label>unbelievably impressive gym</label>
+        <description>Our gym is an architectural temple of iron!</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+      <li>
+        <label>wondrously impressive gym</label>
+        <description>This is the greatest fitness sanctuary on the entire RimWorld!</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+      <li>
+        <label>wondrously impressive gym</label>
+        <description>This is the greatest fitness sanctuary on the entire RimWorld!</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- Spotter & Gym Buddy Thoughts -->
+  <ThoughtDef>
+    <defName>GymExp_SpottedWorkout</defName>
+    <durationDays>1.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>spotted gym session</label>
+        <description>Training with a spotter pushed me harder and made the whole session a blast!</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>GymExp_GymBuddyOpinion</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>10.0</durationDays>
+    <stackLimit>5</stackLimit>
+    <stackLimitForSameOtherPawn>2</stackLimitForSameOtherPawn>
+    <stackedEffectMultiplier>0.75</stackedEffectMultiplier>
+    <stages>
+      <li>
+        <label>gym spotter buddy</label>
+        <baseOpinionOffset>8</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- Colony Lifting Meet Thoughts -->
+  <ThoughtDef>
+    <defName>GymExp_LiftingMeetFun</defName>
+    <durationDays>3.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>colony lifting meet</label>
+        <description>The Colony Lifting Meet was electric! Cheering everyone on while chasing PRs brought the whole colony together.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>GymExp_ColonyChampionThought</defName>
+    <durationDays>10.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>colony strongest champion!</label>
+        <description>I won the Colony Lifting Meet! Nobody on this rimworld can touch my total.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- RECOVERY 1: Chilled Ice Bath (1x2) -->
+  <ThingDef ParentName="FurnitureWithQualityBase">
+    <defName>GymExp_IceBath</defName>
+    <label>athletic ice bath</label>
+    <description>An insulated stainless-steel cold-plunge tub cooled by an electric chiller unit. Submerging in icy water after heavy lifting flushes lactic acid, clears Muscle Soreness, rapidly heals Muscle Strain, and grants a crisp Cold-Plunge Recovery buff.\n\n[Recovery] Clears DOMS &amp; Muscle Strain, restores rest, boosts pain tolerance.</description>
+    <graphicData>
+      <texPath>Things/Building/Gym/IceBath</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1.95, 2.95)</drawSize>
+      <shadowData>
+        <volume>(0.9, 0.55, 1.7)</volume>
+      </shadowData>
+    </graphicData>
+    <size>(1, 2)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.48</fillPercent>
+    <rotatable>true</rotatable>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0, 0, 0)</interactionCellOffset>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <researchPrerequisites>
+      <li>GymExp_Res_ModernMachines</li>
+    </researchPrerequisites>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <WorkToBuild>2400</WorkToBuild>
+      <Mass>65</Mass>
+      <Flammability>0.1</Flammability>
+      <Beauty>4</Beauty>
+      <JoyGainFactor>1.10</JoyGainFactor>
+    </statBases>
+    <costList>
+      <Steel>95</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <building>
+      <joyKind>GymExp_Fitness</joyKind>
+      <paintable>true</paintable>
+    </building>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>120</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="GymExpansion.CompProperties_GymEquipment">
+        <workoutType>Recovery</workoutType>
+        <animKind>IceBath</animKind>
+        <exerciseCategory>Recovery</exerciseCategory>
+        <targetMuscles>Inflammation &amp; Strain Relief</targetMuscles>
+        <joyGainFactor>1.10</joyGainFactor>
+        <requiresPower>true</requiresPower>
+        <workoutDurationTicks>1600</workoutDurationTicks>
+      </li>
+    </comps>
+    <designationCategory>GymExp_BuildTab</designationCategory>
+    <drawerType>MapMeshAndRealTime</drawerType>
+  </ThingDef>
+  <!-- RECOVERY 2: Gym Cedar Sauna (2x2) -->
+  <ThingDef ParentName="FurnitureWithQualityBase">
+    <defName>GymExp_Sauna</defName>
+    <label>gym cedar sauna</label>
+    <description>A warm timber-lined recovery sauna heated by glowing volcanic stones over an electric stove. Deep dry heat relaxes tight muscle fibers, clears soreness and muscle strain, eases mental stress, and speeds natural healing.\n\n[Recovery] Clears DOMS &amp; Muscle Strain, restores rest, boosts mood and healing.</description>
+    <graphicData>
+      <texPath>Things/Building/Gym/GymSauna</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2.85, 2.85)</drawSize>
+      <shadowData>
+        <volume>(1.8, 0.9, 1.8)</volume>
+      </shadowData>
+    </graphicData>
+    <size>(2, 2)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>55</pathCost>
+    <fillPercent>0.60</fillPercent>
+    <rotatable>true</rotatable>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0, 0, -1)</interactionCellOffset>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <researchPrerequisites>
+      <li>GymExp_Res_ModernMachines</li>
+    </researchPrerequisites>
+    <statBases>
+      <MaxHitPoints>220</MaxHitPoints>
+      <WorkToBuild>3200</WorkToBuild>
+      <Mass>90</Mass>
+      <Flammability>0.8</Flammability>
+      <Beauty>8</Beauty>
+      <JoyGainFactor>1.35</JoyGainFactor>
+    </statBases>
+    <costList>
+      <WoodLog>120</WoodLog>
+      <Steel>40</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <building>
+      <joyKind>GymExp_Fitness</joyKind>
+      <paintable>true</paintable>
+    </building>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>240</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="GymExpansion.CompProperties_GymEquipment">
+        <workoutType>Recovery</workoutType>
+        <animKind>Sauna</animKind>
+        <exerciseCategory>Recovery</exerciseCategory>
+        <targetMuscles>Deep Muscle &amp; Mind Recovery</targetMuscles>
+        <joyGainFactor>1.35</joyGainFactor>
+        <requiresPower>true</requiresPower>
+        <workoutDurationTicks>1900</workoutDurationTicks>
+      </li>
+    </comps>
+    <designationCategory>GymExp_BuildTab</designationCategory>
+    <drawerType>MapMeshAndRealTime</drawerType>
+  </ThingDef>
+</Defs>

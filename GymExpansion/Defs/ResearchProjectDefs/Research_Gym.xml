@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ResearchTabDef>
+    <defName>GymExp_ResearchTab</defName>
+    <label>Gym Expansion</label>
+  </ResearchTabDef>
+
+  <!-- Tier 0.5: Neolithic Tribal Strongman (0 electricity, stone & timber gear) -->
+  <ResearchProjectDef>
+    <defName>GymExp_Res_TribalStrongman</defName>
+    <label>tribal strongman training</label>
+    <description>Craft primitive, electricity-free strength stations and protein-rich Tribal Bone Broth from stone, timber, and burlap: Atlas Stone Pedestals, Wooden Log Presses, Timber Pull-Up Frames, Burlap Sandbags, and campfire Bone Broth.</description>
+    <baseCost>200</baseCost>
+    <techLevel>Neolithic</techLevel>
+    <tab>GymExp_ResearchTab</tab>
+    <researchViewX>0.00</researchViewX>
+    <researchViewY>0.50</researchViewY>
+  </ResearchProjectDef>
+
+  <!-- Tier 1: Early-game foundational iron training -->
+  <ResearchProjectDef>
+    <defName>GymExp_Res_BasicIron</defName>
+    <label>basic iron training</label>
+    <description>Design and fabricate free-weight racks, barbell stations, benches, punching bags, rubber gym flooring, gym decor, and basic protein nutrition shakes.</description>
+    <baseCost>400</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>GymExp_ResearchTab</tab>
+    <researchViewX>0.00</researchViewX>
+    <researchViewY>2.00</researchViewY>
+  </ResearchProjectDef>
+
+  <!-- Tier 2: Mid-game mechanical cable systems, electric cardio & athletic recovery -->
+  <ResearchProjectDef>
+    <defName>GymExp_Res_ModernMachines</defName>
+    <label>modern gym engineering</label>
+    <description>Engineer precision pulley-stack machines (Cable Crossover, Lat Pulldown, Leg Extension), heavy 45-degree Leg Press sleds, electric treadmills, chilled athletic Ice Baths, and cedar Gym Saunas.</description>
+    <baseCost>900</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>GymExp_ResearchTab</tab>
+    <prerequisites>
+      <li>GymExp_Res_BasicIron</li>
+      <li>Electricity</li>
+    </prerequisites>
+    <researchViewX>2.00</researchViewX>
+    <researchViewY>1.00</researchViewY>
+  </ResearchProjectDef>
+
+  <!-- Tier 3: Late-game sports pharmacology, pre-workout, anabolic cycles & PCT -->
+  <ResearchProjectDef>
+    <defName>GymExp_Res_SportsPharma</defName>
+    <label>sports pharmacology</label>
+    <description>Synthesize stimulant pre-workout formulas, 6 anabolic steroid compounds (Testosterone Enanthate, Dianabol, Trenbolone Acetate, Anavar, Deca-Durabolin, Winstrol), and Post-Cycle Therapy (PCT) complexes at the drug lab.</description>
+    <baseCost>1400</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>GymExp_ResearchTab</tab>
+    <prerequisites>
+      <li>GymExp_Res_BasicIron</li>
+      <li>DrugProduction</li>
+    </prerequisites>
+    <researchViewX>2.00</researchViewX>
+    <researchViewY>2.50</researchViewY>
+  </ResearchProjectDef>
+
+  <!-- Tier 4: Spacer High-G Gravity Training & Cryo-Cellular Recovery -->
+  <ResearchProjectDef>
+    <defName>GymExp_Res_SpacerFitness</defName>
+    <label>spacer athletic engineering</label>
+    <description>Construct glitterworld-grade plasteel training chambers: High-G Gravity Chambers with inertial joint dampeners for extreme soreness-free hypertrophy, and Cryo-Recovery Pods for instant muscle-strain repair and cellular regeneration.</description>
+    <baseCost>2400</baseCost>
+    <techLevel>Spacer</techLevel>
+    <tab>GymExp_ResearchTab</tab>
+    <prerequisites>
+      <li>GymExp_Res_ModernMachines</li>
+      <li>Fabrication</li>
+    </prerequisites>
+    <researchViewX>4.00</researchViewX>
+    <researchViewY>1.00</researchViewY>
+  </ResearchProjectDef>
+
+</Defs>

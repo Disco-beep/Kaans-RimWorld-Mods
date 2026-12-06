@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <JobDef>
+    <defName>GymExp_Workout</defName>
+    <driverClass>GymExpansion.JobDriver_GymWorkout</driverClass>
+    <reportString>working out at TargetA.</reportString>
+    <joyDuration>2400</joyDuration>
+    <joyMaxParticipants>1</joyMaxParticipants>
+    <joyGainRate>1.0</joyGainRate>
+    <joyKind>GymExp_Fitness</joyKind>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <JobDef>
+    <defName>GymExp_Recovery</defName>
+    <driverClass>GymExpansion.JobDriver_GymRecovery</driverClass>
+    <reportString>recovering in TargetA.</reportString>
+    <joyDuration>1800</joyDuration>
+    <joyMaxParticipants>1</joyMaxParticipants>
+    <joyGainRate>1.1</joyGainRate>
+    <joyKind>GymExp_Fitness</joyKind>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <JobDef>
+    <defName>GymExp_WeighSelf</defName>
+    <driverClass>GymExpansion.JobDriver_WeighSelf</driverClass>
+    <reportString>checking weight on TargetA.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <JobDef>
+    <defName>GymExp_SpotWorkout</defName>
+    <driverClass>GymExpansion.JobDriver_SpotWorkout</driverClass>
+    <reportString>spotting TargetC at TargetA.</reportString>
+    <joyDuration>2400</joyDuration>
+    <joyMaxParticipants>1</joyMaxParticipants>
+    <joyGainRate>0.95</joyGainRate>
+    <joyKind>Social</joyKind>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+</Defs>

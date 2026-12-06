@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 1. Leather Lifting Belt (Belt layer, zero worn-texture conflict!) -->
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>GymExp_LiftingBelt</defName>
+    <label>powerlifting belt</label>
+    <description>A thick 10mm double-prong leather weightlifting belt that braces intra-abdominal pressure during heavy squats and deadlifts. Boosts carrying capacity (+15%), amplifies Compound workout muscle gains by +18%, and cuts heavy lifting injury risk in half.</description>
+    <graphicData>
+      <texPath>Things/Item/Gym/LiftingBelt</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.24</drawSize>
+    </graphicData>
+    <techLevel>Industrial</techLevel>
+    <costStuffCount>45</costStuffCount>
+    <stuffCategories>
+      <li>Leathery</li>
+    </stuffCategories>
+    <costList>
+      <Steel>10</Steel>
+    </costList>
+    <thingCategories>
+      <li>ApparelUtility</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>180</MaxHitPoints>
+      <WorkToMake>2400</WorkToMake>
+      <Mass>1.2</Mass>
+      <EquipDelay>1.5</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <CarryingCapacity>15</CarryingCapacity>
+      <MeleeDamageFactor>0.05</MeleeDamageFactor>
+    </equippedStatOffsets>
+    <apparel>
+      <careIfWornByCorpse>false</careIfWornByCorpse>
+      <bodyPartGroups>
+        <li>Waist</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Belt</li>
+      </layers>
+      <tags>
+        <li>BeltDefensePop</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Worker</li>
+        <li>Soldier</li>
+      </defaultOutfitTags>
+      <canBeDesiredForIdeo>false</canBeDesiredForIdeo>
+    </apparel>
+  </ThingDef>
+  <!-- 2. Gym Tank Top (OnSkin layer) -->
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>GymExp_GymTankTop</defName>
+    <label>athletic gym tank top</label>
+    <description>A breathable moisture-wicking sleeveless training shirt cut for unrestricted shoulder mobility. Increases movement speed slightly and grants a +12% workout efficiency bonus during all gym sessions.</description>
+    <graphicData>
+      <texPath>Things/Item/Gym/GymTankTop</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.24</drawSize>
+    </graphicData>
+    <techLevel>Medieval</techLevel>
+    <costStuffCount>35</costStuffCount>
+    <stuffCategories>
+      <li>Fabric</li>
+    </stuffCategories>
+    <thingCategories>
+      <li>ApparelMisc</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>110</MaxHitPoints>
+      <WorkToMake>1600</WorkToMake>
+      <Mass>0.2</Mass>
+      <StuffEffectMultiplierArmor>0.12</StuffEffectMultiplierArmor>
+      <StuffEffectMultiplierInsulation_Cold>0.15</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.35</StuffEffectMultiplierInsulation_Heat>
+      <EquipDelay>1.2</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <MoveSpeed>0.15</MoveSpeed>
+    </equippedStatOffsets>
+    <apparel>
+      <bodyPartGroups>
+        <li>Torso</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/ShirtBasic/ShirtBasic</wornGraphicPath>
+      <layers>
+        <li>OnSkin</li>
+      </layers>
+      <tags>
+        <li>IndustrialBasic</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Worker</li>
+      </defaultOutfitTags>
+      <canBeDesiredForIdeo>false</canBeDesiredForIdeo>
+    </apparel>
+  </ThingDef>
+  <!-- 3. Athletic Tracksuit (Shell layer) -->
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>GymExp_AthleticTracksuit</defName>
+    <label>athletic tracksuit</label>
+    <description>A sleek lightweight warm-up jacket with athletic striping designed for sprinters and martial artists. Boosts movement speed, sharpens melee dodge, and grants a +12% workout efficiency bonus.</description>
+    <graphicData>
+      <texPath>Things/Item/Gym/AthleticTracksuit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.24</drawSize>
+    </graphicData>
+    <techLevel>Industrial</techLevel>
+    <costStuffCount>60</costStuffCount>
+    <stuffCategories>
+      <li>Fabric</li>
+    </stuffCategories>
+    <thingCategories>
+      <li>ApparelMisc</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <WorkToMake>4200</WorkToMake>
+      <Mass>0.9</Mass>
+      <StuffEffectMultiplierArmor>0.22</StuffEffectMultiplierArmor>
+      <StuffEffectMultiplierInsulation_Cold>0.75</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.25</StuffEffectMultiplierInsulation_Heat>
+      <EquipDelay>2.0</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <MoveSpeed>0.25</MoveSpeed>
+      <MeleeDodgeChance>2.5</MeleeDodgeChance>
+    </equippedStatOffsets>
+    <apparel>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Neck</li>
+        <li>Shoulders</li>
+        <li>Arms</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/Jacket/Jacket</wornGraphicPath>
+      <layers>
+        <li>Shell</li>
+      </layers>
+      <tags>
+        <li>IndustrialBasic</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Worker</li>
+        <li>Soldier</li>
+      </defaultOutfitTags>
+      <canBeDesiredForIdeo>false</canBeDesiredForIdeo>
+    </apparel>
+  </ThingDef>
+</Defs>

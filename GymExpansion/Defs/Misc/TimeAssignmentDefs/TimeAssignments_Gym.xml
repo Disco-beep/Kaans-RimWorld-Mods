@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <TimeAssignmentDef>
+    <defName>GymExp_WorkoutTime</defName>
+    <label>workout</label>
+    <color>(206, 92, 54)</color>
+    <allowRest>false</allowRest>
+    <allowJoy>false</allowJoy>
+  </TimeAssignmentDef>
+
+</Defs>

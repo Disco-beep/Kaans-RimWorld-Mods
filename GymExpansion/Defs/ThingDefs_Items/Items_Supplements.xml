@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 1. Protein Shake -->
+  <ThingDef ParentName="DrugBase">
+    <defName>GymExp_ProteinShake</defName>
+    <label>whey protein shake</label>
+    <description>A cold-blended, fast-digesting shaker bottle packed with 40 grams of bioavailable animal protein and branched-chain amino acids. Drinking it floods the bloodstream with amino acids for 24 hours, boosting muscle growth from every workout by +65% without adding excess body fat.\n\nEssential daily fuel for both Shredded Athletes and heavy compound lifters.</description>
+    <descriptionHyperlinks>
+      <HediffDef>GymExp_ProteinBoost</HediffDef>
+    </descriptionHyperlinks>
+    <graphicData>
+      <texPath>Things/Item/Gym/ProteinShake</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.20</drawSize>
+    </graphicData>
+    <rotatable>false</rotatable>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MarketValue>18</MarketValue>
+      <Mass>0.35</Mass>
+      <Nutrition>0.35</Nutrition>
+    </statBases>
+    <techLevel>Medieval</techLevel>
+    <ingestible>
+      <foodType>Fluid, Processed</foodType>
+      <preferability>NeverForNutrition</preferability>
+      <drugCategory>Medical</drugCategory>
+      <baseIngestTicks>140</baseIngestTicks>
+      <ingestSound>Ingest_Drink</ingestSound>
+      <ingestCommandString>Drink {0}</ingestCommandString>
+      <ingestReportString>Drinking {0}.</ingestReportString>
+      <chairSearchRadius>4</chairSearchRadius>
+      <outcomeDoers>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>GymExp_ProteinBoost</hediffDef>
+          <severity>1.0</severity>
+        </li>
+        <li Class="GymExpansion.IngestionOutcomeDoer_GymSupplement">
+          <supplementKind>Protein</supplementKind>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>10</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+      <li Class="CompProperties_Drug">
+        <listOrder>1100</listOrder>
+      </li>
+    </comps>
+  </ThingDef>
+  <RecipeDef>
+    <defName>GymExp_MakeProteinShake</defName>
+    <label>blend whey protein shake</label>
+    <description>Blend protein-rich raw meat, milk, or eggs into high-bioavailability whey protein shakes.</description>
+    <jobString>Blending protein shake.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredientValueGetterClass>IngredientValueGetter_Nutrition</ingredientValueGetterClass>
+    <workAmount>350</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <categories>
+            <li>MeatRaw</li>
+            <li>AnimalProductRaw</li>
+          </categories>
+        </filter>
+        <count>0.45</count>
+      </li>
+    </ingredients>
+    <products>
+      <GymExp_ProteinShake>2</GymExp_ProteinShake>
+    </products>
+    <recipeUsers>
+      <li>ElectricStove</li>
+      <li>FueledStove</li>
+    </recipeUsers>
+    <workSkill>Cooking</workSkill>
+    <researchPrerequisite>GymExp_Res_BasicIron</researchPrerequisite>
+  </RecipeDef>
+  <!-- 2. Mass Gainer Shake -->
+  <ThingDef ParentName="DrugBase">
+    <defName>GymExp_MassGainer</defName>
+    <label>mass gainer shake</label>
+    <description>A thick, 1,200-calorie heavy bulking tub loaded with complex plant carbohydrates, maltodextrin, and dense animal protein. Designed to pull underweight colonists out of starvation deficits rapidly or fuel massive off-season Powerhouse and Powerlifter bulks.</description>
+    <descriptionHyperlinks>
+      <HediffDef>GymExp_ProteinBoost</HediffDef>
+    </descriptionHyperlinks>
+    <graphicData>
+      <texPath>Things/Item/Gym/MassGainer</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.20</drawSize>
+    </graphicData>
+    <rotatable>false</rotatable>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MarketValue>24</MarketValue>
+      <Mass>0.55</Mass>
+      <Nutrition>0.85</Nutrition>
+    </statBases>
+    <techLevel>Medieval</techLevel>
+    <ingestible>
+      <foodType>Fluid, Processed</foodType>
+      <preferability>NeverForNutrition</preferability>
+      <drugCategory>Medical</drugCategory>
+      <baseIngestTicks>180</baseIngestTicks>
+      <ingestSound>Ingest_Drink</ingestSound>
+      <ingestCommandString>Drink {0}</ingestCommandString>
+      <ingestReportString>Drinking {0}.</ingestReportString>
+      <chairSearchRadius>4</chairSearchRadius>
+      <outcomeDoers>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>GymExp_ProteinBoost</hediffDef>
+          <severity>0.6</severity>
+        </li>
+        <li Class="GymExpansion.IngestionOutcomeDoer_GymSupplement">
+          <supplementKind>MassGainer</supplementKind>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>10</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+      <li Class="CompProperties_Drug">
+        <listOrder>1105</listOrder>
+      </li>
+    </comps>
+  </ThingDef>
+  <RecipeDef>
+    <defName>GymExp_MakeMassGainer</defName>
+    <label>blend mass gainer shake</label>
+    <description>Combine hearty carbohydrates and dense animal protein into high-calorie mass gainer shakes.</description>
+    <jobString>Blending mass gainer shake.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredientValueGetterClass>IngredientValueGetter_Nutrition</ingredientValueGetterClass>
+    <workAmount>450</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <categories>
+            <li>PlantFoodRaw</li>
+          </categories>
+        </filter>
+        <count>0.50</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>MeatRaw</li>
+            <li>AnimalProductRaw</li>
+          </categories>
+        </filter>
+        <count>0.30</count>
+      </li>
+    </ingredients>
+    <products>
+      <GymExp_MassGainer>2</GymExp_MassGainer>
+    </products>
+    <recipeUsers>
+      <li>ElectricStove</li>
+      <li>FueledStove</li>
+    </recipeUsers>
+    <workSkill>Cooking</workSkill>
+    <researchPrerequisite>GymExp_Res_BasicIron</researchPrerequisite>
+  </RecipeDef>
+  <!-- 3. Pre-Workout -->
+  <ThingDef ParentName="MakeableDrugBase">
+    <defName>GymExp_PreWorkout</defName>
+    <label>pre-workout mix</label>
+    <description>A high-octane, non-addictive athletic formula blending concentrated caffeine, beta-alanine, and nitric-oxide vasodilators. Ignites tunnel-vision focus, boosts workout gains by +30%, cuts training fatigue nearly in half, and elevates movement speed for 12 hours.</description>
+    <descriptionHyperlinks>
+      <HediffDef>GymExp_PreWorkoutHigh</HediffDef>
+    </descriptionHyperlinks>
+    <graphicData>
+      <texPath>Things/Item/Gym/PreWorkout</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.20</drawSize>
+    </graphicData>
+    <rotatable>false</rotatable>
+    <statBases>
+      <WorkToMake>450</WorkToMake>
+      <MarketValue>28</MarketValue>
+      <Mass>0.12</Mass>
+    </statBases>
+    <techLevel>Industrial</techLevel>
+    <ingestible>
+      <foodType>Fluid, Processed</foodType>
+      <preferability>NeverForNutrition</preferability>
+      <drugCategory>Medical</drugCategory>
+      <baseIngestTicks>100</baseIngestTicks>
+      <ingestSound>Ingest_Drink</ingestSound>
+      <ingestCommandString>Drink {0}</ingestCommandString>
+      <ingestReportString>Drinking {0}.</ingestReportString>
+      <chairSearchRadius>0</chairSearchRadius>
+      <outcomeDoers>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>GymExp_PreWorkoutHigh</hediffDef>
+          <severity>1.0</severity>
+        </li>
+        <li Class="IngestionOutcomeDoer_OffsetNeed">
+          <need>Rest</need>
+          <offset>0.22</offset>
+        </li>
+        <li Class="GymExpansion.IngestionOutcomeDoer_GymSupplement">
+          <supplementKind>PreWorkout</supplementKind>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <recipeMaker>
+      <researchPrerequisite>GymExp_Res_SportsPharma</researchPrerequisite>
+      <recipeUsers>
+        <li>DrugLab</li>
+      </recipeUsers>
+      <soundWorking>Recipe_Drug</soundWorking>
+      <displayPriority>1480</displayPriority>
+    </recipeMaker>
+    <costList>
+      <Neutroamine>1</Neutroamine>
+      <RawHops>4</RawHops>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Drug">
+        <listOrder>1110</listOrder>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

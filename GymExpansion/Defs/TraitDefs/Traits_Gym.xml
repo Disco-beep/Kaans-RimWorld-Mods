@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <TraitDef>
+    <defName>GymExp_GymRat</defName>
+    <commonality>0.7</commonality>
+    <degreeDatas>
+      <li>
+        <label>gym rat</label>
+        <description>{PAWN_nameDef} lives for the sound of clanking iron. {PAWN_pronoun} gains +25% more muscle and conditioning from every gym session and gets an extra mood boost from working out—but grows restless and moody after 3 days away from the gym.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>GymExp_MetabolismType</defName>
+    <commonality>0.9</commonality>
+    <degreeDatas>
+      <li>
+        <label>hardgainer (ectomorph)</label>
+        <description>{PAWN_nameDef} has a blazing-fast ectomorphic metabolism. {PAWN_pronoun} burns body fat effortlessly and excels at staying Lean &amp; Shredded, though packing on heavy muscle mass takes extra food and effort.</description>
+        <degree>-1</degree>
+      </li>
+      <li>
+        <label>easy gainer (endomorph)</label>
+        <description>{PAWN_nameDef} has a naturally stocky endomorphic metabolism that stores energy readily and packs on raw strength easily—ideal for heavy Powerlifter and Powerhouse builds, though cutting fat requires consistent cardio.</description>
+        <degree>1</degree>
+      </li>
+      <li>
+        <label>genetic freak (mesomorph)</label>
+        <description>{PAWN_nameDef} won the athletic genetic lottery. {PAWN_pronoun} builds dense muscle +28% faster than average, enjoys a higher natural muscle ceiling, and responds explosively to strength training.</description>
+        <degree>2</degree>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+</Defs>

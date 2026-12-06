@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <WorkGiverDef>
+    <defName>GymExp_DailyWorkout</defName>
+    <label>complete daily gym workout</label>
+    <giverClass>GymExpansion.WorkGiver_DailyWorkout</giverClass>
+    <workType>BasicWorker</workType>
+    <priorityInType>12</priorityInType>
+    <verb>work out</verb>
+    <gerund>working out at</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+      <li>Moving</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+</Defs>

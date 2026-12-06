@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- When Ideology DLC is installed, seamlessly use Ludeon's official vanilla Blindfold textures directly from the player's Ideology DLC!
+       When Ideology is NOT installed, Kaan's Martial Arts automatically uses its own standalone zero-DLC CombatBlindfold sprites. -->
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Ideology</li>
+    </mods>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="MA_CombatBlindfold"]/graphicData/texPath</xpath>
+          <value>
+            <texPath>Things/Pawn/Humanlike/Apparel/Blindfold/Blindfold</texPath>
+          </value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="MA_CombatBlindfold"]/apparel/wornGraphicPath</xpath>
+          <value>
+            <wornGraphicPath>Things/Pawn/Humanlike/Apparel/Blindfold/Blindfold</wornGraphicPath>
+          </value>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+
+</Patch>

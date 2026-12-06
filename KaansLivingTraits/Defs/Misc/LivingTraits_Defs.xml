@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Bottom-Bar Main Tab: Growth -->
+  <MainButtonDef>
+    <defName>LT_GrowthTab</defName>
+    <label>growth</label>
+    <description>Open the Colony Growth &amp; Living Traits dashboard to monitor every colonist's trait evolution progress, active incapability challenges, and life chronicle.</description>
+    <tabWindowClass>KaansLivingTraits.MainTabWindow_LivingTraits</tabWindowClass>
+    <order>85</order>
+    <minimized>false</minimized>
+  </MainButtonDef>
+
+  <!-- Positive Mood Memories on Personal Breakthroughs -->
+  <ThoughtDef>
+    <defName>LT_TraitBreakthrough</defName>
+    <durationDays>5</durationDays>
+    <stackLimit>3</stackLimit>
+    <stages>
+      <li>
+        <label>personal breakthrough</label>
+        <description>I feel myself growing stronger and more capable every day on the Rim.</description>
+        <baseMoodEffect>7</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>LT_OvercameLimit</defName>
+    <durationDays>7</durationDays>
+    <stackLimit>3</stackLimit>
+    <stages>
+      <li>
+        <label>overcame my limits</label>
+        <description>I finally pushed past an old mental block. Nothing is beneath me when my colony needs me.</description>
+        <baseMoodEffect>10</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

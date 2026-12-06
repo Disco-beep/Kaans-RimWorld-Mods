@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ResearchTabDef>
+    <defName>MA_ResearchTab</defName>
+    <label>Kaan's Martial Arts</label>
+  </ResearchTabDef>
+
+  <!-- Tier 1: Neolithic Traditional Dojo (0 electricity!) -->
+  <ResearchProjectDef>
+    <defName>MA_Res_TraditionalDojo</defName>
+    <label>traditional dojo craft</label>
+    <description>Construct traditional timber and straw martial arts equipment with zero electricity: Wing Chun Wooden Dummies, Makiwara Striking Posts, Tatami Sparring Mats, Tatami Flooring, Hardwood Bo Staves, and Combat Tantos.</description>
+    <baseCost>250</baseCost>
+    <techLevel>Neolithic</techLevel>
+    <tab>MA_ResearchTab</tab>
+    <researchViewX>0.00</researchViewX>
+    <researchViewY>1.50</researchViewY>
+  </ResearchProjectDef>
+
+  <!-- Tier 2: Industrial Combat Sports & Boxing Ring -->
+  <ResearchProjectDef>
+    <defName>MA_Res_CombatSports</defName>
+    <label>combat sports engineering</label>
+    <description>Build industrial combat training equipment and regulation arenas: Leather Speed Bag Stands, Heavy Conditioning Tires, Classic Boxing Rings, Brass Knuckles, Iron Tonfas, and Colony Fight Championship Belts.</description>
+    <baseCost>650</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>MA_ResearchTab</tab>
+    <prerequisites>
+      <li>MA_Res_TraditionalDojo</li>
+    </prerequisites>
+    <researchViewX>2.00</researchViewX>
+    <researchViewY>1.00</researchViewY>
+  </ResearchProjectDef>
+
+  <!-- Tier 3: Modern MMA Octagon & Grappling Systems -->
+  <ResearchProjectDef>
+    <defName>MA_Res_ModernMMA</defName>
+    <label>modern MMA &amp; grappling</label>
+    <description>Engineer professional mixed martial arts arenas and submission trainers: full 4x4 MMA Octagon Cages and stitched Leather Grappling Dummies for rapid BJJ, wrestling, and high-tier sparring progression.</description>
+    <baseCost>1100</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>MA_ResearchTab</tab>
+    <prerequisites>
+      <li>MA_Res_CombatSports</li>
+    </prerequisites>
+    <researchViewX>4.00</researchViewX>
+    <researchViewY>1.00</researchViewY>
+  </ResearchProjectDef>
+
+  <!-- Tier 4 (Secret Legendary): Ancient Pankration Scrolls (648 BC Ancient Greek Olympic Combat) -->
+  <ResearchProjectDef>
+    <defName>MA_Res_AncientPankration</defName>
+    <label>ancient Pankration scrolls</label>
+    <description>Decipher surviving fragments of the legendary 648 BC Ancient Greek Olympic and Spartan combat art of Pankration. Unlocks the secret 6th Martial Arts discipline for any fighter who has reached Lv.80+ mastery in a base style, plus forging of the classical Spartan Dory Spear.</description>
+    <baseCost>1600</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>MA_ResearchTab</tab>
+    <prerequisites>
+      <li>MA_Res_ModernMMA</li>
+    </prerequisites>
+    <researchViewX>6.00</researchViewX>
+    <researchViewY>1.00</researchViewY>
+  </ResearchProjectDef>
+
+  <!-- Secret Sensory Branch (Neolithic / Zero Electricity!): Blindfolded Mushin & Chi Sao -->
+  <ResearchProjectDef>
+    <defName>MA_Res_BlindMushin</defName>
+    <label>blindfolded Mushin &amp; Chi Sao</label>
+    <description>Master tactile sticky-hands (Chi Sao) and acoustic zero-mind awareness (Mushin) to fight completely without sight. Unlocks the secret 7th discipline for any colonist wearing a Combat Blindfold, who is naturally blind, or who has reached Lv.60+ mastery in any base style—turning blind or blindfolded warriors into untouchable melee masters!</description>
+    <baseCost>950</baseCost>
+    <techLevel>Neolithic</techLevel>
+    <tab>MA_ResearchTab</tab>
+    <prerequisites>
+      <li>MA_Res_TraditionalDojo</li>
+    </prerequisites>
+    <researchViewX>2.00</researchViewX>
+    <researchViewY>2.60</researchViewY>
+  </ResearchProjectDef>
+
+</Defs>

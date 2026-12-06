@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 1. Speed Bag Stand (1x1, Boxing / Timing) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>MA_SpeedBag</defName>
+    <label>speed bag stand</label>
+    <thingClass>KaansMartialArts.Building_DojoStation</thingClass>
+    <description>A steel stand topped with a hardwood rebound drum and a teardrop leather speed bag. Rapid rhythmic striking sharpens Boxing hand speed, timing, and head-movement reflexes.</description>
+    <graphicData>
+      <texPath>Things/Building/MartialArts/SpeedBag</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1.78, 1.78)</drawSize>
+      <shadowData><volume>(0.7, 0.7, 0.6)</volume></shadowData>
+    </graphicData>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>40</pathCost>
+    <fillPercent>0.38</fillPercent>
+    <rotatable>true</rotatable>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0, 0, -1)</interactionCellOffset>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <researchPrerequisites><li>MA_Res_CombatSports</li></researchPrerequisites>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <WorkToBuild>1400</WorkToBuild>
+      <Mass>28</Mass>
+      <Beauty>2</Beauty>
+      <JoyGainFactor>1.05</JoyGainFactor>
+    </statBases>
+    <costList><Steel>55</Steel><WoodLog>25</WoodLog><Leather_Plain>15</Leather_Plain></costList>
+    <building><joyKind>MA_MartialTraining</joyKind><paintable>true</paintable></building>
+    <comps>
+      <li Class="KaansMartialArts.CompProperties_DojoStation">
+        <stationKind>SpeedBag</stationKind>
+        <primaryStyle>Boxing</primaryStyle>
+        <activeTexPath>Things/Building/MartialArts/SpeedBag_Active</activeTexPath>
+        <masteryGainPerSession>2.8</masteryGainPerSession>
+        <meleeXpPerTick>0.09</meleeXpPerTick>
+        <joyGainFactor>1.05</joyGainFactor>
+      </li>
+    </comps>
+    <designationCategory>MA_BuildTab</designationCategory>
+    <drawerType>RealtimeOnly</drawerType>
+  </ThingDef>
+
+  <!-- 2. Wing Chun Wooden Dummy (1x1, Neolithic Traditional Dojo) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>MA_WoodenDummy</defName>
+    <label>wing chun wooden dummy</label>
+    <description>A traditional hardwood Muk Yan Jong training dummy with three protruding striking arms and an angled lower leg. Drills close-range trapping, deflections, and precision combos with zero electricity.</description>
+    <graphicData>
+      <texPath>Things/Building/MartialArts/WoodenDummy</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1.78, 1.78)</drawSize>
+      <shadowData><volume>(0.7, 0.8, 0.7)</volume></shadowData>
+    </graphicData>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>42</pathCost>
+    <fillPercent>0.40</fillPercent>
+    <rotatable>true</rotatable>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0, 0, -1)</interactionCellOffset>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <researchPrerequisites><li>MA_Res_TraditionalDojo</li></researchPrerequisites>
+    <statBases>
+      <MaxHitPoints>170</MaxHitPoints>
+      <WorkToBuild>1200</WorkToBuild>
+      <Mass>32</Mass>
+      <Beauty>3</Beauty>
+      <JoyGainFactor>1.05</JoyGainFactor>
+    </statBases>
+    <costList><WoodLog>75</WoodLog></costList>
+    <building><joyKind>MA_MartialTraining</joyKind><paintable>true</paintable></building>
+    <comps>
+      <li Class="KaansMartialArts.CompProperties_DojoStation">
+        <stationKind>WoodenDummy</stationKind>
+        <primaryStyle>KarateTaekwondo</primaryStyle>
+        <masteryGainPerSession>2.6</masteryGainPerSession>
+        <meleeXpPerTick>0.095</meleeXpPerTick>
+        <joyGainFactor>1.05</joyGainFactor>
+      </li>
+    </comps>
+    <designationCategory>MA_BuildTab</designationCategory>
+    <drawerType>MapMeshAndRealTime</drawerType>
+  </ThingDef>
+
+  <!-- 3. Makiwara Striking Post (1x1, Neolithic Traditional Dojo) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>MA_MakiwaraPost</defName>
+    <label>makiwara striking post</label>
+    <description>A springy upright timber post wrapped in tightly wound hemp rope. Hardens knuckles, elbows, and shins for explosive striking power and armor-cracking force.</description>
+    <graphicData>
+      <texPath>Things/Building/MartialArts/MakiwaraPost</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1.65, 1.65)</drawSize>
+      <shadowData><volume>(0.6, 0.7, 0.6)</volume></shadowData>
+    </graphicData>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>38</pathCost>
+    <fillPercent>0.35</fillPercent>
+    <rotatable>true</rotatable>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0, 0, -1)</interactionCellOffset>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <researchPrerequisites><li>MA_Res_TraditionalDojo</li></researchPrerequisites>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <WorkToBuild>900</WorkToBuild>
+      <Mass>24</Mass>
+      <Beauty>1</Beauty>
+      <JoyGainFactor>1.00</JoyGainFactor>
+    </statBases>
+    <costList><WoodLog>50</WoodLog><Cloth>15</Cloth></costList>
+    <building><joyKind>MA_MartialTraining</joyKind><paintable>true</paintable></building>
+    <comps>
+      <li Class="KaansMartialArts.CompProperties_DojoStation">
+        <stationKind>MakiwaraPost</stationKind>
+        <primaryStyle>MuayThai</primaryStyle>
+        <masteryGainPerSession>2.5</masteryGainPerSession>
+        <meleeXpPerTick>0.095</meleeXpPerTick>
+        <joyGainFactor>1.00</joyGainFactor>
+      </li>
+    </comps>
+    <designationCategory>MA_BuildTab</designationCategory>
+    <drawerType>MapMeshAndRealTime</drawerType>
+  </ThingDef>
+
+  <!-- 4. Leather Grappling Dummy (1x1, Modern MMA / BJJ) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>MA_GrapplingDummy</defName>
+    <label>leather grappling dummy</label>
+    <description>A heavy stitched-leather human-shaped grappling mannequin on a padded mat. Lets fighters drill armbars, guillotine chokes, and takedown transitions solo.</description>
+    <graphicData>
+      <texPath>Things/Building/MartialArts/GrapplingDummy</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1.78, 1.78)</drawSize>
+      <shadowData><volume>(0.8, 0.4, 0.8)</volume></shadowData>
+    </graphicData>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>40</pathCost>
+    <fillPercent>0.35</fillPercent>
+    <rotatable>true</rotatable>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0, 0, -1)</interactionCellOffset>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <researchPrerequisites><li>MA_Res_ModernMMA</li></researchPrerequisites>
+    <statBases>
+      <MaxHitPoints>160</MaxHitPoints>
+      <WorkToBuild>1600</WorkToBuild>
+      <Mass>35</Mass>
+      <Beauty>1</Beauty>
+      <JoyGainFactor>1.10</JoyGainFactor>
+    </statBases>
+    <costList><Leather_Plain>60</Leather_Plain><Cloth>35</Cloth></costList>
+    <building><joyKind>MA_MartialTraining</joyKind><paintable>true</paintable></building>
+    <comps>
+      <li Class="KaansMartialArts.CompProperties_DojoStation">
+        <stationKind>GrapplingDummy</stationKind>
+        <primaryStyle>BJJWrestling</primaryStyle>
+        <masteryGainPerSession>3.0</masteryGainPerSession>
+        <meleeXpPerTick>0.105</meleeXpPerTick>
+        <joyGainFactor>1.10</joyGainFactor>
+      </li>
+    </comps>
+    <designationCategory>MA_BuildTab</designationCategory>
+    <drawerType>MapMeshAndRealTime</drawerType>
+  </ThingDef>
+
+  <!-- 5. Heavy Conditioning Tire (1x1, Combat Sports) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>MA_HeavyTire</defName>
+    <label>heavy conditioning tire</label>
+    <description>A massive rubber tractor tire used for explosive tire flips, clinch power, and combat conditioning.</description>
+    <graphicData>
+      <texPath>Things/Building/MartialArts/HeavyTire</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1.72, 1.72)</drawSize>
+      <shadowData><volume>(0.8, 0.35, 0.8)</volume></shadowData>
+    </graphicData>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>45</pathCost>
+    <fillPercent>0.36</fillPercent>
+    <rotatable>true</rotatable>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0, 0, -1)</interactionCellOffset>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <researchPrerequisites><li>MA_Res_CombatSports</li></researchPrerequisites>
+    <statBases>
+      <MaxHitPoints>260</MaxHitPoints>
+      <WorkToBuild>1100</WorkToBuild>
+      <Mass>70</Mass>
+      <Beauty>0</Beauty>
+      <JoyGainFactor>1.00</JoyGainFactor>
+    </statBases>
+    <costList><Steel>45</Steel><Chemfuel>20</Chemfuel></costList>
+    <building><joyKind>MA_MartialTraining</joyKind><paintable>true</paintable></building>
+    <comps>
+      <li Class="KaansMartialArts.CompProperties_DojoStation">
+        <stationKind>HeavyTire</stationKind>
+        <primaryStyle>KravMaga</primaryStyle>
+        <masteryGainPerSession>2.7</masteryGainPerSession>
+        <meleeXpPerTick>0.10</meleeXpPerTick>
+        <joyGainFactor>1.00</joyGainFactor>
+      </li>
+    </comps>
+    <designationCategory>MA_BuildTab</designationCategory>
+    <drawerType>MapMeshAndRealTime</drawerType>
+  </ThingDef>
+
+  <!-- 6. Tatami Sparring Mat (2x2, Live 2-Pawn Sparring — Neolithic!) -->
+  <ThingDef ParentName="FurnitureWithQualityBase">
+    <defName>MA_TatamiMat</defName>
+    <label>tatami sparring mat</label>
+    <description>A 2x2 woven straw dojo sparring mat where up to two colonists can spar live without lethal injury—rapidly advancing Martial Style Mastery, Melee skill, and combat camaraderie. Also qualifies to host Colony Fight Nights!</description>
+    <graphicData>
+      <texPath>Things/Building/MartialArts/TatamiMat</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2.25, 2.25)</drawSize>
+    </graphicData>
+    <size>(2, 2)</size>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>Standable</passability>
+    <pathCost>0</pathCost>
+    <fillPercent>0.05</fillPercent>
+    <rotatable>true</rotatable>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0, 0, 0)</interactionCellOffset>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <researchPrerequisites><li>MA_Res_TraditionalDojo</li></researchPrerequisites>
+    <statBases>
+      <MaxHitPoints>160</MaxHitPoints>
+      <WorkToBuild>1600</WorkToBuild>
+      <Mass>30</Mass>
+      <Beauty>5</Beauty>
+      <JoyGainFactor>1.20</JoyGainFactor>
+    </statBases>
+    <costList><Cloth>65</Cloth><WoodLog>35</WoodLog></costList>
+    <building><joyKind>MA_MartialTraining</joyKind><paintable>true</paintable></building>
+    <comps>
+      <li Class="KaansMartialArts.CompProperties_DojoStation">
+        <stationKind>TatamiMat</stationKind>
+        <isSparringArena>true</isSparringArena>
+        <masteryGainPerSession>3.3</masteryGainPerSession>
+        <meleeXpPerTick>0.12</meleeXpPerTick>
+        <joyGainFactor>1.20</joyGainFactor>
+        <durationTicks>2400</durationTicks>
+      </li>
+    </comps>
+    <designationCategory>MA_BuildTab</designationCategory>
+    <drawerType>MapMeshAndRealTime</drawerType>
+  </ThingDef>
+
+  <!-- 7. Classic Boxing Ring (3x3, Live 2-Pawn Sparring — Industrial!) -->
+  <ThingDef ParentName="FurnitureWithQualityBase">
+    <defName>MA_BoxingRing</defName>
+    <label>classic boxing ring</label>
+    <description>A 3x3 taut-roped canvas boxing ring with red and blue corner turnbuckles. Two colonists can step through the ropes for live animated sparring rounds, building rapid Mastery, Melee XP, and Colony Fight Night hype!</description>
+    <graphicData>
+      <texPath>Things/Building/MartialArts/BoxingRing</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(3.45, 3.45)</drawSize>
+      <shadowData><volume>(2.8, 0.4, 2.8)</volume></shadowData>
+    </graphicData>
+    <size>(3, 3)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>18</pathCost>
+    <fillPercent>0.22</fillPercent>
+    <rotatable>true</rotatable>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0, 0, 0)</interactionCellOffset>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <researchPrerequisites><li>MA_Res_CombatSports</li></researchPrerequisites>
+    <statBases>
+      <MaxHitPoints>280</MaxHitPoints>
+      <WorkToBuild>3200</WorkToBuild>
+      <Mass>90</Mass>
+      <Beauty>8</Beauty>
+      <JoyGainFactor>1.35</JoyGainFactor>
+    </statBases>
+    <costList><Steel>90</Steel><WoodLog>70</WoodLog><Cloth>90</Cloth></costList>
+    <building><joyKind>MA_MartialTraining</joyKind><paintable>true</paintable></building>
+    <comps>
+      <li Class="KaansMartialArts.CompProperties_DojoStation">
+        <stationKind>BoxingRing</stationKind>
+        <isSparringArena>true</isSparringArena>
+        <masteryGainPerSession>3.8</masteryGainPerSession>
+        <meleeXpPerTick>0.145</meleeXpPerTick>
+        <joyGainFactor>1.35</joyGainFactor>
+        <durationTicks>2500</durationTicks>
+      </li>
+    </comps>
+    <designationCategory>MA_BuildTab</designationCategory>
+    <drawerType>MapMeshAndRealTime</drawerType>
+  </ThingDef>
+
+  <!-- 8. MMA Octagon Cage (4x4, Ultimate Live Sparring & Fight Night Arena!) -->
+  <ThingDef ParentName="FurnitureWithQualityBase">
+    <defName>MA_OctagonCage</defName>
+    <label>MMA octagon cage</label>
+    <description>A championship 4x4 octagonal steel-mesh fighting cage with red and blue padded corners. The ultimate arena for full-rules live 2-colonist MMA sparring and Colony Fight Night main events!</description>
+    <graphicData>
+      <texPath>Things/Building/MartialArts/OctagonCage</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(4.45, 4.45)</drawSize>
+      <shadowData><volume>(3.6, 0.5, 3.6)</volume></shadowData>
+    </graphicData>
+    <size>(4, 4)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>18</pathCost>
+    <fillPercent>0.28</fillPercent>
+    <rotatable>true</rotatable>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0, 0, 0)</interactionCellOffset>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <researchPrerequisites><li>MA_Res_ModernMMA</li></researchPrerequisites>
+    <statBases>
+      <MaxHitPoints>400</MaxHitPoints>
+      <WorkToBuild>5200</WorkToBuild>
+      <Mass>145</Mass>
+      <Beauty>12</Beauty>
+      <JoyGainFactor>1.50</JoyGainFactor>
+    </statBases>
+    <costList><Steel>180</Steel><Cloth>110</Cloth><ComponentIndustrial>2</ComponentIndustrial></costList>
+    <building><joyKind>MA_MartialTraining</joyKind><paintable>true</paintable></building>
+    <comps>
+      <li Class="KaansMartialArts.CompProperties_DojoStation">
+        <stationKind>OctagonCage</stationKind>
+        <isSparringArena>true</isSparringArena>
+        <masteryGainPerSession>4.3</masteryGainPerSession>
+        <meleeXpPerTick>0.17</meleeXpPerTick>
+        <joyGainFactor>1.50</joyGainFactor>
+        <durationTicks>2600</durationTicks>
+      </li>
+    </comps>
+    <designationCategory>MA_BuildTab</designationCategory>
+    <drawerType>MapMeshAndRealTime</drawerType>
+  </ThingDef>
+
+</Defs>

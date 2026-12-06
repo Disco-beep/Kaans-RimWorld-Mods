@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- COMPOUND 1: Deadlift Platform (2x2) -->
+  <ThingDef ParentName="FurnitureWithQualityBase">
+    <defName>GymExp_DeadliftPlatform</defName>
+    <label>deadlift platform</label>
+    <thingClass>GymExpansion.Building_GymEquipment</thingClass>
+    <description>A shock-absorbing hardwood-and-rubber lifting platform loaded with a stiff powerlifting bar and calibrated bumper plates. Heavy deadlifts recruit nearly every muscle fiber from calves to traps, producing unmatched posterior-chain density and hauling power.\n\n[Compound] Highest raw muscle gain in the colony; demands heavy calories and builds true Powerhouses.</description>
+    <graphicData>
+      <texPath>Things/Building/Gym/DeadliftPlatform</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2.85, 2.85)</drawSize>
+      <shadowData>
+        <volume>(1.8, 0.35, 1.8)</volume>
+      </shadowData>
+    </graphicData>
+    <size>(2, 2)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>45</pathCost>
+    <fillPercent>0.30</fillPercent>
+    <rotatable>true</rotatable>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0, 0, -1)</interactionCellOffset>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <researchPrerequisites>
+      <li>GymExp_Res_BasicIron</li>
+    </researchPrerequisites>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <WorkToBuild>3200</WorkToBuild>
+      <Mass>95</Mass>
+      <Flammability>0.3</Flammability>
+      <Beauty>3</Beauty>
+      <JoyGainFactor>1.25</JoyGainFactor>
+    </statBases>
+    <costList>
+      <Steel>120</Steel>
+      <WoodLog>60</WoodLog>
+    </costList>
+    <building>
+      <joyKind>GymExp_Fitness</joyKind>
+      <paintable>true</paintable>
+    </building>
+    <comps>
+      <li Class="GymExpansion.CompProperties_GymEquipment">
+        <workoutType>Compound</workoutType>
+        <exerciseCategory>Compound</exerciseCategory>
+        <targetMuscles>Posterior Chain &amp; Full Body</targetMuscles>
+        <muscleGainPerDay>2.6</muscleGainPerDay>
+        <fatBurnPerDay>1.3</fatBurnPerDay>
+        <meleeXpPerTick>0.06</meleeXpPerTick>
+        <joyGainFactor>1.25</joyGainFactor>
+        <extraFoodFallPerTick>0.000026</extraFoodFallPerTick>
+        <extraRestFallPerTick>0.000022</extraRestFallPerTick>
+        <workoutDurationTicks>2800</workoutDurationTicks>
+        <animKind>Deadlift</animKind>
+        <activeTexPath>Things/Building/Gym/DeadliftPlatform_Active</activeTexPath>
+      </li>
+    </comps>
+    <designationCategory>GymExp_BuildTab</designationCategory>
+    <drawerType>RealtimeOnly</drawerType>
+  </ThingDef>
+  <!-- COMPOUND 2: Incline Barbell Press (2x1) -->
+  <ThingDef ParentName="FurnitureWithQualityBase">
+    <defName>GymExp_InclinePress</defName>
+    <label>incline barbell press</label>
+    <thingClass>GymExpansion.Building_GymEquipment</thingClass>
+    <description>An angled steel pressing station bolted at a 35-degree incline to overload the clavicular upper chest, front deltoids, and triceps. Forges broad, armor-filling shoulders and explosive pushing power.\n\n[Compound] Heavy upper-body hypertrophy with strong melee impact.</description>
+    <graphicData>
+      <texPath>Things/Building/Gym/InclinePress</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(3.20, 2.00)</drawSize>
+      <shadowData>
+        <volume>(1.6, 0.55, 0.75)</volume>
+      </shadowData>
+    </graphicData>
+    <size>(2, 1)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.48</fillPercent>
+    <rotatable>true</rotatable>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0, 0, -1)</interactionCellOffset>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <researchPrerequisites>
+      <li>GymExp_Res_BasicIron</li>
+    </researchPrerequisites>
+    <statBases>
+      <MaxHitPoints>210</MaxHitPoints>
+      <WorkToBuild>2400</WorkToBuild>
+      <Mass>54</Mass>
+      <Flammability>0.35</Flammability>
+      <Beauty>2</Beauty>
+      <JoyGainFactor>1.15</JoyGainFactor>
+    </statBases>
+    <costList>
+      <Steel>95</Steel>
+      <Cloth>25</Cloth>
+    </costList>
+    <building>
+      <joyKind>GymExp_Fitness</joyKind>
+      <paintable>true</paintable>
+    </building>
+    <comps>
+      <li Class="GymExpansion.CompProperties_GymEquipment">
+        <workoutType>Compound</workoutType>
+        <exerciseCategory>Compound</exerciseCategory>
+        <targetMuscles>Upper Chest &amp; Deltoids</targetMuscles>
+        <muscleGainPerDay>2</muscleGainPerDay>
+        <fatBurnPerDay>1</fatBurnPerDay>
+        <meleeXpPerTick>0.045</meleeXpPerTick>
+        <joyGainFactor>1.15</joyGainFactor>
+        <workoutDurationTicks>2500</workoutDurationTicks>
+        <animKind>InclinePress</animKind>
+        <activeTexPath>Things/Building/Gym/InclinePress_Active</activeTexPath>
+      </li>
+    </comps>
+    <designationCategory>GymExp_BuildTab</designationCategory>
+    <drawerType>RealtimeOnly</drawerType>
+  </ThingDef>
+  <!-- COMPOUND 3: Pull-Up & Dip Power Tower (1x1) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>GymExp_PullUpTower</defName>
+    <label>pull-up &amp; dip tower</label>
+    <description>A freestanding calisthenics station combining a wide-grip pull-up bar, parallel dip handles, and vertical knee-raise pads. Builds dense, functional relative strength across the lats, chest, and core while keeping the body agile.\n\n[Compound] Compact calisthenics powerhouse with strong fat-burn ratio.</description>
+    <graphicData>
+      <texPath>Things/Building/Gym/PullUpTower</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1.90, 1.90)</drawSize>
+      <shadowData>
+        <volume>(0.75, 0.9, 0.75)</volume>
+      </shadowData>
+    </graphicData>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>45</pathCost>
+    <fillPercent>0.42</fillPercent>
+    <rotatable>true</rotatable>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0, 0, -1)</interactionCellOffset>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <thingCategories>
+      <li>BuildingsJoy</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>180</MaxHitPoints>
+      <WorkToBuild>1600</WorkToBuild>
+      <Mass>34</Mass>
+      <Flammability>0.15</Flammability>
+      <Beauty>2</Beauty>
+      <JoyGainFactor>1.1</JoyGainFactor>
+    </statBases>
+    <costList>
+      <Steel>65</Steel>
+    </costList>
+    <building>
+      <joyKind>GymExp_Fitness</joyKind>
+      <paintable>true</paintable>
+    </building>
+    <comps>
+      <li Class="GymExpansion.CompProperties_GymEquipment">
+        <workoutType>Compound</workoutType>
+        <exerciseCategory>Compound</exerciseCategory>
+        <targetMuscles>Lats, Chest &amp; Core</targetMuscles>
+        <muscleGainPerDay>1.8</muscleGainPerDay>
+        <fatBurnPerDay>1.5</fatBurnPerDay>
+        <meleeXpPerTick>0.04</meleeXpPerTick>
+        <joyGainFactor>1.1</joyGainFactor>
+        <workoutDurationTicks>2300</workoutDurationTicks>
+        <animKind>PullUpTower</animKind>
+      </li>
+    </comps>
+    <designationCategory>GymExp_BuildTab</designationCategory>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <researchPrerequisites>
+      <li>GymExp_Res_BasicIron</li>
+    </researchPrerequisites>
+  </ThingDef>
+  <!-- COMPOUND 4: T-Bar Row Station (2x1) -->
+  <ThingDef ParentName="FurnitureWithQualityBase">
+    <defName>GymExp_TBarRow</defName>
+    <label>T-bar row station</label>
+    <description>A heavy landmine-hinged steel lever arm fitted with knurled neutral-grip handles and diamond-plate foot rests. Allows lifters to pull tremendous loads safely, forging a thick, barn-door upper back and iron grip strength.\n\n[Compound] Intense back &amp; pulling mass builder.</description>
+    <graphicData>
+      <texPath>Things/Building/Gym/TBarRow</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2.85, 1.80)</drawSize>
+      <shadowData>
+        <volume>(1.6, 0.45, 0.7)</volume>
+      </shadowData>
+    </graphicData>
+    <size>(2, 1)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>48</pathCost>
+    <fillPercent>0.40</fillPercent>
+    <rotatable>true</rotatable>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0, 0, -1)</interactionCellOffset>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <researchPrerequisites>
+      <li>GymExp_Res_BasicIron</li>
+    </researchPrerequisites>
+    <statBases>
+      <MaxHitPoints>220</MaxHitPoints>
+      <WorkToBuild>2100</WorkToBuild>
+      <Mass>58</Mass>
+      <Flammability>0.1</Flammability>
+      <Beauty>2</Beauty>
+      <JoyGainFactor>1.15</JoyGainFactor>
+    </statBases>
+    <costList>
+      <Steel>100</Steel>
+    </costList>
+    <building>
+      <joyKind>GymExp_Fitness</joyKind>
+      <paintable>true</paintable>
+    </building>
+    <comps>
+      <li Class="GymExpansion.CompProperties_GymEquipment">
+        <workoutType>Compound</workoutType>
+        <exerciseCategory>Compound</exerciseCategory>
+        <targetMuscles>Upper Back, Traps &amp; Biceps</targetMuscles>
+        <muscleGainPerDay>2.1</muscleGainPerDay>
+        <fatBurnPerDay>1.1</fatBurnPerDay>
+        <meleeXpPerTick>0.045</meleeXpPerTick>
+        <joyGainFactor>1.15</joyGainFactor>
+        <workoutDurationTicks>2500</workoutDurationTicks>
+        <animKind>TBarRow</animKind>
+      </li>
+    </comps>
+    <designationCategory>GymExp_BuildTab</designationCategory>
+    <drawerType>MapMeshAndRealTime</drawerType>
+  </ThingDef>
+  <!-- COMPOUND 5: Leg Press Machine (2x2) -->
+  <ThingDef ParentName="FurnitureWithQualityBase">
+    <defName>GymExp_LegPress</defName>
+    <label>45-degree leg press</label>
+    <description>An industrial steel sled rolling along precision linear rails with twin plate-loading horns capable of holding half a ton of iron. Blasts the quadriceps, glutes, and calves to build colossal lower-body mass and hauling endurance.\n\n[Compound] Extreme lower-body muscle hypertrophy.</description>
+    <graphicData>
+      <texPath>Things/Building/Gym/LegPress</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2.85, 2.85)</drawSize>
+      <shadowData>
+        <volume>(1.7, 0.7, 1.5)</volume>
+      </shadowData>
+    </graphicData>
+    <size>(2, 2)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>60</pathCost>
+    <fillPercent>0.55</fillPercent>
+    <rotatable>true</rotatable>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0, 0, -1)</interactionCellOffset>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <researchPrerequisites>
+      <li>GymExp_Res_ModernMachines</li>
+    </researchPrerequisites>
+    <statBases>
+      <MaxHitPoints>290</MaxHitPoints>
+      <WorkToBuild>3600</WorkToBuild>
+      <Mass>110</Mass>
+      <Flammability>0.2</Flammability>
+      <Beauty>3</Beauty>
+      <JoyGainFactor>1.25</JoyGainFactor>
+    </statBases>
+    <costList>
+      <Steel>155</Steel>
+      <Cloth>25</Cloth>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <building>
+      <joyKind>GymExp_Fitness</joyKind>
+      <paintable>true</paintable>
+    </building>
+    <comps>
+      <li Class="GymExpansion.CompProperties_GymEquipment">
+        <workoutType>Compound</workoutType>
+        <exerciseCategory>Compound</exerciseCategory>
+        <targetMuscles>Quadriceps &amp; Glutes</targetMuscles>
+        <muscleGainPerDay>2.4</muscleGainPerDay>
+        <fatBurnPerDay>1.2</fatBurnPerDay>
+        <meleeXpPerTick>0.04</meleeXpPerTick>
+        <joyGainFactor>1.25</joyGainFactor>
+        <extraFoodFallPerTick>0.000024</extraFoodFallPerTick>
+        <extraRestFallPerTick>0.000019</extraRestFallPerTick>
+        <workoutDurationTicks>2600</workoutDurationTicks>
+        <animKind>LegPress</animKind>
+      </li>
+    </comps>
+    <designationCategory>GymExp_BuildTab</designationCategory>
+    <drawerType>MapMeshAndRealTime</drawerType>
+  </ThingDef>
+</Defs>

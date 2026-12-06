@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Gym Expansion</name>
+  <author>Kaan</author>
+  <packageId>kaan.gymexpansion</packageId>
+  <supportedVersions>
+    <li>1.6</li>
+    <li>1.7</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+      <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>Jaxe.RimHUD</li>
+    <li>Ludeon.RimWorld</li>
+    <li>Ludeon.RimWorld.Royalty</li>
+    <li>Ludeon.RimWorld.Ideology</li>
+    <li>Ludeon.RimWorld.Biotech</li>
+    <li>Ludeon.RimWorld.Anomaly</li>
+    <li>Ludeon.RimWorld.Odyssey</li>
+  </loadAfter>
+  <description>Iron doesn't care how harsh the Rim is.
+
+Transform your colonists from fragile survivors into razor-lean athletes or towering, heavy-lifting juggernauts. Gym Expansion brings a living strength &amp; physique simulation to RimWorld 1.6 &amp; 1.7—where every rep, every meal, every cycle, and every spotter shapes who your colonists become.
+
+Build a true colony gym, paint daily Workout hours on the schedule, watch your pawns spot each other under heavy steel, chase Personal Records across every machine, and clash in Colony Lifting Meets.
+
+Key Features:
+- Dynamic Height, Weight, Muscle Mass &amp; Body Fat with visual body-type transitions (Thin / Normal / Fat / Hulk) and balanced stat effects.
+- True Archetype Split: Lean / Shredded Athlete (speed, dodge, efficiency) vs. Heavy Powerhouse / Enhanced Titan (melee damage, carrying capacity).
+- 25 Custom-Animated Stations across 4 Tech Eras: Day-1 Calisthenics Spot (Push-ups, Sit-ups, Squats, Shadowboxing), Tribal Strongman (Atlas Stone, Log Press, Timber Pull-Up, Burlap Sandbag), Industrial Iron &amp; Modern Machines, plus Spacer High-G Gravity Chamber &amp; Cryo-Recovery Pod!
+- Spotter &amp; Gym Buddy System: Safe heavy lifts (0% injury risk), bonus muscle/PR gains, and social bonding.
+- Native Schedule "Workout" Assignment &amp; 5-Node Research Tree (Tribal Strongman → Basic Iron → Modern Gym Engineering / Sports Pharmacology → Spacer Athletic Engineering).
+- Bottom-Bar Gym Dashboard, 19 Individual Machine PR Leaderboards &amp; Colony Lifting Meet Events.
+- Sports Nutrition, Clean Meal Prep, 6 Anabolic Steroids with Hormonal Strain &amp; PCT, Apparel, Traits, Biotech Genes, and built-in RimHUD integration.</description>
+</ModMetaData>

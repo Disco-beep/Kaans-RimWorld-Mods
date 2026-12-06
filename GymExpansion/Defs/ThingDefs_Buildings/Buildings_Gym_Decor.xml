@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- DECOR 1: Full-Length Gym Mirror (2x1) -->
+  <ThingDef ParentName="FurnitureWithQualityBase">
+    <defName>GymExp_GymMirror</defName>
+    <label>full-length gym mirror</label>
+    <description>A wide, crystal-clear silvered mirror framed in brushed aluminum. Lets lifters check their squat depth, verify barbell symmetry, and admire their post-workout pump—dramatically elevating any training room's impressiveness.</description>
+    <graphicData>
+      <texPath>Things/Building/Gym/GymMirror</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2.75, 1.75)</drawSize>
+      <shadowData>
+        <volume>(1.8, 0.7, 0.2)</volume>
+      </shadowData>
+    </graphicData>
+    <size>(2, 1)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>35</pathCost>
+    <fillPercent>0.30</fillPercent>
+    <rotatable>true</rotatable>
+    <statBases>
+      <MaxHitPoints>90</MaxHitPoints>
+      <WorkToBuild>1400</WorkToBuild>
+      <Mass>18</Mass>
+      <Flammability>0.1</Flammability>
+      <Beauty>14</Beauty>
+    </statBases>
+    <costList>
+      <Steel>40</Steel>
+      <Silver>15</Silver>
+    </costList>
+    <designationCategory>GymExp_BuildTab</designationCategory>
+    <researchPrerequisites>
+      <li>GymExp_Res_BasicIron</li>
+    </researchPrerequisites>
+  </ThingDef>
+  <!-- DECOR 2: Motivational Gym Poster Stand (1x1) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>GymExp_GymPoster</defName>
+    <label>gym motivation board</label>
+    <description>A framed athletic poster and colony personal-record leaderboard mounted on a sleek steel stand. Displays inspiring slogans and top colony lifts to boost room beauty and training atmosphere.</description>
+    <graphicData>
+      <texPath>Things/Building/Gym/GymPoster</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1.62, 1.62)</drawSize>
+      <shadowData>
+        <volume>(0.6, 0.7, 0.25)</volume>
+      </shadowData>
+    </graphicData>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>25</pathCost>
+    <fillPercent>0.25</fillPercent>
+    <rotatable>true</rotatable>
+    <thingCategories>
+      <li>BuildingsFurniture</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>70</MaxHitPoints>
+      <WorkToBuild>600</WorkToBuild>
+      <Mass>6</Mass>
+      <Flammability>0.8</Flammability>
+      <Beauty>9</Beauty>
+    </statBases>
+    <costList>
+      <Steel>15</Steel>
+      <Cloth>15</Cloth>
+    </costList>
+    <designationCategory>GymExp_BuildTab</designationCategory>
+    <researchPrerequisites>
+      <li>GymExp_Res_BasicIron</li>
+    </researchPrerequisites>
+  </ThingDef>
+  <!-- DECOR 3: Water Cooler Dispenser (1x1) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>GymExp_WaterCooler</defName>
+    <label>gym water cooler</label>
+    <description>A chilled hydration station topped with a translucent blue water jug and disposable cups. Keeps the gym looking crisp, clean, and welcoming between grueling sets.</description>
+    <graphicData>
+      <texPath>Things/Building/Gym/WaterCooler</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1.68, 1.68)</drawSize>
+      <shadowData>
+        <volume>(0.55, 0.7, 0.55)</volume>
+      </shadowData>
+    </graphicData>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>40</pathCost>
+    <fillPercent>0.40</fillPercent>
+    <rotatable>false</rotatable>
+    <thingCategories>
+      <li>BuildingsFurniture</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <WorkToBuild>950</WorkToBuild>
+      <Mass>16</Mass>
+      <Flammability>0.3</Flammability>
+      <Beauty>7</Beauty>
+    </statBases>
+    <costList>
+      <Steel>35</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <designationCategory>GymExp_BuildTab</designationCategory>
+    <researchPrerequisites>
+      <li>GymExp_Res_BasicIron</li>
+    </researchPrerequisites>
+  </ThingDef>
+  <!-- DECOR 4: Gym Locker Bank (2x1) -->
+  <ThingDef ParentName="FurnitureWithQualityBase">
+    <defName>GymExp_GymLocker</defName>
+    <label>gym locker bank</label>
+    <description>A ventilated row of powder-coated steel athletic lockers for storing lifting belts, chalk, towels, and gym gear. Adds authentic fitness-center polish and room beauty.</description>
+    <graphicData>
+      <texPath>Things/Building/Gym/GymLocker</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2.80, 1.78)</drawSize>
+      <shadowData>
+        <volume>(1.8, 0.85, 0.6)</volume>
+      </shadowData>
+    </graphicData>
+    <size>(2, 1)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.65</fillPercent>
+    <rotatable>true</rotatable>
+    <statBases>
+      <MaxHitPoints>220</MaxHitPoints>
+      <WorkToBuild>1800</WorkToBuild>
+      <Mass>42</Mass>
+      <Flammability>0.1</Flammability>
+      <Beauty>8</Beauty>
+    </statBases>
+    <costList>
+      <Steel>70</Steel>
+    </costList>
+    <designationCategory>GymExp_BuildTab</designationCategory>
+    <researchPrerequisites>
+      <li>GymExp_Res_BasicIron</li>
+    </researchPrerequisites>
+  </ThingDef>
+  <!-- DECOR 5: Olympic Weight Plate Tree (1x1) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>GymExp_PlateTree</defName>
+    <label>weight plate tree</label>
+    <description>A heavy pyramid steel rack neatly organizing color-coded calibrated Olympic bumper plates (25kg red, 20kg blue, 15kg yellow, 10kg green). Makes any serious lifting room look organized and impressive.</description>
+    <graphicData>
+      <texPath>Things/Building/Gym/PlateTree</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1.62, 1.62)</drawSize>
+      <shadowData>
+        <volume>(0.65, 0.55, 0.65)</volume>
+      </shadowData>
+    </graphicData>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>45</pathCost>
+    <fillPercent>0.42</fillPercent>
+    <rotatable>false</rotatable>
+    <thingCategories>
+      <li>BuildingsFurniture</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>240</MaxHitPoints>
+      <WorkToBuild>1000</WorkToBuild>
+      <Mass>65</Mass>
+      <Flammability>0.05</Flammability>
+      <Beauty>8</Beauty>
+    </statBases>
+    <costList>
+      <Steel>60</Steel>
+    </costList>
+    <designationCategory>GymExp_BuildTab</designationCategory>
+    <researchPrerequisites>
+      <li>GymExp_Res_BasicIron</li>
+    </researchPrerequisites>
+  </ThingDef>
+</Defs>
