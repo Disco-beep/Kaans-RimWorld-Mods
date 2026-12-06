@@ -463,6 +463,7 @@ namespace GymExpansion
         {
             base.PostSpawnSetup(respawningAfterLoad);
             EnsureInitialized();
+            if (respawningAfterLoad) ClampMasses();
         }
 
         public override void PostExposeData()
@@ -570,6 +571,7 @@ namespace GymExpansion
                 }
 
                 geneticAdultHeightCm = Mathf.Clamp(height, 130f, 238f);
+                fatMult = Mathf.Max(fatMult, 0.58f); // Prevent stacked lean traits/genes from spawning sub-physiological body fat
                 muscleMassKg = HumanIdealMuscleKg * muscleMult;
                 fatMassKg = HumanIdealFatKg * fatMult;
                 ClampMasses();
@@ -598,14 +600,30 @@ namespace GymExpansion
 
         private float CurrentMaxMuscleRatio => IsEnhanced ? Mathf.Max(2.05f, CurrentNaturalCap + 0.35f) : CurrentNaturalCap;
 
+        private float EssentialBodyFatFloorFraction
+        {
+            get
+            {
+                bool extremeCut = GetSteroidFatBurnBonus() > 0.05f ||
+                                  (Pawn?.needs?.food != null && Pawn.needs.food.CurLevelPercentage < 0.10f);
+                if (IsFemale) return extremeCut ? 0.100f : 0.115f; // Biological essential fat floor for women (10.0% - 11.5%)
+                return extremeCut ? 0.055f : 0.065f;               // Biological essential fat floor for men (5.5% - 6.5%)
+            }
+        }
+
+        private float HealthyLeanBodyFatPercent => IsFemale ? 17.5f : 11.5f;
+
         private void ClampMasses()
         {
             float minMuscle = HumanIdealMuscleKg * 0.58f;
             float maxMuscle = HumanIdealMuscleKg * Mathf.Max(CurrentMaxMuscleRatio, MuscleRatio > CurrentNaturalCap ? 2.25f : CurrentNaturalCap);
-            float minFat = HumanIdealWeightKg * 0.042f;
-            float maxFat = HumanIdealWeightKg * 0.95f;
-
             muscleMassKg = Mathf.Clamp(muscleMassKg, minMuscle, maxMuscle);
+
+            // Derive minFat from actual lean mass so even heavy Hulks stay above biological essential body fat %
+            float leanMass = HumanLeanBaseMassKg + muscleMassKg;
+            float minPct = EssentialBodyFatFloorFraction;
+            float minFat = leanMass * (minPct / (1f - minPct));
+            float maxFat = HumanIdealWeightKg * 0.95f;
             fatMassKg = Mathf.Clamp(fatMassKg, minFat, maxFat);
         }
 
@@ -660,6 +678,21 @@ namespace GymExpansion
                 if (MetabolismDegree == -1) deltaKg *= 1.35f;
                 else if (MetabolismDegree == 1) deltaKg *= 0.80f;
                 if (hyperMeta) deltaKg *= 1.55f;
+
+                // Physiological diminishing returns (leptin resistance) as body fat approaches essential floor
+                bool starving = Pawn?.needs?.food != null && Pawn.needs.food.CurLevelPercentage < 0.12f;
+                if (!starving)
+                {
+                    float hardFloorPct = EssentialBodyFatFloorFraction * 100f;
+                    float softFloorPct = HealthyLeanBodyFatPercent;
+                    if (trainingGoal == TrainingGoal.LeanCut) softFloorPct -= 2.5f;
+                    if (GetSteroidFatBurnBonus() > 0.05f) softFloorPct -= 2.0f;
+                    if (BodyFatPercent < softFloorPct)
+                    {
+                        float t = Mathf.Clamp01((BodyFatPercent - hardFloorPct) / Mathf.Max(1.5f, softFloorPct - hardFloorPct));
+                        deltaKg *= Mathf.Lerp(0.10f, 1.0f, t);
+                    }
+                }
             }
 
             fatMassKg += deltaKg;
@@ -1018,6 +1051,11 @@ namespace GymExpansion
                 {
                     ModifyFat(surplusBase * (trainingGoal == TrainingGoal.LeanCut ? 0.15f : 0.35f));
                 }
+                else if (BodyFatPercent < HealthyLeanBodyFatPercent && trainingGoal != TrainingGoal.LeanCut && !HasSteroid(GymDefOf.GymExp_TrenboloneCycle))
+                {
+                    // Well-fed colonists naturally recover from ultra-low body fat toward healthy athletic levels
+                    ModifyFat(surplusBase * 0.35f);
+                }
             }
             else if (foodLevelAfter > 0.85f)
             {
@@ -1025,7 +1063,8 @@ namespace GymExpansion
             }
             else
             {
-                ModifyFat(surplusBase * 0.18f);
+                float maintMult = BodyFatPercent < HealthyLeanBodyFatPercent && trainingGoal != TrainingGoal.LeanCut ? 0.45f : 0.22f;
+                ModifyFat(surplusBase * maintMult);
             }
         }
 
@@ -1128,6 +1167,7 @@ namespace GymExpansion
             }
 
             float foodPct = pawn.needs?.food?.CurLevelPercentage ?? 0.5f;
+            float healthyLeanPct = HealthyLeanBodyFatPercent;
             if (foodPct < 0.12f)
             {
                 ModifyFat(-1.40f * dayFraction);
@@ -1135,7 +1175,11 @@ namespace GymExpansion
                 if (activeSteroids > 0) muscleLoss *= 0.35f;
                 ModifyMuscle(muscleLoss * dayFraction, respectCap: false);
             }
-            else if (foodPct < 0.30f) ModifyFat(-0.35f * dayFraction);
+            else if (foodPct < 0.24f && BodyFatPercent > healthyLeanPct)
+            {
+                // Normal pre-meal hunger only trims excess fat above healthy athletic baseline
+                ModifyFat(-0.22f * dayFraction);
+            }
             else if (foodPct > 0.90f && pawn.CurJobDef != null &&
                 (pawn.CurJobDef == JobDefOf.LayDown || pawn.CurJobDef.defName == "SocialRelax" || pawn.CurJobDef.defName == "WatchTelevision"))
             {
@@ -1149,13 +1193,15 @@ namespace GymExpansion
                 if (job == JobDefOf.Mine || job == JobDefOf.CutPlant || jdn == "FinishFrame" ||
                     job == JobDefOf.SmoothFloor || job == JobDefOf.SmoothWall)
                 {
-                    ModifyFat(-0.28f * dayFraction);
+                    if (BodyFatPercent > healthyLeanPct)
+                        ModifyFat(-0.22f * dayFraction);
                     if (MuscleRatio < 1.18f && foodPct > 0.30f) ModifyMuscle(0.18f * dayFraction);
                     ticksSinceLastWorkout = Math.Max(0, ticksSinceLastWorkout - RareTickInterval / 2);
                 }
                 else if (job == JobDefOf.HaulToCell || job == JobDefOf.HaulToContainer)
                 {
-                    ModifyFat(-0.12f * dayFraction);
+                    if (BodyFatPercent > healthyLeanPct + 1.5f)
+                        ModifyFat(-0.10f * dayFraction);
                 }
             }
 
