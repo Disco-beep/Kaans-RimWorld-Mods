@@ -201,7 +201,7 @@ namespace KaansMartialArts
                 pawn.skills?.Learn(SkillDefOf.Melee, compSt.Props.meleeXpPerTick * partnerBonus * delta);
                 if (hasPartner) pawn.skills?.Learn(SkillDefOf.Social, 0.035f * delta);
 
-                if (hasPartner && pawn.Map != null && pawn.IsHashIntervalTick(240))
+                if (hasPartner && pawn.Map != null && compSt.TryConsumeSparCalloutCooldown(4.5f))
                 {
                     MartialCombatEngine.ThrowCallout(pawn, SparCallouts.RandomElement(), MartialTechniqueCatalog.GetStyleColor(ma.ActiveStyle));
                     FleckMaker.ThrowDustPuff(TargetThingA.DrawPos, pawn.Map, 0.55f);

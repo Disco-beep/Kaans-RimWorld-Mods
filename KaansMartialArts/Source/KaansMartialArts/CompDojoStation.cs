@@ -65,8 +65,17 @@ namespace KaansMartialArts
     {
         private Pawn fighterA;
         private Pawn fighterB;
+        private float nextSparCalloutRealTime;
 
         public CompProperties_DojoStation Props => (CompProperties_DojoStation)props;
+
+        public bool TryConsumeSparCalloutCooldown(float realSeconds = 4.5f)
+        {
+            float now = Time.realtimeSinceStartup;
+            if (now < nextSparCalloutRealTime) return false;
+            nextSparCalloutRealTime = now + realSeconds;
+            return true;
+        }
 
         private bool IsValidStationFighter(Pawn p)
         {
@@ -140,10 +149,27 @@ namespace KaansMartialArts
         {
             Building b = parent as Building;
             if (b == null || b.Map == null) return parent.InteractionCell;
-            int offX = isSecondFighter ? 1 : -1;
-            if (b.def.size.x <= 2) offX = isSecondFighter ? 0 : -1;
-            IntVec3 c = b.Position + new IntVec3(offX, 0, 0);
+            CellRect rect = b.OccupiedRect();
+            int z = rect.CenterCell.z;
+            int xA = rect.Width >= 4 ? rect.minX + 1 : rect.minX;
+            int xB = rect.Width >= 4 ? rect.maxX - 1 : rect.maxX;
+            if (xA == xB && rect.Width >= 2)
+            {
+                xA = rect.minX;
+                xB = rect.maxX;
+            }
+            IntVec3 primary = new IntVec3(xA, 0, z);
+            IntVec3 secondary = new IntVec3(xB, 0, z);
+            IntVec3 c = isSecondFighter ? secondary : primary;
             if (c.InBounds(b.Map) && c.Standable(b.Map)) return c;
+            foreach (IntVec3 cell in rect.Cells)
+            {
+                if (cell.InBounds(b.Map) && cell.Standable(b.Map))
+                {
+                    if (!isSecondFighter || cell != primary)
+                        return cell;
+                }
+            }
             return b.InteractionCell;
         }
 

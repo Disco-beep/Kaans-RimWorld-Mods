@@ -279,7 +279,7 @@
     </graphicData>
     <size>(3, 3)</size>
     <altitudeLayer>Building</altitudeLayer>
-    <passability>PassThroughOnly</passability>
+    <passability>Standable</passability>
     <pathCost>18</pathCost>
     <fillPercent>0.22</fillPercent>
     <rotatable>true</rotatable>
@@ -323,7 +323,7 @@
     </graphicData>
     <size>(4, 4)</size>
     <altitudeLayer>Building</altitudeLayer>
-    <passability>PassThroughOnly</passability>
+    <passability>Standable</passability>
     <pathCost>18</pathCost>
     <fillPercent>0.28</fillPercent>
     <rotatable>true</rotatable>
