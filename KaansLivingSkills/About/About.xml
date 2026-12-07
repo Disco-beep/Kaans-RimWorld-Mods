@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Kaan's Living Skills</name>
+  <author>Kaan</author>
+  <packageId>kaan.livingskills</packageId>
+  <supportedVersions>
+    <li>1.6</li>
+    <li>1.7</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+      <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>Ludeon.RimWorld</li>
+    <li>Ludeon.RimWorld.Royalty</li>
+    <li>Ludeon.RimWorld.Ideology</li>
+    <li>Ludeon.RimWorld.Biotech</li>
+    <li>Ludeon.RimWorld.Anomaly</li>
+    <li>Ludeon.RimWorld.Odyssey</li>
+    <li>kaan.gymexpansion</li>
+    <li>kaan.livingtraits</li>
+    <li>kaan.martialarts</li>
+  </loadAfter>
+  <description>Make every skill level feel earned, memorable, and uniquely specialized.
+
+Kaan's Living Skills is a pure-mechanics, zero-texture progression overhaul for RimWorld 1.6 &amp; 1.7:
+
+- Muscle Memory &amp; Realistic Rust: Every colonist remembers their Peak Level in all 12 skills. Vanilla decay above Level 10 is reduced by 60% (configurable), skills never rust more than 3 levels below peak, and re-learning back toward a previous peak is 3x faster!
+- 24 Skill Specializations (Choose 1-of-2 per Skill): Reaching Level 10 unlocks a meaningful branching specialization for each of the 12 RimWorld skills (Quality vs. Speed, Marksman vs. Gunner, Trauma Surgeon vs. Combat Medic, Prospector vs. Tunneler, and more), which automatically ascends to Rank II Master at Level 16!
+- Organic Mentorship: Masters (Lv 10+) working or fighting near lower-skilled colonists naturally mentor them for +35% to +55% bonus XP, warm social bonds, and realistic colony knowledge transfer.
+- Flow State Momentum: Sustained practice in a single craft builds focused momentum for modest bonus XP and work speed.
+- Clean Colony Dashboard &amp; Pawn Inspect Tab: Manage all specializations, peak levels, and colony masters from one crisp interface, plus optional RimTalk dialogue awareness and full Mod Settings.
+
+100% standalone (Harmony only), zero DLC required, and completely safe to add to existing saves.</description>
+</ModMetaData>

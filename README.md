@@ -2,7 +2,7 @@
 
 > **Official Steam Workshop Collection:** [Kaan's RimWorld Collection (#3851983571)](https://steamcommunity.com/sharedfiles/filedetails/?id=3851983571)
 
-A cohesive trilogy of RimWorld **1.6 & 1.7** character progression, fitness, and martial arts mods—each designed to work **100% standalone** (Harmony only, zero DLC required, safe to add mid-save) while automatically unlocking deep cross-mod synergies when installed together!
+A cohesive 4-mod collection of RimWorld **1.6 & 1.7** character progression, fitness, martial arts, and skill mastery mods—each designed to work **100% standalone** (Harmony only, zero DLC required, safe to add mid-save) while automatically unlocking deep cross-mod synergies when installed together!
 
 ---
 
@@ -49,14 +49,26 @@ Deep real-world & legendary martial arts disciplines with procedural multi-limb 
 
 ---
 
+### 4. [Kaan's Living Skills](./KaansLivingSkills) (`kaan.livingskills`)
+![Kaan's Living Skills Cover](./KaansLivingSkills/About/Preview.png)
+
+A zero-texture, pure-mechanics skill mastery, Muscle Memory, and mentorship overhaul:
+- **Muscle Memory & Rust Protection:** Tracks every pawn's Peak Level across all 12 skills, reduces vanilla skill decay by 60% (configurable), enforces a rust floor below peak, and boosts re-learning XP by **3x** back to previous peaks.
+- **24 Skill Specializations (Lv 10 & Lv 16 Master):** Choose 1 of 2 distinct branches per skill at Level 10 (Rank I Journeyman), ascending automatically to Rank II Master at Level 16—including Masterwork-capped quality specialists vs. speed specialists.
+- **Organic Mentorship & Flow State:** Lv 10+ Masters working or fighting within 7 tiles passively mentor learners (+35% to +55% XP + warm social bonds), while sustained focus builds Flow State momentum.
+- **Skills+ Dashboard & RimTalk Ready:** Colony-wide specialization dashboard, pawn `Skills+` inspect tab, and built-in RimTalk `{{pawn.specializations}}` awareness.
+
+---
+
 ## Building from Source
 
-All three mods target `net472` and use NuGet packages (`Krafs.Rimworld.Ref` & `Lib.Harmony`)—no local RimWorld install path edits required:
+All four mods target `net472` and use NuGet packages (`Krafs.Rimworld.Ref` & `Lib.Harmony`)—no local RimWorld install path edits required:
 
 ```bash
 dotnet build GymExpansion/Source/GymExpansion/GymExpansion.csproj -c Release
 dotnet build KaansLivingTraits/Source/KaansLivingTraits/KaansLivingTraits.csproj -c Release
 dotnet build KaansMartialArts/Source/KaansMartialArts/KaansMartialArts.csproj -c Release
+dotnet build KaansLivingSkills/Source/KaansLivingSkills/KaansLivingSkills.csproj -c Release
 ```
 
 ## Requirements

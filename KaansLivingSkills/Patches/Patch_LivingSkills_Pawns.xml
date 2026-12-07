@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/ThingDef[@Name="BasePawn"]/comps</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/ThingDef[@Name="BasePawn"]/comps</xpath>
+      <value>
+        <li Class="KaansLivingSkills.CompProperties_LivingSkills" />
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>/Defs/ThingDef[@Name="BasePawn"]</xpath>
+      <value>
+        <comps>
+          <li Class="KaansLivingSkills.CompProperties_LivingSkills" />
+        </comps>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/ThingDef[@Name="BasePawn"]/inspectorTabs</xpath>
+    <value>
+      <li>KaansLivingSkills.ITab_Pawn_LivingSkills</li>
+    </value>
+  </Operation>
+</Patch>
