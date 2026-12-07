@@ -63,11 +63,11 @@ A zero-texture, pure-mechanics skill mastery, Muscle Memory, and mentorship over
 ### 5. [Kaan's Clinical Medicine](./KaansClinicalMedicine) (`kaan.clinicalmedicine`)
 ![Kaan's Clinical Medicine Cover](./KaansClinicalMedicine/About/Preview.png)
 
-A grounded clinical medicine, emergency trauma, and pathology expansion:
-- **16 New Realistic Diseases & Conditions:** Pneumonia, Tuberculosis, Bacterial Meningitis, Sepsis, Dengue Fever, Cholera, Severe Migraine, Epilepsy, Concussion, Clinical Burnout, Hypertension, Appendicitis (with Appendectomy surgery), Kidney Stones, Internal Hemorrhage, Bone Fractures (treatable with Orthopedic Casts), and Anemia.
-- **ABO / Rh Blood Types & Blood Bank:** Persistent blood types (`O-` through `AB+`), safe blood donation into a refrigerated Blood Bank Fridge, and compatible blood transfusions (`O-` universal donor) with real mismatch warnings.
-- **Code Blue Resuscitation & Field Tourniquets:** ~75-second Cardiac Arrest resuscitation window with field CPR and Defibrillator Crash Carts (`CLEAR!`), plus battlefield Field Tourniquets (-85% bleeding).
-- **5 Custom Hospital Stations & 5 Clinical Supplies:** IV Drip Stand, Defibrillator Crash Cart, Blood Bank Fridge, MRI Diagnostic Scanner, Sterile Medical Cabinet, Blood Packs, Antibiotics, Morphine, IV Saline Bags, and Orthopedic Cast Kits.
+A deep, 100% autonomous ICU, emergency trauma, diagnostic, and clinical pathology expansion:
+- **120 Unique Realistic Clinical Cases across 10 Medical Specialties:** Pulmonary, Cardiology, Gastroenterology, Infectious & Tropical, Neurology, Orthopedics & Sports, Endocrine & Renal, Dermatology, Autoimmune, Psychiatry, plus 5 **Gym Expansion** steroid side-effects (*Hepatotoxicity, Cardiomyopathy, HPTA Crash, Rhabdomyolysis, Gynecomastia*).
+- **100% Autonomous Hospital Doctor AI:** Doctors automatically rush to **Code Blue** patients (CPR/Defib), cinch **Field Tourniquets** (with 6h ischemia timer), transfuse compatible **ABO/Rh Blood Packs**, examine **Undiagnosed Symptoms**, administer targeted medications (*Epinephrine, Antibiotics, IV Saline, Casts, Morphine*), and auto-queue urgent surgeries (*Appendectomy, Chest Tube, Internal Hemorrhage*).
+- **Live ICU Vitals & Contagion:** Real-time Heart Rate (BPM), Blood Pressure (mmHg), SpO2 %, Core Temp (°C), airborne/contact contagion, antibiotic resistance, and searchable 120-case Clinic Dashboard.
+- **15 Custom Hospital Stations & Ward Decor + 6 Supplies:** IV Drip Stand, Defib Crash Cart, Blood Bank Fridge, MRI Scanner, Medical Cabinet, Surgical Lamp, ICU Ventilator, X-Ray Lightbox, Anatomy Display, Surgical Scrub Sink, Biohazard Bin, Privacy Screen, Ultrasound Cart, Autoclave Sterilizer, and Oxygen Cylinder Rack.
 
 ---
 

@@ -28,13 +28,12 @@
     <li>kaan.martialarts</li>
     <li>kaan.livingskills</li>
   </loadAfter>
-  <description>A deep, grounded ICU, emergency trauma, diagnostic, and pathology simulation for RimWorld 1.6 &amp; 1.7.
+  <description>A deep, 100% autonomous ICU, emergency trauma, diagnostic, and pathology encyclopedia for RimWorld 1.6 &amp; 1.7.
 
-- 21 Clinical Diseases &amp; ICU Conditions: Pneumonia, Tuberculosis, Bacterial Meningitis, Sepsis, Dengue Fever, Cholera, Severe Migraine, Epilepsy, Concussion, Clinical Burnout, Hypertension, Appendicitis (Appendectomy surgery!), Kidney Stones, Internal Hemorrhage, Bone Fractures (Orthopedic Casts!), Anemia, Pneumothorax (Collapsed Lung + Chest Tube Surgery!), Circulatory Shock, Severe Hypoxia, Tourniquet Ischemia, and Undiagnosed Symptoms.
-- Live Physiological Vitals Engine: Real-time Heart Rate (BPM), Blood Pressure (mmHg), Oxygen Saturation (SpO2 %), and Core Body Temperature (C) on an ICU Monitor. Low BP triggers Circulatory Shock; low SpO2 triggers Hypoxia!
-- Hidden Symptoms &amp; Differential Diagnosis: Subtle internal illnesses begin as Undiagnosed Symptoms until a doctor performs a Clinical Examination or MRI Diagnostic Scan!
-- Contagion &amp; Quarantine: Untreated Tuberculosis, Pneumonia, and Cholera spread in dirty/cramped rooms — Sterile Hospitals and Antibiotics cut spread by over 80%, while antibiotic overuse builds mild Antibiotic Resistance.
-- Real ABO / Rh Blood Types, Code Blue CPR &amp; Defibrillator (with Auto-Doctor Rescue AI!), Battlefield Tourniquets (with 6h ischemia timer), Epinephrine Auto-Injectors, 5 Custom Hospital Stations, 6 Clinical Supplies, RimTalk awareness &amp; full Mod Settings.
+- 120 Unique Realistic Clinical Cases across 10 Medical Specialties: Pulmonary, Cardiology, Gastroenterology, Infectious &amp; Tropical, Neurology, Orthopedics &amp; Sports, Endocrine &amp; Renal, Dermatology, Autoimmune &amp; Hematology, Psychiatry, plus 5 Gym Expansion Steroid Side-Effects (Hepatotoxicity, Cardiomyopathy, Endocrine/HPTA Crash, Rhabdomyolysis, Gynecomastia)!
+- 100% Autonomous Hospital Doctor AI: Colony doctors automatically perform Code Blue CPR &amp; Defibrillation, Field Tourniquets, compatible ABO/Rh Blood Transfusions, Clinical Examinations, targeted medications (Epinephrine, Antibiotics, IV Saline, Casts, Morphine), and auto-queue urgent surgeries (Appendectomy, Chest Tube, Internal Hemorrhage)!
+- Live Physiological ICU Vitals Engine: Real-time Heart Rate (BPM), Blood Pressure (mmHg), Oxygen Saturation (SpO2 %), and Core Temp (C), plus Contagion &amp; Quarantine, Antibiotic Resistance, and searchable 120-Case Clinic Dashboard.
+- 15 Custom-Sprited Hospital Stations &amp; Decor Props: IV Drip Stand, Defibrillator Crash Cart, Blood Bank Fridge, MRI Diagnostic Scanner, Sterile Medical Cabinet, Surgical Lamp, ICU Ventilator, X-Ray Lightbox, Anatomy Display, Surgical Scrub Sink, Biohazard Bin, Privacy Screen, Ultrasound Cart, Autoclave Sterilizer, and Oxygen Cylinder Rack + 6 Clinical Supplies.
 
 100% standalone (Harmony only), zero DLC required, and safe to add to existing saves.</description>
 </ModMetaData>

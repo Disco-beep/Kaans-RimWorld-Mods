@@ -37,6 +37,9 @@
       <li>CM_SurgicalLamp</li>
       <li>CM_VentilatorUnit</li>
       <li>CM_XRayLightbox</li>
+      <li>CM_UltrasoundCart</li>
+      <li>CM_AutoclaveSterilizer</li>
+      <li>CM_OxygenCylinderRack</li>
     </value>
   </Operation>
 

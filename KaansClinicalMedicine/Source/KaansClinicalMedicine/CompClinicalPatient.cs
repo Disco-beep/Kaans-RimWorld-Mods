@@ -189,44 +189,55 @@ namespace KaansClinicalMedicine
             bool hasMorphine = hs.HasHediff(ClinicalDefOf.CM_MorphineActive);
             bool hasIV = HasLinkedHospitalFacility(ClinicalDefOf.CM_IVDripStand) || hs.HasHediff(ClinicalDefOf.CM_SalineHydrated);
             bool hasVent = HasLinkedHospitalFacility(ClinicalDefOf.CM_VentilatorUnit);
+            bool hasO2Rack = HasLinkedHospitalFacility(ClinicalDefOf.CM_OxygenCylinderRack);
 
-            float pneumonia = hs.GetFirstHediffOfDef(ClinicalDefOf.CM_Pneumonia)?.Severity ?? 0f;
-            float tb = hs.GetFirstHediffOfDef(ClinicalDefOf.CM_Tuberculosis)?.Severity ?? 0f;
-            float sepsis = hs.GetFirstHediffOfDef(ClinicalDefOf.CM_Sepsis)?.Severity ?? 0f;
-            float cholera = hs.GetFirstHediffOfDef(ClinicalDefOf.CM_Cholera)?.Severity ?? 0f;
-            float meningitis = hs.GetFirstHediffOfDef(ClinicalDefOf.CM_Meningitis)?.Severity ?? 0f;
-            float dengue = hs.GetFirstHediffOfDef(ClinicalDefOf.CM_DengueFever)?.Severity ?? 0f;
-            float appendicitis = hs.GetFirstHediffOfDef(ClinicalDefOf.CM_Appendicitis)?.Severity ?? 0f;
-            float pneumothorax = hs.GetFirstHediffOfDef(ClinicalDefOf.CM_Pneumothorax)?.Severity ?? 0f;
-            float intHem = hs.GetFirstHediffOfDef(ClinicalDefOf.CM_InternalHemorrhage)?.Severity ?? 0f;
-            float hyper = hs.GetFirstHediffOfDef(ClinicalDefOf.CM_Hypertension)?.Severity ?? 0f;
-            float cardio = hs.GetFirstHediffOfDef(ClinicalDefOf.CM_SteroidCardiomyopathy)?.Severity ?? 0f;
+            PathologyCatalog.EnsureInit();
+            float fever = 0f;
+            float hrAdd = 0f;
+            float bpDropTotal = 0f;
+            float oxDropTotal = 0f;
+            bool lungSevere = false;
+
+            var hediffs = hs.hediffs;
+            for (int i = 0; i < hediffs.Count; i++)
+            {
+                Hediff h = hediffs[i];
+                if (h?.def == null) continue;
+                if (PathologyCatalog.ByDefName.TryGetValue(h.def.defName, out PathologyEntry pe))
+                {
+                    float s = Mathf.Clamp(h.Severity, 0.15f, 1.0f);
+                    fever += pe.FeverImpact * s;
+                    hrAdd += pe.HRSpike * s;
+                    bpDropTotal += pe.BPDrop * s;
+                    oxDropTotal += pe.SpO2Drop * s;
+                    if (pe.SpO2Drop >= 12f && s >= 0.30f) lungSevere = true;
+                }
+            }
 
             // Core Body Temperature (°C)
-            float fever = (pneumonia * 2.2f) + (sepsis * 3.1f) + (meningitis * 2.9f) + (dengue * 2.4f) + (appendicitis * 1.8f) + (tb * 1.1f);
-            if (HasUndiagnosedCondition) fever += 1.2f;
-            coreTempC = Mathf.Clamp(36.8f + Mathf.Min(4.4f, fever), 34.5f, 41.4f);
+            coreTempC = Mathf.Clamp(36.8f + Mathf.Clamp(fever, -2.0f, 4.5f), 34.5f, 41.4f);
 
             // Heart Rate (BPM)
-            float hr = 70f + (bl * 62f) + (pain * 36f) + (fever * 8.5f) + (sepsis * 32f) + (intHem * 28f) + (pneumothorax * 25f) + (cardio * 18f);
+            float hr = 70f + (bl * 62f) + (pain * 34f) + (Mathf.Max(0f, fever) * 7.5f) + hrAdd;
             if (hasEpi) hr += 32f;
             if (hasMorphine) hr -= 16f;
             if (p.InBed() && !p.Awake()) hr -= 10f;
-            heartRateBpm = Mathf.Clamp(hr, 38f, 182f);
+            heartRateBpm = Mathf.Clamp(hr, 38f, 185f);
 
             // Blood Pressure (mmHg)
-            float sys = 118f + (hyper * 52f) + (cardio * 32f) - (bl * 58f) - (sepsis * 42f) - (cholera * 34f) - (intHem * 38f) - ((1f - pumping) * 28f);
+            float sys = 118f - bpDropTotal - (bl * 56f) - ((1f - pumping) * 24f);
             if (hasIV) sys += 14f;
             if (hasEpi) sys += 26f;
-            systolicBp = Mathf.Clamp(sys, 48f, 196f);
-            diastolicBp = Mathf.Clamp(systolicBp * 0.64f, 30f, 124f);
+            systolicBp = Mathf.Clamp(sys, 48f, 198f);
+            diastolicBp = Mathf.Clamp(systolicBp * 0.64f, 30f, 126f);
 
             // Blood Oxygen Saturation (SpO2 %)
-            float spo2 = 99f - ((1f - Mathf.Clamp01(breathing)) * 28f) - (pneumothorax * 22f) - (pneumonia * 14f) - (tb * 8f) - (bl * 6f);
-            if (hasMorphine && (pneumonia > 0.3f || pneumothorax > 0.2f)) spo2 -= 5f; // Opioid respiratory depression risk!
+            float spo2 = 99f - ((1f - Mathf.Clamp01(breathing)) * 24f) - oxDropTotal - (bl * 5f);
+            if (hasMorphine && lungSevere) spo2 -= 5f;
             if (hasEpi) spo2 += 5f;
             if (hasIV) spo2 += 3f;
-            if (hasVent) spo2 += 15f; // ICU Mechanical Ventilator actively restores oxygen!
+            if (hasVent) spo2 += 15f;
+            else if (hasO2Rack) spo2 += 10f;
             oxygenSpO2 = Mathf.Clamp(spo2, 62f, 100f);
         }
 
@@ -295,56 +306,50 @@ namespace KaansClinicalMedicine
                 }
             }
 
-            // C. Antibiotic Effectiveness & Resistance Tracking
-            bool hasBacterial = hs.HasHediff(ClinicalDefOf.CM_Pneumonia) || hs.HasHediff(ClinicalDefOf.CM_Tuberculosis) ||
-                                hs.HasHediff(ClinicalDefOf.CM_Meningitis) || hs.HasHediff(ClinicalDefOf.CM_Sepsis) ||
-                                hs.HasHediff(ClinicalDefOf.CM_Cholera) || hs.HasHediff(HediffDefOf.WoundInfection);
-            if (hasAntibiotics)
-            {
-                float eff = AntibioticEfficacy;
-                ReduceIfPresent(hs, ClinicalDefOf.CM_Pneumonia, 0.0024f * eff);
-                ReduceIfPresent(hs, ClinicalDefOf.CM_Tuberculosis, 0.0016f * eff);
-                ReduceIfPresent(hs, ClinicalDefOf.CM_Meningitis, 0.0030f * eff);
-                ReduceIfPresent(hs, ClinicalDefOf.CM_Sepsis, 0.0036f * eff);
-                ReduceIfPresent(hs, ClinicalDefOf.CM_Cholera, 0.0026f * eff);
-
-                // Using antibiotics while healthy builds mild resistance; using while infected builds very little
-                antibioticResistance = Mathf.Clamp(antibioticResistance + (hasBacterial ? 0.0003f : 0.0022f), 0f, 0.55f);
-            }
-            else if (antibioticResistance > 0f)
-            {
-                antibioticResistance = Mathf.Max(0f, antibioticResistance - 0.0008f);
-            }
-
-            // D. IV Drip Stand / Saline Fluid Support & Mechanical Ventilator Eye-Candy
+            // C. Catalog-Driven Pharmacology across ALL 120 Clinical Conditions!
+            PathologyCatalog.EnsureInit();
+            bool hasBacterial = hs.HasHediff(HediffDefOf.WoundInfection);
+            float abxEff = AntibioticEfficacy;
+            float ivRate = (hasIVStand ? 0.0024f : 0f) + (hasSaline ? 0.0034f : 0f);
             bool hasVent = HasLinkedHospitalFacility(ClinicalDefOf.CM_VentilatorUnit);
-            if (hasIVStand || hasSaline)
+            bool hasO2Rack = HasLinkedHospitalFacility(ClinicalDefOf.CM_OxygenCylinderRack);
+
+            var curHediffs = hs.hediffs;
+            for (int i = 0; i < curHediffs.Count; i++)
             {
-                float rate = (hasIVStand ? 0.0024f : 0f) + (hasSaline ? 0.0034f : 0f);
-                Hediff bl = hs.GetFirstHediffOfDef(HediffDefOf.BloodLoss);
-                if (bl != null && hs.BleedRateTotal < 0.05f) bl.Severity = Mathf.Max(0f, bl.Severity - rate);
-                ReduceIfPresent(hs, ClinicalDefOf.CM_Cholera, rate * 1.5f);
-                ReduceIfPresent(hs, ClinicalDefOf.CM_KidneyStones, rate * 1.6f);
-                ReduceIfPresent(hs, ClinicalDefOf.CM_Anemia, rate * 1.4f);
-                ReduceIfPresent(hs, ClinicalDefOf.CM_Rhabdomyolysis, rate * 2.2f);
-                ReduceIfPresent(hs, ClinicalDefOf.CM_Hepatotoxicity, rate * 1.3f);
+                Hediff h = curHediffs[i];
+                if (h?.def == null) continue;
+                if (!PathologyCatalog.ByDefName.TryGetValue(h.def.defName, out PathologyEntry pe)) continue;
+                if (pe.IsBacterial)
+                {
+                    hasBacterial = true;
+                    if (hasAntibiotics) h.Severity = Mathf.Max(0.01f, h.Severity - 0.0025f * abxEff);
+                }
+                if (pe.NeedsSaline && ivRate > 0f)
+                    h.Severity = Mathf.Max(0.01f, h.Severity - ivRate * 1.45f);
+                if (pe.NeedsCast && hasCast)
+                    h.Severity = Mathf.Max(0f, h.Severity - 0.0022f);
+                if (pe.NeedsMorphine && hasMorphine)
+                    h.Severity = Mathf.Max(0f, h.Severity - 0.0018f);
             }
-            if (hasVent)
+
+            if (hasAntibiotics)
+                antibioticResistance = Mathf.Clamp(antibioticResistance + (hasBacterial ? 0.0003f : 0.0022f), 0f, 0.55f);
+            else if (antibioticResistance > 0f)
+                antibioticResistance = Mathf.Max(0f, antibioticResistance - 0.0008f);
+
+            if (ivRate > 0f)
             {
-                ReduceIfPresent(hs, ClinicalDefOf.CM_Hypoxia, 0.045f);
+                Hediff bl = hs.GetFirstHediffOfDef(HediffDefOf.BloodLoss);
+                if (bl != null && hs.BleedRateTotal < 0.05f) bl.Severity = Mathf.Max(0f, bl.Severity - ivRate);
+            }
+            if (hasVent || hasO2Rack)
+            {
+                ReduceIfPresent(hs, ClinicalDefOf.CM_Hypoxia, hasVent ? 0.048f : 0.028f);
                 ReduceIfPresent(hs, ClinicalDefOf.CM_Pneumonia, 0.0014f);
-                if (p.Map != null && p.IsHashIntervalTick(250))
+                if (hasVent && p.Map != null && p.IsHashIntervalTick(250))
                     FleckMaker.ThrowAirPuffUp(p.DrawPos + new Vector3(0f, 0f, 0.15f), p.Map);
             }
-
-            // E. Cast & Morphine
-            if (hasCast)
-            {
-                ReduceIfPresent(hs, ClinicalDefOf.CM_BoneFracture, 0.0024f);
-                ReduceIfPresent(hs, ClinicalDefOf.CM_TornACL, 0.0020f);
-                ReduceIfPresent(hs, ClinicalDefOf.CM_RotatorCuffTear, 0.0020f);
-            }
-            if (hasMorphine) ReduceIfPresent(hs, ClinicalDefOf.CM_Migraine, 0.0045f);
 
             // F. Field Tourniquet auto-removal in bed OR Ischemia Timer (> 6 hours / 15000 ticks!)
             Hediff tq = hs.GetFirstHediffOfDef(ClinicalDefOf.CM_TourniquetApplied);
@@ -422,12 +427,16 @@ namespace KaansClinicalMedicine
         {
             HediffSet hs = p?.health?.hediffSet;
             if (hs == null) return null;
-            Hediff h = hs.GetFirstHediffOfDef(ClinicalDefOf.CM_Tuberculosis);
-            if (h != null && h.Severity > 0.30f) return h;
-            h = hs.GetFirstHediffOfDef(ClinicalDefOf.CM_Pneumonia);
-            if (h != null && h.Severity > 0.35f) return h;
-            h = hs.GetFirstHediffOfDef(ClinicalDefOf.CM_Cholera);
-            if (h != null && h.Severity > 0.30f) return h;
+            PathologyCatalog.EnsureInit();
+            var list = hs.hediffs;
+            for (int i = 0; i < list.Count; i++)
+            {
+                Hediff h = list[i];
+                if (h?.def != null && h.Severity > 0.30f &&
+                    PathologyCatalog.ByDefName.TryGetValue(h.def.defName, out PathologyEntry pe) &&
+                    pe.IsContagious)
+                    return h;
+            }
             return null;
         }
 
@@ -487,23 +496,42 @@ namespace KaansClinicalMedicine
                 }
             }
 
-            if (Rand.Value > 0.00018f * mult) return;
+            if (Rand.Value > 0.00024f * mult) return;
 
+            // Context-aware roll across the ENTIRE 120-case PathologyCatalog!
+            PathologyCatalog.EnsureInit();
             float age = p.ageTracker?.AgeBiologicalYearsFloat ?? 25f;
-            float roll = Rand.Value;
+            float temp = p.AmbientTemperature;
+            Room room = p.GetRoom();
+            float clean = room != null && !room.PsychologicallyOutdoors ? room.GetStat(RoomStatDefOf.Cleanliness) : 0f;
 
-            if (roll < 0.25f && !hs.HasHediff(ClinicalDefOf.CM_Migraine))
-                AddMild(p, ClinicalDefOf.CM_Migraine, 0.55f);
-            else if (roll < 0.44f && !hs.HasHediff(ClinicalDefOf.CM_KidneyStones))
-                AddMild(p, ClinicalDefOf.CM_KidneyStones, 0.50f);
-            else if (roll < 0.62f && !hs.HasHediff(ClinicalDefOf.CM_Appendicitis) && !HasUndiagnosedCondition)
-                SeedUndiagnosedDisease(ClinicalDefOf.CM_Appendicitis, 0.16f);
-            else if (roll < 0.78f && age > 38f && !hs.HasHediff(ClinicalDefOf.CM_Hypertension) && !HasUndiagnosedCondition)
-                SeedUndiagnosedDisease(ClinicalDefOf.CM_Hypertension, 0.22f);
-            else if (roll < 0.92f && (p.needs?.mood?.CurLevelPercentage ?? 0.5f) < 0.30f && !hs.HasHediff(ClinicalDefOf.CM_ClinicalDepression))
-                AddMild(p, ClinicalDefOf.CM_ClinicalDepression, 0.45f);
-            else if (roll >= 0.92f && p.AmbientTemperature < 2f && !hs.HasHediff(ClinicalDefOf.CM_Pneumonia))
-                AddMild(p, ClinicalDefOf.CM_Pneumonia, 0.15f);
+            string desiredTrigger = "Sporadic";
+            float r = Rand.Value;
+            if (temp < 4f && r < 0.45f) desiredTrigger = "Cold";
+            else if (temp > 32f && r < 0.45f) desiredTrigger = "Heat";
+            else if (clean < -0.5f && r < 0.45f) desiredTrigger = "Dirty";
+            else if (age > 42f && r < 0.35f) desiredTrigger = "Age";
+            else if ((p.needs?.food?.CurLevelPercentage ?? 0.6f) < 0.30f && r < 0.35f) desiredTrigger = "Food";
+
+            var candidates = new List<PathologyEntry>();
+            for (int i = 0; i < PathologyCatalog.All.Count; i++)
+            {
+                PathologyEntry pe = PathologyCatalog.All[i];
+                if (pe.Trigger != desiredTrigger && pe.Trigger != "Sporadic") continue;
+                if (pe.DefName == "CM_UndiagnosedSymptoms" || pe.DefName == "CM_HypovolemicShock" || pe.DefName == "CM_Hypoxia" || pe.DefName == "CM_TourniquetIschemia") continue;
+                HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(pe.DefName);
+                if (hd != null && !hs.HasHediff(hd)) candidates.Add(pe);
+            }
+            if (candidates.Count == 0) return;
+
+            PathologyEntry chosen = candidates.RandomElement();
+            HediffDef chosenDef = DefDatabase<HediffDef>.GetNamedSilentFail(chosen.DefName);
+            if (chosenDef == null) return;
+
+            if (chosen.CanBeUndiagnosed && !HasUndiagnosedCondition)
+                SeedUndiagnosedDisease(chosenDef, 0.18f);
+            else
+                AddMild(p, chosenDef, 0.24f);
         }
 
         private static void AddMild(Pawn p, HediffDef def, float sev)

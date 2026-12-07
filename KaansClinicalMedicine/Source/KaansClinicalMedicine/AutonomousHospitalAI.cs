@@ -211,34 +211,34 @@ namespace KaansClinicalMedicine
         {
             HediffSet hs = pat?.health?.hediffSet;
             if (hs == null) return null;
+            PathologyCatalog.EnsureInit();
 
             // 1. Epinephrine for Circulatory Shock or Severe Hypoxia
             if ((hs.HasHediff(ClinicalDefOf.CM_HypovolemicShock) || hs.HasHediff(ClinicalDefOf.CM_Hypoxia))
                 && !hs.HasHediff(ClinicalDefOf.CM_EpinephrineActive))
                 return ClinicalDefOf.CM_Epinephrine;
 
-            // 2. Broad-Spectrum Antibiotics for bacterial infections
-            if ((hs.HasHediff(ClinicalDefOf.CM_Pneumonia) || hs.HasHediff(ClinicalDefOf.CM_Tuberculosis) ||
-                 hs.HasHediff(ClinicalDefOf.CM_Meningitis) || hs.HasHediff(ClinicalDefOf.CM_Sepsis) ||
-                 hs.HasHediff(ClinicalDefOf.CM_Cholera) || hs.HasHediff(HediffDefOf.WoundInfection))
-                && !hs.HasHediff(ClinicalDefOf.CM_AntibioticsActive))
-                return ClinicalDefOf.CM_Antibiotics;
+            bool needsAbx = hs.HasHediff(HediffDefOf.WoundInfection);
+            bool needsSaline = (hs.GetFirstHediffOfDef(HediffDefOf.BloodLoss)?.Severity ?? 0f) >= 0.30f;
+            bool needsCast = false;
+            bool needsMorphine = hs.PainTotal >= 0.36f;
 
-            // 3. IV Saline for Cholera, Rhabdomyolysis, Kidney Stones, Hepatotoxicity, or moderate Blood Loss
-            float bl = hs.GetFirstHediffOfDef(HediffDefOf.BloodLoss)?.Severity ?? 0f;
-            if ((hs.HasHediff(ClinicalDefOf.CM_Cholera) || hs.HasHediff(ClinicalDefOf.CM_Rhabdomyolysis) ||
-                 hs.HasHediff(ClinicalDefOf.CM_KidneyStones) || hs.HasHediff(ClinicalDefOf.CM_Hepatotoxicity) || bl >= 0.30f)
-                && !hs.HasHediff(ClinicalDefOf.CM_SalineHydrated))
-                return ClinicalDefOf.CM_SalineIVBag;
+            var list = hs.hediffs;
+            for (int i = 0; i < list.Count; i++)
+            {
+                Hediff h = list[i];
+                if (h?.def == null) continue;
+                if (!PathologyCatalog.ByDefName.TryGetValue(h.def.defName, out PathologyEntry pe)) continue;
+                if (pe.IsBacterial) needsAbx = true;
+                if (pe.NeedsSaline) needsSaline = true;
+                if (pe.NeedsCast) needsCast = true;
+                if (pe.NeedsMorphine && h.Severity >= 0.35f) needsMorphine = true;
+            }
 
-            // 4. Orthopedic Cast for Bone Fractures, Torn ACL, or Rotator Cuff Tear
-            if ((hs.HasHediff(ClinicalDefOf.CM_BoneFracture) || hs.HasHediff(ClinicalDefOf.CM_TornACL) || hs.HasHediff(ClinicalDefOf.CM_RotatorCuffTear))
-                && !hs.HasHediff(ClinicalDefOf.CM_OrthopedicCastBuff))
-                return ClinicalDefOf.CM_OrthopedicCast;
-
-            // 5. Clinical Morphine for severe pain (>= 36%) when lungs aren't dangerously hypoxic
-            if (hs.PainTotal >= 0.36f && !hs.HasHediff(ClinicalDefOf.CM_MorphineActive) && !hs.HasHediff(ClinicalDefOf.CM_Hypoxia))
-                return ClinicalDefOf.CM_Morphine;
+            if (needsAbx && !hs.HasHediff(ClinicalDefOf.CM_AntibioticsActive)) return ClinicalDefOf.CM_Antibiotics;
+            if (needsSaline && !hs.HasHediff(ClinicalDefOf.CM_SalineHydrated)) return ClinicalDefOf.CM_SalineIVBag;
+            if (needsCast && !hs.HasHediff(ClinicalDefOf.CM_OrthopedicCastBuff)) return ClinicalDefOf.CM_OrthopedicCast;
+            if (needsMorphine && !hs.HasHediff(ClinicalDefOf.CM_MorphineActive) && !hs.HasHediff(ClinicalDefOf.CM_Hypoxia)) return ClinicalDefOf.CM_Morphine;
 
             return null;
         }

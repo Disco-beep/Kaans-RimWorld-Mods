@@ -11,6 +11,8 @@ namespace KaansClinicalMedicine
         private enum ClinicTab { Triage, BloodBank, Pathology }
         private ClinicTab curTab = ClinicTab.Triage;
         private Vector2 scrollPos;
+        private string selectedSpecialty = "All";
+        private string searchFilter = "";
 
         public override Vector2 RequestedTabSize => new Vector2(1020f, 620f);
 
@@ -254,22 +256,54 @@ namespace KaansClinicalMedicine
 
         private void DrawPathologyTab(Rect rect)
         {
-            float rowH = 38f;
-            Rect viewRect = new Rect(0f, 0f, rect.width - 16f, Mathf.Max(rect.height, PathologyGuide.Length * rowH));
-            Widgets.BeginScrollView(rect, ref scrollPos, viewRect);
-            for (int i = 0; i < PathologyGuide.Length; i++)
+            PathologyCatalog.EnsureInit();
+
+            // Specialty dropdown + live search bar
+            Rect topBar = new Rect(rect.x, rect.y, rect.width, 28f);
+            if (Widgets.ButtonText(new Rect(topBar.x, topBar.y, 210f, 26f), $"Specialty: {selectedSpecialty}"))
             {
-                var d = PathologyGuide[i];
-                Rect r = new Rect(0f, i * rowH, viewRect.width, rowH - 4f);
+                var opts = new List<FloatMenuOption> { new FloatMenuOption($"All ({PathologyCatalog.All.Count})", () => { selectedSpecialty = "All"; scrollPos = Vector2.zero; }) };
+                foreach (string sp in PathologyCatalog.Specialties)
+                {
+                    string captured = sp;
+                    int cnt = PathologyCatalog.All.Count(e => e.Specialty == captured);
+                    opts.Add(new FloatMenuOption($"{captured} ({cnt})", () => { selectedSpecialty = captured; scrollPos = Vector2.zero; }));
+                }
+                Find.WindowStack.Add(new FloatMenu(opts));
+            }
+
+            Widgets.Label(new Rect(topBar.x + 224f, topBar.y + 3f, 60f, 22f), "Search:");
+            searchFilter = Widgets.TextField(new Rect(topBar.x + 284f, topBar.y, 260f, 26f), searchFilter ?? "");
+
+            string q = (searchFilter ?? "").Trim().ToLowerInvariant();
+            var filtered = PathologyCatalog.All.Where(e =>
+                (selectedSpecialty == "All" || e.Specialty == selectedSpecialty) &&
+                (string.IsNullOrEmpty(q) || e.Label.ToLowerInvariant().Contains(q) || e.Specialty.ToLowerInvariant().Contains(q) || e.TreatmentHint.ToLowerInvariant().Contains(q))
+            ).ToList();
+
+            Text.Anchor = TextAnchor.MiddleRight;
+            GUI.color = new Color(0.76f, 0.88f, 0.94f);
+            Widgets.Label(new Rect(topBar.xMax - 220f, topBar.y, 216f, 26f), $"Showing {filtered.Count} / {PathologyCatalog.All.Count} Clinical Cases");
+            GUI.color = Color.white;
+            Text.Anchor = TextAnchor.UpperLeft;
+
+            Rect listRect = new Rect(rect.x, topBar.yMax + 6f, rect.width, rect.height - 34f);
+            float rowH = 34f;
+            Rect viewRect = new Rect(0f, 0f, listRect.width - 16f, Mathf.Max(listRect.height, filtered.Count * rowH));
+            Widgets.BeginScrollView(listRect, ref scrollPos, viewRect);
+            for (int i = 0; i < filtered.Count; i++)
+            {
+                PathologyEntry d = filtered[i];
+                Rect r = new Rect(0f, i * rowH, viewRect.width, rowH - 3f);
                 Widgets.DrawBoxSolid(r, i % 2 == 0 ? new Color(0.14f, 0.15f, 0.19f) : new Color(0.16f, 0.18f, 0.22f));
 
                 GUI.color = new Color(0.98f, 0.84f, 0.44f);
-                Widgets.Label(new Rect(r.x + 10f, r.y + 7f, 180f, 22f), d.Name);
+                Widgets.Label(new Rect(r.x + 10f, r.y + 5f, 196f, 22f), d.Label);
                 GUI.color = new Color(0.54f, 0.84f, 0.98f);
                 Text.Font = GameFont.Tiny;
-                Widgets.Label(new Rect(r.x + 196f, r.y + 9f, 180f, 20f), d.Cat);
+                Widgets.Label(new Rect(r.x + 210f, r.y + 7f, 128f, 20f), d.Specialty);
                 GUI.color = new Color(0.88f, 0.90f, 0.92f);
-                Widgets.Label(new Rect(r.x + 382f, r.y + 9f, r.width - 392f, 20f), d.Treatment);
+                Widgets.Label(new Rect(r.x + 342f, r.y + 7f, r.width - 352f, 20f), d.TreatmentHint);
                 GUI.color = Color.white;
                 Text.Font = GameFont.Small;
             }

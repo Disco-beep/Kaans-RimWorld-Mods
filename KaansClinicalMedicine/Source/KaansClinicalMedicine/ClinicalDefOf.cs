@@ -60,6 +60,9 @@ namespace KaansClinicalMedicine
         public static ThingDef CM_SurgicalLamp;
         public static ThingDef CM_VentilatorUnit;
         public static ThingDef CM_XRayLightbox;
+        public static ThingDef CM_UltrasoundCart;
+        public static ThingDef CM_AutoclaveSterilizer;
+        public static ThingDef CM_OxygenCylinderRack;
         public static ThingDef CM_BloodPack;
         public static ThingDef CM_Antibiotics;
         public static ThingDef CM_Morphine;
