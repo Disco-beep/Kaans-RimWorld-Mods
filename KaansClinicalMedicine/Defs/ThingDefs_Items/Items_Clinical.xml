@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 1. Typed Whole Blood Pack -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>CM_BloodPack</defName>
+    <label>whole blood pack</label>
+    <description>A sterile medical bag containing one unit of typed human whole blood. Transfusing compatible blood (or universal donor O-) rapidly restores -45% Blood Loss and cures Anemia! Keep chilled in a Blood Bank Fridge or freezer.</description>
+    <graphicData>
+      <texPath>Things/Item/Clinical/BloodPack</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <statBases>
+      <MarketValue>45</MarketValue>
+      <Mass>0.55</Mass>
+      <Flammability>0.4</Flammability>
+      <DeteriorationRate>1.0</DeteriorationRate>
+    </statBases>
+    <thingCategories><li>Medicine</li></thingCategories>
+    <comps>
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>14</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+      <li Class="KaansClinicalMedicine.CompProperties_BloodPack" />
+    </comps>
+  </ThingDef>
+
+  <!-- 2. Broad-Spectrum Antibiotics -->
+  <ThingDef ParentName="DrugPillBase">
+    <defName>CM_Antibiotics</defName>
+    <label>broad-spectrum antibiotics</label>
+    <description>Clinical-grade oral and IV antibiotics that boost immunity speed by +28% for 24 hours and directly suppress bacterial infections (Pneumonia, Tuberculosis, Meningitis, Sepsis, Cholera, and wound infections).</description>
+    <graphicData>
+      <texPath>Things/Item/Clinical/Antibiotics</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <WorkToMake>420</WorkToMake>
+      <MarketValue>28</MarketValue>
+      <Mass>0.04</Mass>
+    </statBases>
+    <techLevel>Industrial</techLevel>
+    <ingestible>
+      <drugCategory>Medical</drugCategory>
+      <outcomeDoers>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>CM_AntibioticsActive</hediffDef>
+          <severity>1.0</severity>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <recipeMaker>
+      <researchPrerequisite>CM_Res_ClinicalMedicine</researchPrerequisite>
+      <recipeUsers><li>DrugLab</li></recipeUsers>
+      <skillRequirements><Intellectual>5</Intellectual></skillRequirements>
+    </recipeMaker>
+    <costList><Neutroamine>2</Neutroamine><MedicineHerbal>1</MedicineHerbal></costList>
+    <comps>
+      <li Class="CompProperties_Drug">
+        <listOrder>1100</listOrder>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- 3. Clinical Morphine -->
+  <ThingDef ParentName="DrugPillBase">
+    <defName>CM_Morphine</defName>
+    <label>clinical morphine</label>
+    <description>Controlled hospital opioid analgesic cutting pain by 75% for 16 hours—ideal for acute Appendicitis, Kidney Stones, Bone Fractures, Dengue Fever, and post-surgical recovery.</description>
+    <graphicData>
+      <texPath>Things/Item/Clinical/Morphine</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <WorkToMake>400</WorkToMake>
+      <MarketValue>26</MarketValue>
+      <Mass>0.04</Mass>
+    </statBases>
+    <techLevel>Industrial</techLevel>
+    <ingestible>
+      <drugCategory>Medical</drugCategory>
+      <outcomeDoers>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>CM_MorphineActive</hediffDef>
+          <severity>1.0</severity>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <recipeMaker>
+      <researchPrerequisite>CM_Res_ClinicalMedicine</researchPrerequisite>
+      <recipeUsers><li>DrugLab</li></recipeUsers>
+      <skillRequirements><Intellectual>4</Intellectual></skillRequirements>
+    </recipeMaker>
+    <costList><Neutroamine>1</Neutroamine><PsychoidLeaves>4</PsychoidLeaves></costList>
+    <comps>
+      <li Class="CompProperties_Drug">
+        <listOrder>1105</listOrder>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- 4. IV Saline & Electrolyte Bag -->
+  <ThingDef ParentName="DrugPillBase">
+    <defName>CM_SalineIVBag</defName>
+    <label>IV saline bag</label>
+    <description>Sterile isotonic electrolyte fluid infusion. Immediately stabilizes blood volume, flushes Kidney Stones, counteracts Cholera dehydration, and boosts natural healing (+20%) and immunity (+12%).</description>
+    <graphicData>
+      <texPath>Things/Item/Clinical/SalineIVBag</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <WorkToMake>320</WorkToMake>
+      <MarketValue>20</MarketValue>
+      <Mass>0.40</Mass>
+    </statBases>
+    <techLevel>Industrial</techLevel>
+    <ingestible>
+      <drugCategory>Medical</drugCategory>
+      <outcomeDoers>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>CM_SalineHydrated</hediffDef>
+          <severity>1.0</severity>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <recipeMaker>
+      <researchPrerequisite>CM_Res_ClinicalMedicine</researchPrerequisite>
+      <recipeUsers><li>DrugLab</li></recipeUsers>
+      <skillRequirements><Intellectual>3</Intellectual></skillRequirements>
+    </recipeMaker>
+    <costList><Neutroamine>1</Neutroamine><Cloth>4</Cloth></costList>
+    <comps>
+      <li Class="CompProperties_Drug">
+        <listOrder>1110</listOrder>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- 5. Orthopedic Cast & Splint Kit -->
+  <ThingDef ParentName="DrugPillBase">
+    <defName>CM_OrthopedicCast</defName>
+    <label>orthopedic cast kit</label>
+    <description>Sterile medical plaster roll and aluminum splint kit. Applying it to a patient with a Bone Fracture cuts pain by 45% and accelerates fracture healing by 2.5x.</description>
+    <graphicData>
+      <texPath>Things/Item/Clinical/OrthopedicCast</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <WorkToMake>360</WorkToMake>
+      <MarketValue>22</MarketValue>
+      <Mass>0.65</Mass>
+    </statBases>
+    <techLevel>Industrial</techLevel>
+    <ingestible>
+      <drugCategory>Medical</drugCategory>
+      <outcomeDoers>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>CM_OrthopedicCastBuff</hediffDef>
+          <severity>1.0</severity>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <recipeMaker>
+      <recipeUsers><li>CraftingSpot</li><li>TableMachining</li><li>DrugLab</li></recipeUsers>
+    </recipeMaker>
+    <costList><Cloth>12</Cloth><Steel>6</Steel></costList>
+    <comps>
+      <li Class="CompProperties_Drug">
+        <listOrder>1115</listOrder>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ==================== CLINICAL SURGERY RECIPES ==================== -->
+
+  <RecipeDef ParentName="SurgeryFlesh">
+    <defName>CM_Surgery_Appendectomy</defName>
+    <label>perform appendectomy</label>
+    <description>Surgically remove an inflamed appendix to cure Appendicitis permanently before it ruptures into fatal Sepsis.</description>
+    <workerClass>KaansClinicalMedicine.Recipe_CureClinicalCondition</workerClass>
+    <jobString>Performing appendectomy.</jobString>
+    <workAmount>2200</workAmount>
+    <removesHediff>CM_Appendicitis</removesHediff>
+    <skillRequirements><Medicine>6</Medicine></skillRequirements>
+    <ingredients>
+      <li>
+        <filter><categories><li>Medicine</li></categories></filter>
+        <count>2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter><categories><li>Medicine</li></categories></fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="SurgeryFlesh">
+    <defName>CM_Surgery_InternalHemorrhage</defName>
+    <label>repair internal hemorrhage</label>
+    <description>Emergency trauma surgery to clamp and suture internal bleeding inside the torso cavity.</description>
+    <workerClass>KaansClinicalMedicine.Recipe_CureClinicalCondition</workerClass>
+    <jobString>Repairing internal hemorrhage.</jobString>
+    <workAmount>2600</workAmount>
+    <removesHediff>CM_InternalHemorrhage</removesHediff>
+    <skillRequirements><Medicine>7</Medicine></skillRequirements>
+    <ingredients>
+      <li>
+        <filter><categories><li>Medicine</li></categories></filter>
+        <count>2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter><categories><li>Medicine</li></categories></fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="SurgeryFlesh">
+    <defName>CM_Surgery_Lithotripsy</defName>
+    <label>remove kidney stones</label>
+    <description>Surgically extract or fragment painful kidney stones for immediate permanent relief.</description>
+    <workerClass>KaansClinicalMedicine.Recipe_CureClinicalCondition</workerClass>
+    <jobString>Removing kidney stones.</jobString>
+    <workAmount>1800</workAmount>
+    <removesHediff>CM_KidneyStones</removesHediff>
+    <skillRequirements><Medicine>5</Medicine></skillRequirements>
+    <ingredients>
+      <li>
+        <filter><categories><li>Medicine</li></categories></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter><categories><li>Medicine</li></categories></fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="SurgeryFlesh">
+    <defName>CM_Surgery_EpilepsyNeuro</defName>
+    <label>cure epilepsy (neurosurgery)</label>
+    <description>Precision micro-neurosurgery to permanently eliminate epileptic seizure foci.</description>
+    <workerClass>KaansClinicalMedicine.Recipe_CureClinicalCondition</workerClass>
+    <jobString>Performing epilepsy neurosurgery.</jobString>
+    <workAmount>3600</workAmount>
+    <removesHediff>CM_Epilepsy</removesHediff>
+    <skillRequirements><Medicine>10</Medicine></skillRequirements>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>MedicineIndustrial</li><li>MedicineUltratech</li></thingDefs></filter>
+        <count>3</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>MedicineIndustrial</li><li>MedicineUltratech</li></thingDefs></fixedIngredientFilter>
+  </RecipeDef>
+
+</Defs>

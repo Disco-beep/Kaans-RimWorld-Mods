@@ -1,0 +1,704 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ==================== A. INFECTIOUS & RESPIRATORY DISEASES (6) ==================== -->
+
+  <!-- 1. Pneumonia -->
+  <HediffDef ParentName="InfectionBase">
+    <defName>CM_Pneumonia</defName>
+    <label>pneumonia</label>
+    <description>A serious bacterial or viral infection of the lung alveoli causing fluid buildup, painful coughing, fever, and impaired breathing. Responds strongly to tending, antibiotics, and IV support.</description>
+    <makesSickThought>true</makesSickThought>
+    <lethalSeverity>1</lethalSeverity>
+    <tendable>true</tendable>
+    <comps>
+      <li Class="HediffCompProperties_TendDuration">
+        <baseTendDurationHours>12</baseTendDurationHours>
+        <severityPerDayTended>-0.085</severityPerDayTended>
+      </li>
+      <li Class="HediffCompProperties_Immunizable">
+        <severityPerDayNotImmune>0.26</severityPerDayNotImmune>
+        <immunityPerDaySick>0.23</immunityPerDaySick>
+        <severityPerDayImmune>-0.42</severityPerDayImmune>
+        <immunityPerDayNotSick>-0.06</immunityPerDayNotSick>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>mild</label>
+        <capMods>
+          <li><capacity>Breathing</capacity><offset>-0.12</offset></li>
+          <li><capacity>Moving</capacity><offset>-0.06</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.38</minSeverity>
+        <label>moderate</label>
+        <painOffset>0.10</painOffset>
+        <vomitMtbDays>3.5</vomitMtbDays>
+        <capMods>
+          <li><capacity>Breathing</capacity><offset>-0.28</offset></li>
+          <li><capacity>Moving</capacity><offset>-0.15</offset></li>
+          <li><capacity>Consciousness</capacity><offset>-0.08</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.72</minSeverity>
+        <label>severe</label>
+        <lifeThreatening>true</lifeThreatening>
+        <painOffset>0.20</painOffset>
+        <capMods>
+          <li><capacity>Breathing</capacity><offset>-0.48</offset></li>
+          <li><capacity>Moving</capacity><offset>-0.32</offset></li>
+          <li><capacity>Consciousness</capacity><offset>-0.22</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 2. Tuberculosis -->
+  <HediffDef ParentName="InfectionBase">
+    <defName>CM_Tuberculosis</defName>
+    <label>tuberculosis</label>
+    <description>A slow-burning mycobacterial lung infection causing chronic fatigue, persistent coughing, and gradual wasting. Requires sustained medical tending and antibiotic courses to overcome.</description>
+    <makesSickThought>true</makesSickThought>
+    <lethalSeverity>1</lethalSeverity>
+    <tendable>true</tendable>
+    <comps>
+      <li Class="HediffCompProperties_TendDuration">
+        <baseTendDurationHours>24</baseTendDurationHours>
+        <severityPerDayTended>-0.045</severityPerDayTended>
+      </li>
+      <li Class="HediffCompProperties_Immunizable">
+        <severityPerDayNotImmune>0.11</severityPerDayNotImmune>
+        <immunityPerDaySick>0.10</immunityPerDaySick>
+        <severityPerDayImmune>-0.22</severityPerDayImmune>
+        <immunityPerDayNotSick>-0.03</immunityPerDayNotSick>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>latent</label>
+        <capMods>
+          <li><capacity>Breathing</capacity><offset>-0.08</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.35</minSeverity>
+        <label>active</label>
+        <painOffset>0.08</painOffset>
+        <restFallFactor>1.25</restFallFactor>
+        <capMods>
+          <li><capacity>Breathing</capacity><offset>-0.22</offset></li>
+          <li><capacity>Moving</capacity><offset>-0.14</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.72</minSeverity>
+        <label>advanced</label>
+        <lifeThreatening>true</lifeThreatening>
+        <painOffset>0.18</painOffset>
+        <restFallFactor>1.45</restFallFactor>
+        <capMods>
+          <li><capacity>Breathing</capacity><offset>-0.42</offset></li>
+          <li><capacity>BloodPumping</capacity><offset>-0.15</offset></li>
+          <li><capacity>Consciousness</capacity><offset>-0.18</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 3. Bacterial Meningitis -->
+  <HediffDef ParentName="InfectionBase">
+    <defName>CM_Meningitis</defName>
+    <label>bacterial meningitis</label>
+    <description>Rapid, dangerous inflammation of the protective membranes covering the brain and spinal cord. Causes splitting headaches, confusion, and high fever. Urgent tending, antibiotics, and IV support are critical.</description>
+    <makesSickThought>true</makesSickThought>
+    <lethalSeverity>1</lethalSeverity>
+    <tendable>true</tendable>
+    <comps>
+      <li Class="HediffCompProperties_TendDuration">
+        <baseTendDurationHours>10</baseTendDurationHours>
+        <severityPerDayTended>-0.12</severityPerDayTended>
+      </li>
+      <li Class="HediffCompProperties_Immunizable">
+        <severityPerDayNotImmune>0.38</severityPerDayNotImmune>
+        <immunityPerDaySick>0.34</immunityPerDaySick>
+        <severityPerDayImmune>-0.55</severityPerDayImmune>
+        <immunityPerDayNotSick>-0.08</immunityPerDayNotSick>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>onset</label>
+        <painOffset>0.16</painOffset>
+        <capMods>
+          <li><capacity>Consciousness</capacity><offset>-0.10</offset></li>
+          <li><capacity>Sight</capacity><offset>-0.10</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.42</minSeverity>
+        <label>acute</label>
+        <painOffset>0.28</painOffset>
+        <vomitMtbDays>2.0</vomitMtbDays>
+        <capMods>
+          <li><capacity>Consciousness</capacity><offset>-0.25</offset></li>
+          <li><capacity>Sight</capacity><offset>-0.20</offset></li>
+          <li><capacity>Moving</capacity><offset>-0.22</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.75</minSeverity>
+        <label>critical</label>
+        <lifeThreatening>true</lifeThreatening>
+        <painOffset>0.38</painOffset>
+        <capMods>
+          <li><capacity>Consciousness</capacity><offset>-0.48</offset></li>
+          <li><capacity>Moving</capacity><offset>-0.45</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 4. Sepsis -->
+  <HediffDef ParentName="InfectionBase">
+    <defName>CM_Sepsis</defName>
+    <label>sepsis</label>
+    <description>A life-threatening bloodstream inflammatory crisis triggered by severe unmanaged infections or ruptured internal organs. Rapidly drops blood pressure and consciousness unless stabilized with IV fluids, antibiotics, and expert tending.</description>
+    <makesSickThought>true</makesSickThought>
+    <lethalSeverity>1</lethalSeverity>
+    <tendable>true</tendable>
+    <comps>
+      <li Class="HediffCompProperties_TendDuration">
+        <baseTendDurationHours>8</baseTendDurationHours>
+        <severityPerDayTended>-0.16</severityPerDayTended>
+      </li>
+      <li Class="HediffCompProperties_Immunizable">
+        <severityPerDayNotImmune>0.44</severityPerDayNotImmune>
+        <immunityPerDaySick>0.40</immunityPerDaySick>
+        <severityPerDayImmune>-0.60</severityPerDayImmune>
+        <immunityPerDayNotSick>-0.10</immunityPerDayNotSick>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>early sepsis</label>
+        <painOffset>0.12</painOffset>
+        <capMods>
+          <li><capacity>BloodPumping</capacity><offset>-0.15</offset></li>
+          <li><capacity>Consciousness</capacity><offset>-0.12</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.45</minSeverity>
+        <label>severe sepsis</label>
+        <lifeThreatening>true</lifeThreatening>
+        <painOffset>0.22</painOffset>
+        <capMods>
+          <li><capacity>BloodPumping</capacity><offset>-0.32</offset></li>
+          <li><capacity>BloodFiltration</capacity><offset>-0.25</offset></li>
+          <li><capacity>Consciousness</capacity><offset>-0.28</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.78</minSeverity>
+        <label>septic shock</label>
+        <lifeThreatening>true</lifeThreatening>
+        <painOffset>0.30</painOffset>
+        <capMods>
+          <li><capacity>BloodPumping</capacity><offset>-0.55</offset></li>
+          <li><capacity>Consciousness</capacity><offset>-0.52</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 5. Dengue Hemorrhagic Fever -->
+  <HediffDef ParentName="InfectionBase">
+    <defName>CM_DengueFever</defName>
+    <label>dengue fever</label>
+    <description>A mosquito-borne viral fever nicknamed "breakbone fever" for its intense joint and muscle aches, rash, and platelet drop. Rest, pain relief, and hydration ensure a clean recovery.</description>
+    <makesSickThought>true</makesSickThought>
+    <lethalSeverity>1</lethalSeverity>
+    <tendable>true</tendable>
+    <comps>
+      <li Class="HediffCompProperties_TendDuration">
+        <baseTendDurationHours>14</baseTendDurationHours>
+        <severityPerDayTended>-0.08</severityPerDayTended>
+      </li>
+      <li Class="HediffCompProperties_Immunizable">
+        <severityPerDayNotImmune>0.24</severityPerDayNotImmune>
+        <immunityPerDaySick>0.25</immunityPerDaySick>
+        <severityPerDayImmune>-0.45</severityPerDayImmune>
+        <immunityPerDayNotSick>-0.06</immunityPerDayNotSick>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>febrile</label>
+        <painOffset>0.14</painOffset>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.10</offset></li>
+          <li><capacity>Manipulation</capacity><offset>-0.08</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.48</minSeverity>
+        <label>acute</label>
+        <painOffset>0.28</painOffset>
+        <vomitMtbDays>2.5</vomitMtbDays>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.25</offset></li>
+          <li><capacity>Manipulation</capacity><offset>-0.20</offset></li>
+          <li><capacity>Consciousness</capacity><offset>-0.14</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.78</minSeverity>
+        <label>hemorrhagic</label>
+        <lifeThreatening>true</lifeThreatening>
+        <painOffset>0.34</painOffset>
+        <capMods>
+          <li><capacity>BloodPumping</capacity><offset>-0.28</offset></li>
+          <li><capacity>Consciousness</capacity><offset>-0.30</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 6. Cholera / Acute Gastroenteritis -->
+  <HediffDef ParentName="InfectionBase">
+    <defName>CM_Cholera</defName>
+    <label>cholera</label>
+    <description>An acute bacterial intestinal infection causing severe vomiting, rapid dehydration, and electrolyte collapse. IV Saline hydration dramatically accelerates recovery and prevents fatal shock.</description>
+    <makesSickThought>true</makesSickThought>
+    <lethalSeverity>1</lethalSeverity>
+    <tendable>true</tendable>
+    <comps>
+      <li Class="HediffCompProperties_TendDuration">
+        <baseTendDurationHours>10</baseTendDurationHours>
+        <severityPerDayTended>-0.12</severityPerDayTended>
+      </li>
+      <li Class="HediffCompProperties_Immunizable">
+        <severityPerDayNotImmune>0.34</severityPerDayNotImmune>
+        <immunityPerDaySick>0.33</immunityPerDaySick>
+        <severityPerDayImmune>-0.55</severityPerDayImmune>
+        <immunityPerDayNotSick>-0.08</immunityPerDayNotSick>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>dehydrating</label>
+        <vomitMtbDays>1.0</vomitMtbDays>
+        <hungerRateFactor>1.30</hungerRateFactor>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.12</offset></li>
+          <li><capacity>Metabolism</capacity><offset>-0.15</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.48</minSeverity>
+        <label>severe dehydration</label>
+        <painOffset>0.18</painOffset>
+        <vomitMtbDays>0.55</vomitMtbDays>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.30</offset></li>
+          <li><capacity>BloodPumping</capacity><offset>-0.20</offset></li>
+          <li><capacity>Consciousness</capacity><offset>-0.18</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.78</minSeverity>
+        <label>hypovolemic shock</label>
+        <lifeThreatening>true</lifeThreatening>
+        <painOffset>0.26</painOffset>
+        <capMods>
+          <li><capacity>BloodPumping</capacity><offset>-0.45</offset></li>
+          <li><capacity>Consciousness</capacity><offset>-0.42</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- ==================== B. NEUROLOGICAL & CHRONIC CONDITIONS (5) ==================== -->
+
+  <!-- 7. Chronic Migraine -->
+  <HediffDef ParentName="DiseaseBase">
+    <defName>CM_Migraine</defName>
+    <label>severe migraine</label>
+    <description>An intense throbbing neurological headache with photophobia and nausea. Non-lethal, passes naturally over a day, and responds immediately to clinical painkillers or dark bed rest.</description>
+    <makesSickThought>true</makesSickThought>
+    <tendable>true</tendable>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-0.55</severityPerDay>
+      </li>
+      <li Class="HediffCompProperties_TendDuration">
+        <baseTendDurationHours>12</baseTendDurationHours>
+        <severityPerDayTended>-0.65</severityPerDayTended>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>aura</label>
+        <painOffset>0.12</painOffset>
+        <capMods>
+          <li><capacity>Sight</capacity><offset>-0.12</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.45</minSeverity>
+        <label>throbbing</label>
+        <painOffset>0.28</painOffset>
+        <vomitMtbDays>2.5</vomitMtbDays>
+        <capMods>
+          <li><capacity>Sight</capacity><offset>-0.25</offset></li>
+          <li><capacity>Consciousness</capacity><offset>-0.14</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 8. Epilepsy -->
+  <HediffDef ParentName="ChronicDiseaseBase">
+    <defName>CM_Epilepsy</defName>
+    <label>epilepsy</label>
+    <description>A chronic neurological disorder causing occasional brief seizure episodes. Regular medical tending suppresses attacks, and advanced neurosurgery can cure it permanently.</description>
+    <tendable>true</tendable>
+    <comps>
+      <li Class="HediffCompProperties_TendDuration">
+        <baseTendDurationHours>120</baseTendDurationHours>
+        <disappearsAtTotalTendQuality>99999</disappearsAtTotalTendQuality>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>controlled</label>
+        <capMods>
+          <li><capacity>Consciousness</capacity><offset>-0.03</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.55</minSeverity>
+        <label>active seizure</label>
+        <painOffset>0.15</painOffset>
+        <capMods>
+          <li><capacity>Consciousness</capacity><setMax>0.10</setMax></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 9. Concussion (Triggered by heavy blunt head trauma!) -->
+  <HediffDef ParentName="DiseaseBase">
+    <defName>CM_Concussion</defName>
+    <label>concussion</label>
+    <description>A traumatic brain impact causing dizziness, blurred vision, and temporary disorientation. Non-lethal; heals steadily with rest and clinical monitoring.</description>
+    <tendable>true</tendable>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-0.45</severityPerDay>
+      </li>
+      <li Class="HediffCompProperties_TendDuration">
+        <baseTendDurationHours>16</baseTendDurationHours>
+        <severityPerDayTended>-0.35</severityPerDayTended>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>mild</label>
+        <painOffset>0.08</painOffset>
+        <capMods>
+          <li><capacity>Consciousness</capacity><offset>-0.10</offset></li>
+          <li><capacity>Sight</capacity><offset>-0.10</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.50</minSeverity>
+        <label>severe</label>
+        <painOffset>0.18</painOffset>
+        <vomitMtbDays>2.0</vomitMtbDays>
+        <capMods>
+          <li><capacity>Consciousness</capacity><offset>-0.26</offset></li>
+          <li><capacity>Moving</capacity><offset>-0.20</offset></li>
+          <li><capacity>Sight</capacity><offset>-0.22</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 10. Clinical Depression / Burnout -->
+  <HediffDef ParentName="DiseaseBase">
+    <defName>CM_ClinicalDepression</defName>
+    <label>clinical burnout</label>
+    <description>Persistent neurochemical exhaustion and emotional numbness following prolonged hardship. Gradually lifts with rest, high mood, and supportive tending.</description>
+    <tendable>true</tendable>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-0.12</severityPerDay>
+      </li>
+      <li Class="HediffCompProperties_TendDuration">
+        <baseTendDurationHours>36</baseTendDurationHours>
+        <severityPerDayTended>-0.18</severityPerDayTended>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>mild</label>
+        <restFallFactor>1.15</restFallFactor>
+        <statOffsets>
+          <WorkSpeedGlobal>-0.08</WorkSpeedGlobal>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>0.55</minSeverity>
+        <label>severe</label>
+        <restFallFactor>1.32</restFallFactor>
+        <statOffsets>
+          <WorkSpeedGlobal>-0.18</WorkSpeedGlobal>
+          <MentalBreakThreshold>0.08</MentalBreakThreshold>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 11. Hypertension -->
+  <HediffDef ParentName="ChronicDiseaseBase">
+    <defName>CM_Hypertension</defName>
+    <label>hypertension</label>
+    <description>Chronically elevated arterial blood pressure. Often subtle until detected by an MRI/clinical checkup; regular tending keeps it safely managed and prevents cardiac emergencies.</description>
+    <tendable>true</tendable>
+    <comps>
+      <li Class="HediffCompProperties_TendDuration">
+        <baseTendDurationHours>144</baseTendDurationHours>
+        <disappearsAtTotalTendQuality>99999</disappearsAtTotalTendQuality>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>elevated</label>
+        <capMods>
+          <li><capacity>BloodPumping</capacity><offset>-0.06</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.60</minSeverity>
+        <label>hypertensive crisis</label>
+        <painOffset>0.14</painOffset>
+        <capMods>
+          <li><capacity>BloodPumping</capacity><offset>-0.22</offset></li>
+          <li><capacity>Consciousness</capacity><offset>-0.12</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- ==================== C. INTERNAL ORGAN & TRAUMA EMERGENCIES (5) ==================== -->
+
+  <!-- 12. Appendicitis (Requires Appendectomy Surgery!) -->
+  <HediffDef ParentName="DiseaseBase">
+    <defName>CM_Appendicitis</defName>
+    <label>appendicitis</label>
+    <description>Acute inflammation of the appendix causing escalating lower-right abdominal pain and fever. Requires an Appendectomy surgery before rupture triggers Sepsis!</description>
+    <makesSickThought>true</makesSickThought>
+    <tendable>true</tendable>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>0.26</severityPerDay>
+      </li>
+      <li Class="HediffCompProperties_TendDuration">
+        <baseTendDurationHours>12</baseTendDurationHours>
+        <severityPerDayTended>-0.14</severityPerDayTended>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>inflamed</label>
+        <painOffset>0.18</painOffset>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.12</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.48</minSeverity>
+        <label>acute (surgery needed)</label>
+        <painOffset>0.36</painOffset>
+        <vomitMtbDays>1.8</vomitMtbDays>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.30</offset></li>
+          <li><capacity>Consciousness</capacity><offset>-0.14</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.82</minSeverity>
+        <label>imminent rupture</label>
+        <lifeThreatening>true</lifeThreatening>
+        <painOffset>0.52</painOffset>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.55</offset></li>
+          <li><capacity>Consciousness</capacity><offset>-0.28</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 13. Kidney Stones -->
+  <HediffDef ParentName="DiseaseBase">
+    <defName>CM_KidneyStones</defName>
+    <label>kidney stones</label>
+    <description>Sharp mineral deposits passing through the urinary tract, causing intense waves of renal pain. Non-lethal; IV Saline hydration and morphine ease passage, or a doctor can remove them surgically.</description>
+    <makesSickThought>true</makesSickThought>
+    <tendable>true</tendable>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-0.22</severityPerDay>
+      </li>
+      <li Class="HediffCompProperties_TendDuration">
+        <baseTendDurationHours>16</baseTendDurationHours>
+        <severityPerDayTended>-0.25</severityPerDayTended>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>passing</label>
+        <painOffset>0.22</painOffset>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.14</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.55</minSeverity>
+        <label>renal colic</label>
+        <painOffset>0.45</painOffset>
+        <vomitMtbDays>2.2</vomitMtbDays>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.32</offset></li>
+          <li><capacity>BloodFiltration</capacity><offset>-0.15</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 14. Internal Hemorrhage (From heavy torso combat trauma!) -->
+  <HediffDef ParentName="DiseaseBase">
+    <defName>CM_InternalHemorrhage</defName>
+    <label>internal hemorrhage</label>
+    <description>Hidden internal bleeding inside the torso cavity caused by severe blunt or ballistic impact. Slowly drains blood volume until stabilized by emergency trauma surgery or sustained expert tending.</description>
+    <makesSickThought>true</makesSickThought>
+    <lethalSeverity>1</lethalSeverity>
+    <tendable>true</tendable>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>0.42</severityPerDay>
+      </li>
+      <li Class="HediffCompProperties_TendDuration">
+        <baseTendDurationHours>8</baseTendDurationHours>
+        <severityPerDayTended>-0.62</severityPerDayTended>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>slow bleed</label>
+        <painOffset>0.14</painOffset>
+        <capMods>
+          <li><capacity>BloodPumping</capacity><offset>-0.15</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.48</minSeverity>
+        <label>active hemorrhage</label>
+        <lifeThreatening>true</lifeThreatening>
+        <painOffset>0.26</painOffset>
+        <capMods>
+          <li><capacity>BloodPumping</capacity><offset>-0.35</offset></li>
+          <li><capacity>Consciousness</capacity><offset>-0.24</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.80</minSeverity>
+        <label>massive hemorrhage</label>
+        <lifeThreatening>true</lifeThreatening>
+        <painOffset>0.36</painOffset>
+        <capMods>
+          <li><capacity>BloodPumping</capacity><offset>-0.58</offset></li>
+          <li><capacity>Consciousness</capacity><offset>-0.48</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 15. Bone Fracture (Treatable with Orthopedic Cast!) -->
+  <HediffDef ParentName="DiseaseBase">
+    <defName>CM_BoneFracture</defName>
+    <label>bone fracture</label>
+    <description>A clean structural fracture from heavy impact or fall. Applying an Orthopedic Cast dramatically cuts pain and speeds bone healing by 2.5x.</description>
+    <tendable>true</tendable>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-0.16</severityPerDay>
+      </li>
+      <li Class="HediffCompProperties_TendDuration">
+        <baseTendDurationHours>24</baseTendDurationHours>
+        <severityPerDayTended>-0.14</severityPerDayTended>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>hairline</label>
+        <painOffset>0.12</painOffset>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.14</offset></li>
+          <li><capacity>Manipulation</capacity><offset>-0.10</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.50</minSeverity>
+        <label>displaced</label>
+        <painOffset>0.28</painOffset>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.32</offset></li>
+          <li><capacity>Manipulation</capacity><offset>-0.24</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 16. Anemia (After severe blood loss!) -->
+  <HediffDef ParentName="DiseaseBase">
+    <defName>CM_Anemia</defName>
+    <label>anemia</label>
+    <description>Low red blood cell count following heavy bleeding or prolonged illness, causing pale fatigue and sluggish healing. Cured instantly by a compatible Blood Transfusion or gradually with rest and nutrition.</description>
+    <tendable>true</tendable>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-0.18</severityPerDay>
+      </li>
+      <li Class="HediffCompProperties_TendDuration">
+        <baseTendDurationHours>24</baseTendDurationHours>
+        <severityPerDayTended>-0.12</severityPerDayTended>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>mild</label>
+        <restFallFactor>1.18</restFallFactor>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.08</offset></li>
+          <li><capacity>BloodPumping</capacity><offset>-0.08</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.55</minSeverity>
+        <label>severe</label>
+        <restFallFactor>1.35</restFallFactor>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.18</offset></li>
+          <li><capacity>BloodPumping</capacity><offset>-0.20</offset></li>
+          <li><capacity>Consciousness</capacity><offset>-0.12</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+</Defs>

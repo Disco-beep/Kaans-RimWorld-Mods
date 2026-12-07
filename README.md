@@ -2,7 +2,7 @@
 
 > **Official Steam Workshop Collection:** [Kaan's RimWorld Collection (#3851983571)](https://steamcommunity.com/sharedfiles/filedetails/?id=3851983571)
 
-A cohesive 4-mod collection of RimWorld **1.6 & 1.7** character progression, fitness, martial arts, and skill mastery mods—each designed to work **100% standalone** (Harmony only, zero DLC required, safe to add mid-save) while automatically unlocking deep cross-mod synergies when installed together!
+A cohesive 5-mod collection of RimWorld **1.6 & 1.7** character progression, fitness, martial arts, skill mastery, and clinical medicine mods—each designed to work **100% standalone** (Harmony only, zero DLC required, safe to add mid-save) while automatically unlocking deep cross-mod synergies when installed together!
 
 ---
 
@@ -60,15 +60,27 @@ A zero-texture, pure-mechanics skill mastery, Muscle Memory, and mentorship over
 
 ---
 
+### 5. [Kaan's Clinical Medicine](./KaansClinicalMedicine) (`kaan.clinicalmedicine`)
+![Kaan's Clinical Medicine Cover](./KaansClinicalMedicine/About/Preview.png)
+
+A grounded clinical medicine, emergency trauma, and pathology expansion:
+- **16 New Realistic Diseases & Conditions:** Pneumonia, Tuberculosis, Bacterial Meningitis, Sepsis, Dengue Fever, Cholera, Severe Migraine, Epilepsy, Concussion, Clinical Burnout, Hypertension, Appendicitis (with Appendectomy surgery), Kidney Stones, Internal Hemorrhage, Bone Fractures (treatable with Orthopedic Casts), and Anemia.
+- **ABO / Rh Blood Types & Blood Bank:** Persistent blood types (`O-` through `AB+`), safe blood donation into a refrigerated Blood Bank Fridge, and compatible blood transfusions (`O-` universal donor) with real mismatch warnings.
+- **Code Blue Resuscitation & Field Tourniquets:** ~75-second Cardiac Arrest resuscitation window with field CPR and Defibrillator Crash Carts (`CLEAR!`), plus battlefield Field Tourniquets (-85% bleeding).
+- **5 Custom Hospital Stations & 5 Clinical Supplies:** IV Drip Stand, Defibrillator Crash Cart, Blood Bank Fridge, MRI Diagnostic Scanner, Sterile Medical Cabinet, Blood Packs, Antibiotics, Morphine, IV Saline Bags, and Orthopedic Cast Kits.
+
+---
+
 ## Building from Source
 
-All four mods target `net472` and use NuGet packages (`Krafs.Rimworld.Ref` & `Lib.Harmony`)—no local RimWorld install path edits required:
+All five mods target `net472` and use NuGet packages (`Krafs.Rimworld.Ref` & `Lib.Harmony`)—no local RimWorld install path edits required:
 
 ```bash
 dotnet build GymExpansion/Source/GymExpansion/GymExpansion.csproj -c Release
 dotnet build KaansLivingTraits/Source/KaansLivingTraits/KaansLivingTraits.csproj -c Release
 dotnet build KaansMartialArts/Source/KaansMartialArts/KaansMartialArts.csproj -c Release
 dotnet build KaansLivingSkills/Source/KaansLivingSkills/KaansLivingSkills.csproj -c Release
+dotnet build KaansClinicalMedicine/Source/KaansClinicalMedicine/KaansClinicalMedicine.csproj -c Release
 ```
 
 ## Requirements

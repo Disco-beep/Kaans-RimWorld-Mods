@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Kaan's Clinical Medicine</name>
+  <author>Kaan</author>
+  <packageId>kaan.clinicalmedicine</packageId>
+  <supportedVersions>
+    <li>1.6</li>
+    <li>1.7</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+      <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>Ludeon.RimWorld</li>
+    <li>Ludeon.RimWorld.Royalty</li>
+    <li>Ludeon.RimWorld.Ideology</li>
+    <li>Ludeon.RimWorld.Biotech</li>
+    <li>Ludeon.RimWorld.Anomaly</li>
+    <li>Ludeon.RimWorld.Odyssey</li>
+    <li>kaan.gymexpansion</li>
+    <li>kaan.livingtraits</li>
+    <li>kaan.martialarts</li>
+    <li>kaan.livingskills</li>
+  </loadAfter>
+  <description>A complete, grounded clinical medicine, emergency trauma, and pathology expansion for RimWorld 1.6 &amp; 1.7.
+
+- 16 New Realistic Diseases &amp; Clinical Conditions: Pneumonia, Tuberculosis, Bacterial Meningitis, Sepsis, Dengue Fever, Cholera, Chronic Migraine, Epilepsy, Concussion, Clinical Depression, Hypertension, Appendicitis (with Appendectomy surgery!), Kidney Stones, Internal Hemorrhage, Bone Fractures (treatable with Orthopedic Casts!), and Anemia.
+- Real ABO / Rh Blood Types &amp; Transfusions: Every colonist has a persistent Blood Type (O-, O+, A-, A+, B-, B+, AB-, AB+). Draw typed Blood Packs from healthy donors, store them in the Blood Bank Fridge, and transfuse compatible blood (or universal O-) to save bleeding-out colonists in seconds!
+- Code Blue (Cardiac Arrest) &amp; Resuscitation: Instead of sudden boring death from severe blood loss, heart attack, or shock, colonists enter a critical Code Blue window where medics can perform emergency CPR anywhere or revive them with a Defibrillator Crash Cart!
+- Battlefield Field Tourniquets: Instantly slash arterial bleeding by 85% in the field so medics can carry wounded allies safely back to the ER.
+- 5 Custom Hospital Stations &amp; 5 Clinical Supplies: IV Drip Stand, Defibrillator Crash Cart, Blood Bank Fridge, MRI Diagnostic Scanner, Sterile Medical Cabinet, plus Typed Blood Packs, Broad-Spectrum Antibiotics, Clinical Morphine, IV Saline Bags, and Orthopedic Cast Kits.
+- Full ER / Clinic Dashboard, Pawn Clinical Chart, RimTalk awareness, and configurable Mod Settings.
+
+100% standalone (Harmony only), zero DLC required, and safe to add to existing saves.</description>
+</ModMetaData>

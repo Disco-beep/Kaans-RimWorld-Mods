@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <IncidentDef ParentName="DiseaseIncident">
+    <defName>CM_Disease_Pneumonia</defName>
+    <label>pneumonia</label>
+    <diseaseIncident>CM_Pneumonia</diseaseIncident>
+    <diseaseVictimFractionRange>0.18~0.42</diseaseVictimFractionRange>
+    <letterLabel>Disease: Pneumonia</letterLabel>
+  </IncidentDef>
+
+  <IncidentDef ParentName="DiseaseIncident">
+    <defName>CM_Disease_Tuberculosis</defName>
+    <label>tuberculosis</label>
+    <diseaseIncident>CM_Tuberculosis</diseaseIncident>
+    <diseaseVictimFractionRange>0.12~0.30</diseaseVictimFractionRange>
+    <letterLabel>Disease: Tuberculosis</letterLabel>
+  </IncidentDef>
+
+  <IncidentDef ParentName="DiseaseIncident">
+    <defName>CM_Disease_Meningitis</defName>
+    <label>bacterial meningitis</label>
+    <diseaseIncident>CM_Meningitis</diseaseIncident>
+    <diseaseVictimFractionRange>0.10~0.25</diseaseVictimFractionRange>
+    <letterLabel>Emergency Disease: Meningitis</letterLabel>
+  </IncidentDef>
+
+  <IncidentDef ParentName="DiseaseIncident">
+    <defName>CM_Disease_DengueFever</defName>
+    <label>dengue fever</label>
+    <diseaseIncident>CM_DengueFever</diseaseIncident>
+    <diseaseVictimFractionRange>0.20~0.50</diseaseVictimFractionRange>
+    <letterLabel>Disease: Dengue Fever</letterLabel>
+  </IncidentDef>
+
+  <IncidentDef ParentName="DiseaseIncident">
+    <defName>CM_Disease_Cholera</defName>
+    <label>cholera</label>
+    <diseaseIncident>CM_Cholera</diseaseIncident>
+    <diseaseVictimFractionRange>0.18~0.45</diseaseVictimFractionRange>
+    <letterLabel>Disease: Cholera</letterLabel>
+  </IncidentDef>
+
+</Defs>

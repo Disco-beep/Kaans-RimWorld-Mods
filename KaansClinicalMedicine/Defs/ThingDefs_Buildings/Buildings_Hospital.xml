@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Research Projects -->
+  <ResearchProjectDef>
+    <defName>CM_Res_ClinicalMedicine</defName>
+    <label>clinical medicine &amp; blood banking</label>
+    <description>Unlocks hospital IV Drip Stands, Defibrillator Crash Carts, Blood Bank Fridges, Sterile Medical Cabinets, Broad-Spectrum Antibiotics, Clinical Morphine, IV Saline Bags, and Orthopedic Casts.</description>
+    <baseCost>850</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>MedicineProduction</li>
+    </prerequisites>
+    <researchViewX>7.20</researchViewX>
+    <researchViewY>3.60</researchViewY>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>CM_Res_AdvancedDiagnostics</defName>
+    <label>MRI diagnostic imaging</label>
+    <description>Unlocks the MRI Diagnostic Scanner to detect silent internal injuries, hypertension, and early diseases while boosting surgical success and clinical tending quality.</description>
+    <baseCost>1400</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>CM_Res_ClinicalMedicine</li>
+      <li>MicroelectronicsBasics</li>
+    </prerequisites>
+    <researchViewX>8.40</researchViewX>
+    <researchViewY>3.60</researchViewY>
+  </ResearchProjectDef>
+
+  <!-- 1. IV Drip Stand (1x1, links to hospital beds) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>CM_IVDripStand</defName>
+    <label>IV drip stand</label>
+    <description>A stainless-steel medical infusion pole delivering continuous saline and electrolytes to adjacent hospital beds. Passively stabilizes blood loss, accelerates immunity (+10%), and speeds recovery from cholera, sepsis, and anemia.</description>
+    <graphicData>
+      <texPath>Things/Building/Clinical/IVDripStand</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.25, 1.25)</drawSize>
+      <shadowData><volume>(0.35, 0.7, 0.35)</volume></shadowData>
+    </graphicData>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsMisc</li></thingCategories>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.25</fillPercent>
+    <rotatable>false</rotatable>
+    <statBases>
+      <MaxHitPoints>90</MaxHitPoints>
+      <WorkToBuild>900</WorkToBuild>
+      <Mass>12</Mass>
+      <Flammability>0.2</Flammability>
+    </statBases>
+    <costList><Steel>40</Steel><MedicineIndustrial>2</MedicineIndustrial></costList>
+    <researchPrerequisites><li>CM_Res_ClinicalMedicine</li></researchPrerequisites>
+    <designationCategory>Misc</designationCategory>
+    <comps>
+      <li Class="CompProperties_Facility">
+        <statOffsets>
+          <MedicalTendQualityOffset>0.06</MedicalTendQualityOffset>
+          <ImmunityGainSpeedFactor>0.10</ImmunityGainSpeedFactor>
+        </statOffsets>
+        <maxSimultaneous>1</maxSimultaneous>
+        <mustBePlacedAdjacent>true</mustBePlacedAdjacent>
+      </li>
+    </comps>
+    <placeWorkers><li>PlaceWorker_ShowFacilitiesConnections</li></placeWorkers>
+  </ThingDef>
+
+  <!-- 2. Defibrillator Crash Cart (1x1, links to hospital beds & revives Code Blue!) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>CM_DefibCrashCart</defName>
+    <label>defibrillator crash cart</label>
+    <description>An emergency hospital crash cart equipped with a biphasic defibrillator and cardiac monitor. Links to nearby beds to boost surgery success (+8%) and enables high-success CLEAR! defibrillation for Code Blue cardiac arrest patients.</description>
+    <graphicData>
+      <texPath>Things/Building/Clinical/DefibCrashCart</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.35, 1.35)</drawSize>
+      <shadowData><volume>(0.55, 0.65, 0.55)</volume></shadowData>
+    </graphicData>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsMisc</li></thingCategories>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>40</pathCost>
+    <fillPercent>0.40</fillPercent>
+    <rotatable>false</rotatable>
+    <statBases>
+      <MaxHitPoints>130</MaxHitPoints>
+      <WorkToBuild>1800</WorkToBuild>
+      <Mass>28</Mass>
+      <Flammability>0.3</Flammability>
+    </statBases>
+    <costList><Steel>75</Steel><ComponentIndustrial>3</ComponentIndustrial><MedicineIndustrial>2</MedicineIndustrial></costList>
+    <researchPrerequisites><li>CM_Res_ClinicalMedicine</li></researchPrerequisites>
+    <designationCategory>Misc</designationCategory>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>65</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Facility">
+        <statOffsets>
+          <MedicalTendQualityOffset>0.05</MedicalTendQualityOffset>
+          <SurgerySuccessChanceFactor>0.08</SurgerySuccessChanceFactor>
+        </statOffsets>
+        <maxSimultaneous>1</maxSimultaneous>
+        <maxDistance>5</maxDistance>
+      </li>
+    </comps>
+    <placeWorkers><li>PlaceWorker_ShowFacilitiesConnections</li></placeWorkers>
+  </ThingDef>
+
+  <!-- 3. Blood Bank Fridge (1x1, chilled storage for Blood Packs & Medicines + Blood Donation Station!) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>CM_BloodBankFridge</defName>
+    <label>blood bank fridge</label>
+    <description>A precision medical refrigerator that preserves typed Whole Blood Packs and clinical medicines indefinitely while powered. Right-click with any healthy colonist to safely donate a typed Blood Pack into the colony blood bank.</description>
+    <thingClass>Building_Storage</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Clinical/BloodBankFridge</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.38, 1.38)</drawSize>
+      <shadowData><volume>(0.65, 0.85, 0.65)</volume></shadowData>
+    </graphicData>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsMisc</li></thingCategories>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>45</pathCost>
+    <fillPercent>0.50</fillPercent>
+    <rotatable>false</rotatable>
+    <surfaceType>Item</surfaceType>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <WorkToBuild>1600</WorkToBuild>
+      <Mass>38</Mass>
+      <Flammability>0.2</Flammability>
+    </statBases>
+    <costList><Steel>85</Steel><ComponentIndustrial>2</ComponentIndustrial></costList>
+    <researchPrerequisites><li>CM_Res_ClinicalMedicine</li></researchPrerequisites>
+    <designationCategory>Misc</designationCategory>
+    <building>
+      <maxItemsInCell>6</maxItemsInCell>
+      <preventDeteriorationOnTop>true</preventDeteriorationOnTop>
+      <ignoreStoredThingsBeauty>true</ignoreStoredThingsBeauty>
+      <fixedStorageSettings>
+        <filter>
+          <categories>
+            <li>Medicine</li>
+          </categories>
+          <thingDefs>
+            <li>CM_BloodPack</li>
+            <li>CM_Antibiotics</li>
+            <li>CM_Morphine</li>
+            <li>CM_SalineIVBag</li>
+            <li>CM_OrthopedicCast</li>
+          </thingDefs>
+        </filter>
+      </fixedStorageSettings>
+      <defaultStorageSettings>
+        <priority>Important</priority>
+        <filter>
+          <thingDefs>
+            <li>CM_BloodPack</li>
+            <li>CM_Antibiotics</li>
+            <li>CM_Morphine</li>
+            <li>CM_SalineIVBag</li>
+            <li>CM_OrthopedicCast</li>
+          </thingDefs>
+        </filter>
+      </defaultStorageSettings>
+    </building>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>75</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="KaansClinicalMedicine.CompProperties_BloodBank" />
+    </comps>
+  </ThingDef>
+
+  <!-- 4. MRI Diagnostic Scanner (2x2, diagnostic imaging!) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>CM_MRIScanner</defName>
+    <label>MRI diagnostic scanner</label>
+    <description>A high-resolution clinical imaging scanner. Colonists can undergo a quick diagnostic scan to detect silent internal hemorrhages, hypertension, or hidden illnesses and gain a 5-day MRI Diagnostic Profile (+15% healing, +10% immunity, boosted surgery precision).</description>
+    <graphicData>
+      <texPath>Things/Building/Clinical/MRIScanner</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.35, 2.35)</drawSize>
+      <shadowData><volume>(1.6, 0.9, 1.6)</volume></shadowData>
+    </graphicData>
+    <size>(2, 2)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.55</fillPercent>
+    <rotatable>false</rotatable>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0, 0, -1)</interactionCellOffset>
+    <statBases>
+      <MaxHitPoints>260</MaxHitPoints>
+      <WorkToBuild>3600</WorkToBuild>
+      <Mass>140</Mass>
+      <Flammability>0.2</Flammability>
+    </statBases>
+    <costList><Steel>160</Steel><Plasteel>35</Plasteel><ComponentIndustrial>5</ComponentIndustrial><ComponentSpacer>1</ComponentSpacer></costList>
+    <researchPrerequisites><li>CM_Res_AdvancedDiagnostics</li></researchPrerequisites>
+    <designationCategory>Misc</designationCategory>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>240</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Facility">
+        <statOffsets>
+          <MedicalTendQualityOffset>0.06</MedicalTendQualityOffset>
+          <SurgerySuccessChanceFactor>0.10</SurgerySuccessChanceFactor>
+        </statOffsets>
+        <maxSimultaneous>1</maxSimultaneous>
+        <maxDistance>7</maxDistance>
+      </li>
+      <li Class="KaansClinicalMedicine.CompProperties_MRIScanner" />
+    </comps>
+    <placeWorkers><li>PlaceWorker_ShowFacilitiesConnections</li></placeWorkers>
+  </ThingDef>
+
+  <!-- 5. Sterile Medical Cabinet (1x1, links to hospital beds) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>CM_MedicalCabinet</defName>
+    <label>sterile medical cabinet</label>
+    <description>A sealed stainless-steel clinical supply cabinet stocked with surgical instruments and sterile dressings. Links to nearby hospital beds to improve tending quality (+6%) and surgical success (+4%).</description>
+    <graphicData>
+      <texPath>Things/Building/Clinical/MedicalCabinet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.30, 1.30)</drawSize>
+      <shadowData><volume>(0.55, 0.8, 0.45)</volume></shadowData>
+    </graphicData>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsMisc</li></thingCategories>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>40</pathCost>
+    <fillPercent>0.45</fillPercent>
+    <rotatable>false</rotatable>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <WorkToBuild>1100</WorkToBuild>
+      <Mass>22</Mass>
+      <Beauty>3</Beauty>
+      <Flammability>0.2</Flammability>
+    </statBases>
+    <costList><Steel>65</Steel><MedicineIndustrial>1</MedicineIndustrial></costList>
+    <researchPrerequisites><li>CM_Res_ClinicalMedicine</li></researchPrerequisites>
+    <designationCategory>Misc</designationCategory>
+    <comps>
+      <li Class="CompProperties_Facility">
+        <statOffsets>
+          <MedicalTendQualityOffset>0.06</MedicalTendQualityOffset>
+          <SurgerySuccessChanceFactor>0.04</SurgerySuccessChanceFactor>
+        </statOffsets>
+        <maxSimultaneous>1</maxSimultaneous>
+        <maxDistance>6</maxDistance>
+      </li>
+    </comps>
+    <placeWorkers><li>PlaceWorker_ShowFacilitiesConnections</li></placeWorkers>
+  </ThingDef>
+
+</Defs>

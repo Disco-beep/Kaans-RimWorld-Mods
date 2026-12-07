@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Add CompClinicalPatient & ITab_Pawn_Clinical to BasePawn -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/ThingDef[@Name="BasePawn"]/comps</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/ThingDef[@Name="BasePawn"]/comps</xpath>
+      <value>
+        <li Class="KaansClinicalMedicine.CompProperties_ClinicalPatient" />
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>/Defs/ThingDef[@Name="BasePawn"]</xpath>
+      <value>
+        <comps>
+          <li Class="KaansClinicalMedicine.CompProperties_ClinicalPatient" />
+        </comps>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/ThingDef[@Name="BasePawn"]/inspectorTabs</xpath>
+    <value>
+      <li>KaansClinicalMedicine.ITab_Pawn_Clinical</li>
+    </value>
+  </Operation>
+
+  <!-- Link IV Drip, Defib Cart, MRI Scanner & Sterile Cabinet to all Beds with CompAffectedByFacilities -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/ThingDef[thingClass="Building_Bed"]/comps/li[@Class="CompProperties_AffectedByFacilities"]/linkableFacilities</xpath>
+    <value>
+      <li>CM_IVDripStand</li>
+      <li>CM_DefibCrashCart</li>
+      <li>CM_MRIScanner</li>
+      <li>CM_MedicalCabinet</li>
+    </value>
+  </Operation>
+
+  <!-- Add clinical surgeries to Human -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/ThingDef[defName="Human"]/recipes</xpath>
+    <value>
+      <li>CM_Surgery_Appendectomy</li>
+      <li>CM_Surgery_InternalHemorrhage</li>
+      <li>CM_Surgery_Lithotripsy</li>
+      <li>CM_Surgery_EpilepsyNeuro</li>
+    </value>
+  </Operation>
+
+  <!-- Add new infectious disease incidents to vanilla BiomeDef disease tables -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/BiomeDef[diseases]/diseases</xpath>
+    <value>
+      <li>
+        <diseaseInc>CM_Disease_Pneumonia</diseaseInc>
+        <commonality>90</commonality>
+      </li>
+      <li>
+        <diseaseInc>CM_Disease_Tuberculosis</diseaseInc>
+        <commonality>55</commonality>
+      </li>
+      <li>
+        <diseaseInc>CM_Disease_Meningitis</diseaseInc>
+        <commonality>40</commonality>
+      </li>
+      <li>
+        <diseaseInc>CM_Disease_Cholera</diseaseInc>
+        <commonality>70</commonality>
+      </li>
+      <li>
+        <diseaseInc>CM_Disease_DengueFever</diseaseInc>
+        <commonality>65</commonality>
+      </li>
+    </value>
+  </Operation>
+</Patch>

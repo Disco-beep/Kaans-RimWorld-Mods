@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Settings -->
+  <CM_SettingsTitle>Kaan's Clinical Medicine</CM_SettingsTitle>
+  <CM_EnableCodeBlue>Enable Code Blue (Cardiac Arrest &amp; Resuscitation)</CM_EnableCodeBlue>
+  <CM_EnableCodeBlueDesc>Gives colonists a critical ~75-second Code Blue resuscitation window instead of sudden death from blood loss, sepsis, shock, or heart failure, letting medics revive them with CPR or a Defibrillator.</CM_EnableCodeBlueDesc>
+  <CM_EnableBloodTypes>Enable ABO / Rh Blood Types &amp; Transfusions</CM_EnableBloodTypes>
+  <CM_EnableBloodTypesDesc>Assigns every humanlike a real Blood Type (O- through AB+) and enforces realistic transfusion compatibility (universal donor O- saves anyone).</CM_EnableBloodTypesDesc>
+  <CM_EnableOrganicDiseases>Enable Organic Clinical Diseases &amp; Combat Trauma</CM_EnableOrganicDiseases>
+  <CM_EnableOrganicDiseasesDesc>Allows colonists to organically develop Concussions, Bone Fractures, Internal Hemorrhages, Anemia, Sepsis, Appendicitis, Kidney Stones, Migraines, and chronic conditions from trauma, infections, and colony life.</CM_EnableOrganicDiseasesDesc>
+  <CM_OrganicRate>Organic Condition Frequency Multiplier: {0}x</CM_OrganicRate>
+  <CM_EnableTourniquet>Enable Battlefield Field Tourniquets</CM_EnableTourniquet>
+  <CM_EnableTourniquetDesc>Allows medics to right-click heavily bleeding pawns to apply an instant emergency tourniquet (-85% bleed rate) before evacuation.</CM_EnableTourniquetDesc>
+  <CM_EnableRimTalk>Enable RimTalk AI Clinical Awareness</CM_EnableRimTalk>
+  <CM_EnableRimTalkDesc>Shares blood types, Code Blue survivals, and active clinical diagnoses with RimTalk so colonists speak naturally about medical emergencies.</CM_EnableRimTalkDesc>
+  <CM_ResetDefaults>Reset to Defaults</CM_ResetDefaults>
+
+  <!-- Tabs & UI -->
+  <CM_TabLabel>Clinical</CM_TabLabel>
+  <CM_DashboardTitle>KAAN'S CLINICAL MEDICINE — ER Triage, Blood Bank &amp; Pathology</CM_DashboardTitle>
+  <CM_SubTab_Triage>ER Triage ({0})</CM_SubTab_Triage>
+  <CM_SubTab_BloodBank>Blood Bank ({0})</CM_SubTab_BloodBank>
+  <CM_SubTab_Pathology>16 Diseases Guide</CM_SubTab_Pathology>
+
+  <CM_Card_CodeBlue>CODE BLUE Alerts</CM_Card_CodeBlue>
+  <CM_Card_ActiveCases>Active Clinical Cases</CM_Card_ActiveCases>
+  <CM_Card_BloodUnits>Blood Packs Stored</CM_Card_BloodUnits>
+  <CM_Card_Revives>Lives Resuscitated</CM_Card_Revives>
+
+  <!-- Float Menus & Messages -->
+  <CM_OrderCPR>Perform emergency CPR on {0}</CM_OrderCPR>
+  <CM_OrderDefib>Defibrillate {0} (Crash Cart CLEAR!)</CM_OrderDefib>
+  <CM_OrderTourniquet>Apply Field Tourniquet to {0}</CM_OrderTourniquet>
+  <CM_OrderDrawBlood>Donate {0} Blood Pack at {1}</CM_OrderDrawBlood>
+  <CM_OrderTransfuse>Transfuse {0} Blood Pack into {1}</CM_OrderTransfuse>
+  <CM_OrderTransfuseWarn>Transfuse INCOMPATIBLE {0} Blood into {1} (Danger!)</CM_OrderTransfuseWarn>
+  <CM_OrderMRIScan>Undergo Diagnostic MRI Scan</CM_OrderMRIScan>
+
+  <CM_Msg_CodeBlue>CODE BLUE! {0} went into Cardiac Arrest — perform CPR or use a Defibrillator immediately!</CM_Msg_CodeBlue>
+  <CM_Msg_Revived>{0} revived {1} from Cardiac Arrest!</CM_Msg_Revived>
+  <CM_Msg_CPRFailed>{0}'s resuscitation attempt on {1} failed — keep trying!</CM_Msg_CPRFailed>
+  <CM_Msg_TourniquetApplied>{0} cinched a Field Tourniquet onto {1} (-85% bleeding)!</CM_Msg_TourniquetApplied>
+  <CM_Msg_BloodDrawn>{0} donated one unit of {1} Whole Blood.</CM_Msg_BloodDrawn>
+  <CM_Msg_Transfused>{0} transfused compatible {1} blood into {2} — blood volume restored!</CM_Msg_Transfused>
+  <CM_Msg_TransfuseMismatch>WARNING: {0} transfused INCOMPATIBLE {1} blood into {2} ({3}) — Acute Hemolytic Reaction!</CM_Msg_TransfuseMismatch>
+  <CM_Msg_MRIComplete>{0} completed an MRI Diagnostic Scan ({1}).</CM_Msg_MRIComplete>
+  <CM_Msg_AppendicitisRupture>EMERGENCY: {0}'s Appendicitis ruptured into Sepsis!</CM_Msg_AppendicitisRupture>
+
+  <CM_AlertCodeBlue>CODE BLUE: Cardiac Arrest</CM_AlertCodeBlue>
+  <CM_AlertCodeBlueDesc>One or more colonists are in Cardiac Arrest (Code Blue) and will die within seconds unless revived!\n\nRight-click them with any awake colonist to perform emergency CPR, or shock them near a Defibrillator Crash Cart.</CM_AlertCodeBlueDesc>
+
+</LanguageData>

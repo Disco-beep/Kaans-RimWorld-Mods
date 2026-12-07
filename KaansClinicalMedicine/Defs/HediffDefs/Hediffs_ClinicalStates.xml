@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- CODE BLUE: Cardiac Arrest (75-second golden resuscitation window!) -->
+  <HediffDef>
+    <defName>CM_CardiacArrest</defName>
+    <label>cardiac arrest (CODE BLUE)</label>
+    <description>The patient's heart has stopped beating! They have roughly 75 seconds before irreversible brain death. Perform immediate field CPR or shock them with a Defibrillator Crash Cart to restore a pulse!</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1.0, 0.18, 0.18)</defaultLabelColor>
+    <isBad>true</isBad>
+    <lethalSeverity>1.0</lethalSeverity>
+    <initialSeverity>0.05</initialSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <!-- ~75 real seconds at 1x speed (4500 ticks = 0.075 days -> 0.95 / 0.075 ~= 12.6 / day) -->
+        <severityPerDay>12.5</severityPerDay>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>no pulse — RESUSCITATE!</label>
+        <lifeThreatening>true</lifeThreatening>
+        <capMods>
+          <li><capacity>Consciousness</capacity><setMax>0.01</setMax></li>
+          <li><capacity>BloodPumping</capacity><setMax>0.01</setMax></li>
+          <li><capacity>Breathing</capacity><setMax>0.05</setMax></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- Post-Resuscitation Recovery -->
+  <HediffDef>
+    <defName>CM_PostResuscitation</defName>
+    <label>post-resuscitation recovery</label>
+    <description>Recently revived from cardiac arrest. Weak, groggy, and temporarily protected from immediate re-arrest while stabilizing in bed.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.95, 0.72, 0.35)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>30000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <painOffset>0.12</painOffset>
+        <capMods>
+          <li><capacity>Consciousness</capacity><offset>-0.18</offset></li>
+          <li><capacity>Moving</capacity><offset>-0.25</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- Field Tourniquet -->
+  <HediffDef>
+    <defName>CM_TourniquetApplied</defName>
+    <label>field tourniquet</label>
+    <description>A tightly cinched emergency tourniquet slashing active bleeding by 85% while the patient is evacuated to the hospital. Automatically loosens once tended in bed.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.98, 0.65, 0.25)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>30000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <totalBleedFactor>0.15</totalBleedFactor>
+        <painOffset>0.08</painOffset>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.12</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- Orthopedic Cast -->
+  <HediffDef>
+    <defName>CM_OrthopedicCastBuff</defName>
+    <label>orthopedic cast</label>
+    <description>A rigid plaster cast and padded splint stabilizing a bone fracture. Cuts fracture pain and accelerates bone healing by 2.5x.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.45, 0.88, 0.96)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>120000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <painFactor>0.55</painFactor>
+        <statOffsets>
+          <InjuryHealingFactor>0.35</InjuryHealingFactor>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- Broad-Spectrum Antibiotics -->
+  <HediffDef>
+    <defName>CM_AntibioticsActive</defName>
+    <label>broad-spectrum antibiotics</label>
+    <description>Clinical antibiotic therapy boosting immunity speed by +28% and actively suppressing bacterial diseases (Pneumonia, Tuberculosis, Meningitis, Sepsis, Cholera, and wound infections).</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.38, 0.82, 0.98)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <ImmunityGainSpeed>0.28</ImmunityGainSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- Clinical Morphine -->
+  <HediffDef>
+    <defName>CM_MorphineActive</defName>
+    <label>clinical morphine</label>
+    <description>Controlled hospital opioid analgesia that dramatically dulls severe trauma, appendicitis, fracture, and kidney stone pain with minimal sedation.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.78, 0.62, 0.98)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>40000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <painFactor>0.25</painFactor>
+        <capMods>
+          <li><capacity>Consciousness</capacity><offset>-0.06</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- IV Saline & Electrolytes -->
+  <HediffDef>
+    <defName>CM_SalineHydrated</defName>
+    <label>IV saline infusion</label>
+    <description>Restores intravascular fluid volume and electrolytes—accelerating blood loss recovery, flushing kidney stones, stabilizing cholera dehydration, and boosting natural healing.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.34, 0.92, 0.88)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>45000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <ImmunityGainSpeed>0.12</ImmunityGainSpeed>
+          <InjuryHealingFactor>0.20</InjuryHealingFactor>
+        </statOffsets>
+        <capMods>
+          <li><capacity>BloodPumping</capacity><offset>0.08</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- MRI Diagnostic Scan Blueprint -->
+  <HediffDef>
+    <defName>CM_DiagnosticScanBuff</defName>
+    <label>MRI diagnostic profile</label>
+    <description>High-resolution diagnostic imaging completed. Hidden conditions are revealed, and doctors treating or operating on this patient enjoy higher precision and faster recovery.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.42, 0.92, 0.65)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>300000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <ImmunityGainSpeed>0.10</ImmunityGainSpeed>
+          <InjuryHealingFactor>0.15</InjuryHealingFactor>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- Acute Hemolytic Reaction (Incompatible Blood Transfusion!) -->
+  <HediffDef>
+    <defName>CM_HemolyticReaction</defName>
+    <label>hemolytic transfusion reaction</label>
+    <description>An incompatible blood type was transfused! The immune system is attacking the donor red blood cells, causing fever, shock, and organ strain.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.96, 0.28, 0.32)</defaultLabelColor>
+    <isBad>true</isBad>
+    <tendable>true</tendable>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-0.55</severityPerDay>
+      </li>
+      <li Class="HediffCompProperties_TendDuration">
+        <baseTendDurationHours>10</baseTendDurationHours>
+        <severityPerDayTended>-0.50</severityPerDayTended>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <painOffset>0.24</painOffset>
+        <vomitMtbDays>1.2</vomitMtbDays>
+        <capMods>
+          <li><capacity>BloodPumping</capacity><offset>-0.28</offset></li>
+          <li><capacity>BloodFiltration</capacity><offset>-0.30</offset></li>
+          <li><capacity>Consciousness</capacity><offset>-0.22</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- Blood Donor Fatigue -->
+  <HediffDef>
+    <defName>CM_BloodDonorFatigue</defName>
+    <label>recent blood donation</label>
+    <description>Mild temporary dizziness after safely donating one unit of whole blood. Clears quickly with rest and food.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.88, 0.56, 0.56)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>36000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.06</offset></li>
+          <li><capacity>Consciousness</capacity><offset>-0.05</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+</Defs>

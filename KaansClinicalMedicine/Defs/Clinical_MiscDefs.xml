@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <MainButtonDef>
+    <defName>CM_ClinicTab</defName>
+    <label>Clinic</label>
+    <description>Open the Kaan's Clinical Medicine ER Dashboard to monitor patient vitals, blood types, blood bank inventory, active diseases, and Code Blue emergencies.</description>
+    <tabWindowClass>KaansClinicalMedicine.MainTabWindow_Clinic</tabWindowClass>
+    <order>87</order>
+    <validWithoutMap>false</validWithoutMap>
+  </MainButtonDef>
+
+  <JobDef>
+    <defName>CM_PerformCPR</defName>
+    <driverClass>KaansClinicalMedicine.JobDriver_PerformCPR</driverClass>
+    <reportString>performing emergency resuscitation on TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <JobDef>
+    <defName>CM_ApplyTourniquet</defName>
+    <driverClass>KaansClinicalMedicine.JobDriver_ApplyTourniquet</driverClass>
+    <reportString>applying field tourniquet to TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <JobDef>
+    <defName>CM_DrawBlood</defName>
+    <driverClass>KaansClinicalMedicine.JobDriver_DrawBlood</driverClass>
+    <reportString>drawing blood pack from TargetA.</reportString>
+  </JobDef>
+
+  <JobDef>
+    <defName>CM_TransfuseBlood</defName>
+    <driverClass>KaansClinicalMedicine.JobDriver_TransfuseBlood</driverClass>
+    <reportString>transfusing blood into TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <JobDef>
+    <defName>CM_MRIScan</defName>
+    <driverClass>KaansClinicalMedicine.JobDriver_MRIScan</driverClass>
+    <reportString>undergoing diagnostic MRI scan.</reportString>
+  </JobDef>
+
+  <ThoughtDef>
+    <defName>CM_SavedMyLife</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>25</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages>
+      <li>
+        <label>revived me from cardiac arrest</label>
+        <baseOpinionOffset>30</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>CM_SurvivedCodeBlue</defName>
+    <durationDays>6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>pulled back from the brink</label>
+        <description>My heart stopped, and our medic brought me back. Every breath feels precious.</description>
+        <baseMoodEffect>10</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>CM_BloodDonorPride</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>donated blood</label>
+        <description>I gave a unit of blood to keep the colony's blood bank stocked. Feels good to help.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
