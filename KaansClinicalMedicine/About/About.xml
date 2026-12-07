@@ -28,14 +28,13 @@
     <li>kaan.martialarts</li>
     <li>kaan.livingskills</li>
   </loadAfter>
-  <description>A complete, grounded clinical medicine, emergency trauma, and pathology expansion for RimWorld 1.6 &amp; 1.7.
+  <description>A deep, grounded ICU, emergency trauma, diagnostic, and pathology simulation for RimWorld 1.6 &amp; 1.7.
 
-- 16 New Realistic Diseases &amp; Clinical Conditions: Pneumonia, Tuberculosis, Bacterial Meningitis, Sepsis, Dengue Fever, Cholera, Chronic Migraine, Epilepsy, Concussion, Clinical Depression, Hypertension, Appendicitis (with Appendectomy surgery!), Kidney Stones, Internal Hemorrhage, Bone Fractures (treatable with Orthopedic Casts!), and Anemia.
-- Real ABO / Rh Blood Types &amp; Transfusions: Every colonist has a persistent Blood Type (O-, O+, A-, A+, B-, B+, AB-, AB+). Draw typed Blood Packs from healthy donors, store them in the Blood Bank Fridge, and transfuse compatible blood (or universal O-) to save bleeding-out colonists in seconds!
-- Code Blue (Cardiac Arrest) &amp; Resuscitation: Instead of sudden boring death from severe blood loss, heart attack, or shock, colonists enter a critical Code Blue window where medics can perform emergency CPR anywhere or revive them with a Defibrillator Crash Cart!
-- Battlefield Field Tourniquets: Instantly slash arterial bleeding by 85% in the field so medics can carry wounded allies safely back to the ER.
-- 5 Custom Hospital Stations &amp; 5 Clinical Supplies: IV Drip Stand, Defibrillator Crash Cart, Blood Bank Fridge, MRI Diagnostic Scanner, Sterile Medical Cabinet, plus Typed Blood Packs, Broad-Spectrum Antibiotics, Clinical Morphine, IV Saline Bags, and Orthopedic Cast Kits.
-- Full ER / Clinic Dashboard, Pawn Clinical Chart, RimTalk awareness, and configurable Mod Settings.
+- 21 Clinical Diseases &amp; ICU Conditions: Pneumonia, Tuberculosis, Bacterial Meningitis, Sepsis, Dengue Fever, Cholera, Severe Migraine, Epilepsy, Concussion, Clinical Burnout, Hypertension, Appendicitis (Appendectomy surgery!), Kidney Stones, Internal Hemorrhage, Bone Fractures (Orthopedic Casts!), Anemia, Pneumothorax (Collapsed Lung + Chest Tube Surgery!), Circulatory Shock, Severe Hypoxia, Tourniquet Ischemia, and Undiagnosed Symptoms.
+- Live Physiological Vitals Engine: Real-time Heart Rate (BPM), Blood Pressure (mmHg), Oxygen Saturation (SpO2 %), and Core Body Temperature (C) on an ICU Monitor. Low BP triggers Circulatory Shock; low SpO2 triggers Hypoxia!
+- Hidden Symptoms &amp; Differential Diagnosis: Subtle internal illnesses begin as Undiagnosed Symptoms until a doctor performs a Clinical Examination or MRI Diagnostic Scan!
+- Contagion &amp; Quarantine: Untreated Tuberculosis, Pneumonia, and Cholera spread in dirty/cramped rooms — Sterile Hospitals and Antibiotics cut spread by over 80%, while antibiotic overuse builds mild Antibiotic Resistance.
+- Real ABO / Rh Blood Types, Code Blue CPR &amp; Defibrillator (with Auto-Doctor Rescue AI!), Battlefield Tourniquets (with 6h ischemia timer), Epinephrine Auto-Injectors, 5 Custom Hospital Stations, 6 Clinical Supplies, RimTalk awareness &amp; full Mod Settings.
 
 100% standalone (Harmony only), zero DLC required, and safe to add to existing saves.</description>
 </ModMetaData>

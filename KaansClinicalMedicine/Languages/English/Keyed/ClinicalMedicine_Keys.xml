@@ -11,7 +11,16 @@
   <CM_EnableOrganicDiseasesDesc>Allows colonists to organically develop Concussions, Bone Fractures, Internal Hemorrhages, Anemia, Sepsis, Appendicitis, Kidney Stones, Migraines, and chronic conditions from trauma, infections, and colony life.</CM_EnableOrganicDiseasesDesc>
   <CM_OrganicRate>Organic Condition Frequency Multiplier: {0}x</CM_OrganicRate>
   <CM_EnableTourniquet>Enable Battlefield Field Tourniquets</CM_EnableTourniquet>
-  <CM_EnableTourniquetDesc>Allows medics to right-click heavily bleeding pawns to apply an instant emergency tourniquet (-85% bleed rate) before evacuation.</CM_EnableTourniquetDesc>
+  <CM_EnableTourniquetDesc>Allows medics to apply an instant emergency tourniquet (-85% bleed rate). Leaving a tourniquet cinched over 6 hours causes Tourniquet Ischemia until tended in bed!</CM_EnableTourniquetDesc>
+  <CM_EnableLiveVitals>Enable Live Vitals Engine (Shock &amp; Hypoxia)</CM_EnableLiveVitals>
+  <CM_EnableLiveVitalsDesc>Simulates real-time Heart Rate (BPM), Blood Pressure (mmHg), Oxygen Saturation (SpO2), and Fever (C). Critically low BP triggers Circulatory Shock; low SpO2 triggers Hypoxia.</CM_EnableLiveVitalsDesc>
+  <CM_EnableContagion>Enable Airborne &amp; Contact Contagion</CM_EnableContagion>
+  <CM_EnableContagionDesc>Untreated Pneumonia, Tuberculosis, and Cholera can spread in cramped or dirty rooms. Sterile hospital tiles and Antibiotics cut transmission by over 80%.</CM_EnableContagionDesc>
+  <CM_ContagionRate>Contagion Spread Multiplier: {0}x</CM_ContagionRate>
+  <CM_EnableDiagnosis>Enable Hidden Symptoms &amp; Clinical Examination</CM_EnableDiagnosis>
+  <CM_EnableDiagnosisDesc>Subtle internal conditions (Appendicitis, TB, Hypertension, Internal Hemorrhage) begin as Undiagnosed Symptoms until examined by a doctor or scanned in an MRI (or naturally revealed at 50% severity).</CM_EnableDiagnosisDesc>
+  <CM_EnableAutoRescue>Enable Auto-Doctor Code Blue &amp; Tourniquet AI</CM_EnableAutoRescue>
+  <CM_EnableAutoRescueDesc>Doctors automatically rush to perform CPR/Defibrillation on Code Blue patients and apply Field Tourniquets to critically bleeding colonists.</CM_EnableAutoRescueDesc>
   <CM_EnableRimTalk>Enable RimTalk AI Clinical Awareness</CM_EnableRimTalk>
   <CM_EnableRimTalkDesc>Shares blood types, Code Blue survivals, and active clinical diagnoses with RimTalk so colonists speak naturally about medical emergencies.</CM_EnableRimTalkDesc>
   <CM_ResetDefaults>Reset to Defaults</CM_ResetDefaults>
@@ -21,7 +30,7 @@
   <CM_DashboardTitle>KAAN'S CLINICAL MEDICINE — ER Triage, Blood Bank &amp; Pathology</CM_DashboardTitle>
   <CM_SubTab_Triage>ER Triage ({0})</CM_SubTab_Triage>
   <CM_SubTab_BloodBank>Blood Bank ({0})</CM_SubTab_BloodBank>
-  <CM_SubTab_Pathology>16 Diseases Guide</CM_SubTab_Pathology>
+  <CM_SubTab_Pathology>21 Conditions Guide</CM_SubTab_Pathology>
 
   <CM_Card_CodeBlue>CODE BLUE Alerts</CM_Card_CodeBlue>
   <CM_Card_ActiveCases>Active Clinical Cases</CM_Card_ActiveCases>
@@ -36,6 +45,11 @@
   <CM_OrderTransfuse>Transfuse {0} Blood Pack into {1}</CM_OrderTransfuse>
   <CM_OrderTransfuseWarn>Transfuse INCOMPATIBLE {0} Blood into {1} (Danger!)</CM_OrderTransfuseWarn>
   <CM_OrderMRIScan>Undergo Diagnostic MRI Scan</CM_OrderMRIScan>
+  <CM_OrderExamine>Perform Clinical Examination on {0}</CM_OrderExamine>
+  <CM_Msg_Diagnosed>{0} examined {1} and confirmed diagnosis: {2}!</CM_Msg_Diagnosed>
+  <CM_Msg_ExamInconclusive>{0}'s bedside exam of {1} was inconclusive — try a higher-skill doctor or MRI Scanner!</CM_Msg_ExamInconclusive>
+  <CM_Msg_Contagion>OUTBREAK SPREAD: {0} caught {1} from {2} — isolate contagious patients in a sterile room with Antibiotics!</CM_Msg_Contagion>
+  <CM_Msg_TourniquetWarning>WARNING: {0}'s Field Tourniquet has been on too long and is causing tissue ischemia!</CM_Msg_TourniquetWarning>
 
   <CM_Msg_CodeBlue>CODE BLUE! {0} went into Cardiac Arrest — perform CPR or use a Defibrillator immediately!</CM_Msg_CodeBlue>
   <CM_Msg_Revived>{0} revived {1} from Cardiac Arrest!</CM_Msg_Revived>

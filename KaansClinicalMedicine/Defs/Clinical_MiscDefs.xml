@@ -43,6 +43,40 @@
     <reportString>undergoing diagnostic MRI scan.</reportString>
   </JobDef>
 
+  <JobDef>
+    <defName>CM_ClinicalExamine</defName>
+    <driverClass>KaansClinicalMedicine.JobDriver_ClinicalExamine</driverClass>
+    <reportString>performing clinical examination on TargetA.</reportString>
+  </JobDef>
+
+  <WorkGiverDef>
+    <defName>CM_WorkGiver_CodeBlueRescue</defName>
+    <label>resuscitate Code Blue patient</label>
+    <giverClass>KaansClinicalMedicine.WorkGiver_CodeBlueRescue</giverClass>
+    <workType>Doctor</workType>
+    <emergency>true</emergency>
+    <verb>resuscitate</verb>
+    <gerund>resuscitating</gerund>
+    <priorityInType>140</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>CM_WorkGiver_AutoTourniquet</defName>
+    <label>apply emergency field tourniquet</label>
+    <giverClass>KaansClinicalMedicine.WorkGiver_AutoTourniquet</giverClass>
+    <workType>Doctor</workType>
+    <emergency>true</emergency>
+    <verb>apply tourniquet to</verb>
+    <gerund>applying tourniquet to</gerund>
+    <priorityInType>125</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
   <ThoughtDef>
     <defName>CM_SavedMyLife</defName>
     <thoughtClass>Thought_MemorySocial</thoughtClass>

@@ -701,4 +701,159 @@
     </stages>
   </HediffDef>
 
+  <!-- ==================== D. CRITICAL ICU & COMPLICATION CONDITIONS (5) ==================== -->
+
+  <!-- 17. Pneumothorax (Collapsed Lung from penetrating chest trauma!) -->
+  <HediffDef ParentName="DiseaseBase">
+    <defName>CM_Pneumothorax</defName>
+    <label>pneumothorax (collapsed lung)</label>
+    <description>Air trapped inside the chest cavity compressing a lung after penetrating torso trauma. Rapidly plunges blood oxygen (SpO2) and breathing until relieved by emergency Chest Tube Decompression surgery!</description>
+    <makesSickThought>true</makesSickThought>
+    <lethalSeverity>1</lethalSeverity>
+    <tendable>true</tendable>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>0.65</severityPerDay>
+      </li>
+      <li Class="HediffCompProperties_TendDuration">
+        <baseTendDurationHours>6</baseTendDurationHours>
+        <severityPerDayTended>-0.55</severityPerDayTended>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>partial collapse</label>
+        <painOffset>0.22</painOffset>
+        <capMods>
+          <li><capacity>Breathing</capacity><offset>-0.32</offset></li>
+          <li><capacity>Moving</capacity><offset>-0.18</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.50</minSeverity>
+        <label>tension pneumothorax</label>
+        <lifeThreatening>true</lifeThreatening>
+        <painOffset>0.38</painOffset>
+        <capMods>
+          <li><capacity>Breathing</capacity><offset>-0.62</offset></li>
+          <li><capacity>BloodPumping</capacity><offset>-0.24</offset></li>
+          <li><capacity>Consciousness</capacity><offset>-0.30</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 18. Hypovolemic / Circulatory Shock -->
+  <HediffDef>
+    <defName>CM_HypovolemicShock</defName>
+    <label>circulatory shock</label>
+    <description>Critically low arterial blood pressure (systolic below 75 mmHg) starving vital organs of perfusion. Stabilize immediately with Blood Transfusion, IV Saline Bag, IV Drip Stand, or an Epinephrine shot!</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1.0, 0.36, 0.28)</defaultLabelColor>
+    <isBad>true</isBad>
+    <lethalSeverity>1</lethalSeverity>
+    <stages>
+      <li>
+        <label>compensated shock</label>
+        <capMods>
+          <li><capacity>BloodPumping</capacity><offset>-0.18</offset></li>
+          <li><capacity>Consciousness</capacity><offset>-0.16</offset></li>
+          <li><capacity>Moving</capacity><offset>-0.25</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.55</minSeverity>
+        <label>decompensated shock</label>
+        <lifeThreatening>true</lifeThreatening>
+        <capMods>
+          <li><capacity>BloodPumping</capacity><offset>-0.42</offset></li>
+          <li><capacity>Consciousness</capacity><offset>-0.40</offset></li>
+          <li><capacity>Moving</capacity><offset>-0.55</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 19. Severe Hypoxia (Low Blood Oxygen SpO2 < 82%) -->
+  <HediffDef>
+    <defName>CM_Hypoxia</defName>
+    <label>hypoxia (oxygen starvation)</label>
+    <description>Dangerously low blood oxygen saturation (SpO2 below 82%) caused by lung collapse, severe pneumonia, or opioid respiratory depression. Treat the underlying airway issue or apply Epinephrine / IV support immediately!</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.55, 0.65, 1.0)</defaultLabelColor>
+    <isBad>true</isBad>
+    <lethalSeverity>1</lethalSeverity>
+    <stages>
+      <li>
+        <label>cyanotic</label>
+        <capMods>
+          <li><capacity>Consciousness</capacity><offset>-0.22</offset></li>
+          <li><capacity>Moving</capacity><offset>-0.20</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.55</minSeverity>
+        <label>cerebral hypoxia</label>
+        <lifeThreatening>true</lifeThreatening>
+        <capMods>
+          <li><capacity>Consciousness</capacity><offset>-0.52</offset></li>
+          <li><capacity>Moving</capacity><offset>-0.48</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 20. Tourniquet Ischemia (Left on too long!) -->
+  <HediffDef>
+    <defName>CM_TourniquetIschemia</defName>
+    <label>tourniquet ischemia</label>
+    <description>Prolonged blood-flow cutoff from a Field Tourniquet left cinched for over 6 hours. Evacuate the patient to a bed and tend their wounds so the tourniquet can be safely released!</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.96, 0.50, 0.24)</defaultLabelColor>
+    <isBad>true</isBad>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-0.50</severityPerDay>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>numbness</label>
+        <painOffset>0.14</painOffset>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.14</offset></li>
+          <li><capacity>Manipulation</capacity><offset>-0.14</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.55</minSeverity>
+        <label>ischemic damage</label>
+        <painOffset>0.30</painOffset>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.32</offset></li>
+          <li><capacity>Manipulation</capacity><offset>-0.32</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 21. Undiagnosed Clinical Symptoms (Differential Diagnosis Puzzle!) -->
+  <HediffDef>
+    <defName>CM_UndiagnosedSymptoms</defName>
+    <label>undiagnosed clinical symptoms</label>
+    <description>Abnormal vital signs (fever, tachycardia, or internal pain) pointing to an unidentified underlying condition. Have a doctor perform a Clinical Examination or run an MRI Diagnostic Scan to reveal the true diagnosis early!</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.98, 0.86, 0.42)</defaultLabelColor>
+    <isBad>true</isBad>
+    <stages>
+      <li>
+        <label>diagnosis pending</label>
+        <painOffset>0.08</painOffset>
+        <capMods>
+          <li><capacity>Consciousness</capacity><offset>-0.04</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
 </Defs>

@@ -49,6 +49,8 @@ namespace KaansClinicalMedicine
                 float med = pawn.skills?.GetSkill(SkillDefOf.Medicine)?.Level ?? 3f;
                 float chance = hasDefib ? Mathf.Clamp(0.68f + med * 0.018f, 0.65f, 0.97f)
                                         : Mathf.Clamp(0.32f + med * 0.028f, 0.30f, 0.82f);
+                if (pat.health.hediffSet.HasHediff(ClinicalDefOf.CM_EpinephrineActive))
+                    chance = Mathf.Min(0.99f, chance + 0.25f);
 
                 if (hasDefib && pat.Map != null)
                 {
@@ -114,6 +116,7 @@ namespace KaansClinicalMedicine
                 if (!pat.health.hediffSet.HasHediff(ClinicalDefOf.CM_TourniquetApplied))
                 {
                     pat.health.AddHediff(HediffMaker.MakeHediff(ClinicalDefOf.CM_TourniquetApplied, pat));
+                    pat.GetComp<CompClinicalPatient>()?.MarkTourniquetApplied();
                     pawn.skills?.Learn(SkillDefOf.Medicine, 65f);
                     if (pat.Map != null)
                         MoteMaker.ThrowText(pat.DrawPos, pat.Map, "TOURNIQUET APPLIED!", new Color(1f, 0.72f, 0.28f), 3.5f);
@@ -254,9 +257,11 @@ namespace KaansClinicalMedicine
 
                 CompClinicalPatient cp = pawn.GetComp<CompClinicalPatient>();
                 cp?.RegisterScan();
+                string diagnosed = cp != null && cp.HasUndiagnosedCondition ? cp.RevealDiagnosis() : null;
 
                 string summary = "Clean vitals";
                 var found = new List<string>();
+                if (!string.IsNullOrEmpty(diagnosed)) found.Add($"NEW DIAGNOSIS: {diagnosed}");
                 foreach (Hediff hd in pawn.health.hediffSet.hediffs)
                 {
                     if (hd.def.defName.StartsWith("CM_") && hd.def.isBad)
@@ -266,6 +271,103 @@ namespace KaansClinicalMedicine
                 Messages.Message("CM_Msg_MRIComplete".Translate(pawn.LabelShortCap, summary), pawn, MessageTypeDefOf.PositiveEvent, historical: false);
             });
             yield return scan;
+        }
+    }
+
+    public class JobDriver_ClinicalExamine : JobDriver
+    {
+        private Pawn Patient => TargetThingA as Pawn;
+
+        public override bool TryMakePreToilReservations(bool errorOnFailed)
+        {
+            return pawn.Reserve(job.targetA, job, 1, -1, null, errorOnFailed);
+        }
+
+        protected override IEnumerable<Toil> MakeNewToils()
+        {
+            this.FailOnDespawnedNullOrForbidden(TargetIndex.A);
+            yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
+
+            Toil exam = ToilMaker.MakeToil("ClinicalExamine");
+            exam.defaultCompleteMode = ToilCompleteMode.Delay;
+            exam.defaultDuration = 170;
+            exam.WithProgressBarToilDelay(TargetIndex.A);
+            exam.AddFinishAction(() =>
+            {
+                Pawn pat = Patient;
+                CompClinicalPatient cp = pat?.GetComp<CompClinicalPatient>();
+                if (pat == null || pat.Dead || cp == null || !cp.HasUndiagnosedCondition) return;
+
+                float med = pawn.skills?.GetSkill(SkillDefOf.Medicine)?.Level ?? 3f;
+                float chance = Mathf.Clamp(0.42f + med * 0.045f, 0.42f, 0.98f);
+                pawn.skills?.Learn(SkillDefOf.Medicine, 120f);
+
+                if (Rand.Value <= chance)
+                {
+                    string diag = cp.RevealDiagnosis();
+                    if (!string.IsNullOrEmpty(diag))
+                    {
+                        if (pat.Map != null)
+                            MoteMaker.ThrowText(pat.DrawPos, pat.Map, $"DIAGNOSED: {diag}!", new Color(0.42f, 0.92f, 0.98f), 4.2f);
+                        Messages.Message("CM_Msg_Diagnosed".Translate(pawn.LabelShortCap, pat.LabelShortCap, diag), pat, MessageTypeDefOf.PositiveEvent);
+                    }
+                }
+                else
+                {
+                    Messages.Message("CM_Msg_ExamInconclusive".Translate(pawn.LabelShortCap, pat.LabelShortCap), pat, MessageTypeDefOf.NeutralEvent, historical: false);
+                }
+            });
+            yield return exam;
+        }
+    }
+
+    public class WorkGiver_CodeBlueRescue : WorkGiver_Scanner
+    {
+        public override ThingRequest PotentialWorkThingRequest => ThingRequest.ForGroup(ThingRequestGroup.Pawn);
+        public override PathEndMode PathEndMode => PathEndMode.Touch;
+
+        public override bool ShouldSkip(Pawn pawn, bool forced = false)
+        {
+            return !(ClinicalMedicineMod.Settings?.enableAutoDoctorRescue ?? true);
+        }
+
+        public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false)
+        {
+            if (!(t is Pawn pat) || pat == pawn || pat.Dead || !pat.IsColonistPlayerControlled) return false;
+            CompClinicalPatient cp = pat.GetComp<CompClinicalPatient>();
+            if (cp == null || !cp.IsInCodeBlue) return false;
+            return pawn.CanReserveAndReach(pat, PathEndMode.Touch, Danger.Deadly, 1, -1, null, forced);
+        }
+
+        public override Job JobOnThing(Pawn pawn, Thing t, bool forced = false)
+        {
+            return JobMaker.MakeJob(ClinicalDefOf.CM_PerformCPR, t);
+        }
+    }
+
+    public class WorkGiver_AutoTourniquet : WorkGiver_Scanner
+    {
+        public override ThingRequest PotentialWorkThingRequest => ThingRequest.ForGroup(ThingRequestGroup.Pawn);
+        public override PathEndMode PathEndMode => PathEndMode.Touch;
+
+        public override bool ShouldSkip(Pawn pawn, bool forced = false)
+        {
+            return !(ClinicalMedicineMod.Settings?.enableAutoDoctorRescue ?? true)
+                || !(ClinicalMedicineMod.Settings?.enableTourniquet ?? true);
+        }
+
+        public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false)
+        {
+            if (!(t is Pawn pat) || pat == pawn || pat.Dead || !pat.Downed || !pat.IsColonistPlayerControlled) return false;
+            if (pat.InBed()) return false;
+            HediffSet hs = pat.health?.hediffSet;
+            if (hs == null || hs.BleedRateTotal < 0.75f || hs.HasHediff(ClinicalDefOf.CM_TourniquetApplied)) return false;
+            return pawn.CanReserveAndReach(pat, PathEndMode.Touch, Danger.Deadly, 1, -1, null, forced);
+        }
+
+        public override Job JobOnThing(Pawn pawn, Thing t, bool forced = false)
+        {
+            return JobMaker.MakeJob(ClinicalDefOf.CM_ApplyTourniquet, t);
         }
     }
 

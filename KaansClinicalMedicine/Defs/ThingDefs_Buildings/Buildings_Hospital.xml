@@ -156,6 +156,7 @@
             <li>CM_BloodPack</li>
             <li>CM_Antibiotics</li>
             <li>CM_Morphine</li>
+            <li>CM_Epinephrine</li>
             <li>CM_SalineIVBag</li>
             <li>CM_OrthopedicCast</li>
           </thingDefs>
@@ -168,6 +169,7 @@
             <li>CM_BloodPack</li>
             <li>CM_Antibiotics</li>
             <li>CM_Morphine</li>
+            <li>CM_Epinephrine</li>
             <li>CM_SalineIVBag</li>
             <li>CM_OrthopedicCast</li>
           </thingDefs>

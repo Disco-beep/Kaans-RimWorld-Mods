@@ -23,6 +23,11 @@ namespace KaansClinicalMedicine
         public static HediffDef CM_InternalHemorrhage;
         public static HediffDef CM_BoneFracture;
         public static HediffDef CM_Anemia;
+        public static HediffDef CM_Pneumothorax;
+        public static HediffDef CM_HypovolemicShock;
+        public static HediffDef CM_Hypoxia;
+        public static HediffDef CM_TourniquetIschemia;
+        public static HediffDef CM_UndiagnosedSymptoms;
 
         // Clinical Emergency & Treatment Hediffs
         public static HediffDef CM_CardiacArrest;
@@ -31,6 +36,7 @@ namespace KaansClinicalMedicine
         public static HediffDef CM_OrthopedicCastBuff;
         public static HediffDef CM_AntibioticsActive;
         public static HediffDef CM_MorphineActive;
+        public static HediffDef CM_EpinephrineActive;
         public static HediffDef CM_SalineHydrated;
         public static HediffDef CM_DiagnosticScanBuff;
         public static HediffDef CM_HemolyticReaction;
@@ -50,6 +56,7 @@ namespace KaansClinicalMedicine
         public static JobDef CM_DrawBlood;
         public static JobDef CM_TransfuseBlood;
         public static JobDef CM_MRIScan;
+        public static JobDef CM_ClinicalExamine;
 
         public static ThoughtDef CM_SavedMyLife;
         public static ThoughtDef CM_SurvivedCodeBlue;

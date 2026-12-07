@@ -61,7 +61,10 @@ namespace KaansClinicalMedicine
                     exactCulprit.def == ClinicalDefOf.CM_InternalHemorrhage ||
                     exactCulprit.def == ClinicalDefOf.CM_Pneumonia ||
                     exactCulprit.def == ClinicalDefOf.CM_Cholera ||
-                    exactCulprit.def == ClinicalDefOf.CM_Meningitis)
+                    exactCulprit.def == ClinicalDefOf.CM_Meningitis ||
+                    exactCulprit.def == ClinicalDefOf.CM_Pneumothorax ||
+                    exactCulprit.def == ClinicalDefOf.CM_HypovolemicShock ||
+                    exactCulprit.def == ClinicalDefOf.CM_Hypoxia)
                 {
                     resuscitable = true;
                 }
@@ -131,15 +134,33 @@ namespace KaansClinicalMedicine
                     __instance.health.AddHediff(f);
                 }
             }
-            // 3. Heavy torso ballistic/explosion/crush hit -> Internal Hemorrhage
-            else if (totalDamageDealt >= 18f &&
-                     (partDef == "Torso" || partDef == "Ribcage" || partDef == "Stomach" || partDef == "Liver"))
+            // 3. Penetrating chest/lung trauma -> Pneumothorax (Collapsed Lung!)
+            else if ((dinfo.Def == DamageDefOf.Bullet || dinfo.Def == DamageDefOf.Stab || dinfo.Def == DamageDefOf.Cut) &&
+                     totalDamageDealt >= 14f &&
+                     (partDef == "Lung" || partDef == "Ribcage" || partDef == "Torso"))
             {
-                if (!hs.HasHediff(ClinicalDefOf.CM_InternalHemorrhage) && Rand.Value < 0.14f * mult)
+                if (!hs.HasHediff(ClinicalDefOf.CM_Pneumothorax) && Rand.Value < 0.14f * mult)
                 {
-                    Hediff ih = HediffMaker.MakeHediff(ClinicalDefOf.CM_InternalHemorrhage, __instance);
-                    ih.Severity = 0.22f;
-                    __instance.health.AddHediff(ih);
+                    Hediff pn = HediffMaker.MakeHediff(ClinicalDefOf.CM_Pneumothorax, __instance);
+                    pn.Severity = 0.25f;
+                    __instance.health.AddHediff(pn);
+                }
+            }
+            // 4. Heavy torso trauma -> Internal Hemorrhage (may start undiagnosed!)
+            if (totalDamageDealt >= 18f &&
+                (partDef == "Torso" || partDef == "Ribcage" || partDef == "Stomach" || partDef == "Liver"))
+            {
+                if (!hs.HasHediff(ClinicalDefOf.CM_InternalHemorrhage) && Rand.Value < 0.13f * mult)
+                {
+                    CompClinicalPatient cp = __instance.GetComp<CompClinicalPatient>();
+                    if (cp != null && __instance.IsColonistPlayerControlled && !cp.HasUndiagnosedCondition)
+                        cp.SeedUndiagnosedDisease(ClinicalDefOf.CM_InternalHemorrhage, 0.22f);
+                    else
+                    {
+                        Hediff ih = HediffMaker.MakeHediff(ClinicalDefOf.CM_InternalHemorrhage, __instance);
+                        ih.Severity = 0.22f;
+                        __instance.health.AddHediff(ih);
+                    }
                 }
             }
         }

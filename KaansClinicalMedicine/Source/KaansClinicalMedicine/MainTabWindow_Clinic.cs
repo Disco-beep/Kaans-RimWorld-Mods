@@ -31,7 +31,12 @@ namespace KaansClinicalMedicine
             ("Kidney Stones", "Renal / Severe Pain", "Non-lethal; IV Saline & Morphine ease passage, or Lithotripsy surgery"),
             ("Internal Hemorrhage", "Combat Torso Trauma", "Heavy torso hits; stop via Trauma Surgery or expert tending"),
             ("Bone Fracture", "Combat Limb Trauma", "Apply Orthopedic Cast Kit for 2.5x faster healing & -45% pain"),
-            ("Anemia", "Hematology / Post-Bleed", "Cured instantly by compatible Blood Transfusion or IV Saline")
+            ("Anemia", "Hematology / Post-Bleed", "Cured instantly by compatible Blood Transfusion or IV Saline"),
+            ("Pneumothorax", "CRITICAL Lung Collapse", "Penetrating chest trauma — insert Chest Tube Surgery immediately!"),
+            ("Circulatory Shock", "ICU Vital Failure (BP<75)", "Blood Transfusion, IV Saline Bag, IV Drip, or Epinephrine shot!"),
+            ("Severe Hypoxia", "ICU Vital Failure (SpO2<82%)", "Treat lung collapse/pneumonia or inject Epinephrine for airway relief"),
+            ("Tourniquet Ischemia", "Field Complication (>6h)", "Evacuate wounded to a bed and tend so tourniquet auto-releases"),
+            ("Undiagnosed Symptoms", "Differential Diagnosis", "Right-click with Doctor (Clinical Exam) or use MRI Scanner to identify")
         };
 
         public override void DoWindowContents(Rect inRect)
@@ -127,30 +132,39 @@ namespace KaansClinicalMedicine
                 Widgets.DrawHighlightIfMouseover(row);
 
                 Widgets.ThingIcon(new Rect(row.x + 6f, row.y + 4f, 28f, 28f), p);
-                Widgets.Label(new Rect(row.x + 38f, row.y + 8f, 128f, 22f), p.LabelShortCap);
+                Widgets.Label(new Rect(row.x + 38f, row.y + 8f, 118f, 22f), p.LabelShortCap);
 
                 // Blood Type
                 Color btCol = BloodTypeUtility.GetColor(cp.BloodType);
                 GUI.color = btCol;
-                Widgets.Label(new Rect(row.x + 170f, row.y + 8f, 52f, 22f), BloodTypeUtility.GetLabel(cp.BloodType));
+                Widgets.Label(new Rect(row.x + 158f, row.y + 8f, 44f, 22f), BloodTypeUtility.GetLabel(cp.BloodType));
+                GUI.color = Color.white;
+
+                // Compact Live ICU Vitals readout
+                cp.RecalculateVitals();
+                Text.Font = GameFont.Tiny;
+                string vitStr = codeBlue ? "0 bpm | 0/0 | SpO2 LOW" : $"{cp.HeartRateBpm:F0}bpm | {cp.SystolicBp:F0}/{cp.DiastolicBp:F0} | {cp.OxygenSpO2:F0}% | {cp.CoreTempC:F1}°C";
+                GUI.color = codeBlue || cp.SystolicBp < 78f || cp.OxygenSpO2 < 85f ? new Color(1f, 0.36f, 0.36f) : new Color(0.74f, 0.88f, 0.94f);
+                Widgets.Label(new Rect(row.x + 206f, row.y + 10f, 226f, 20f), vitStr);
                 GUI.color = Color.white;
 
                 // Clinical Conditions Summary
                 var names = new List<string>();
                 if (codeBlue) names.Add("CODE BLUE!");
-                if (bleed >= 0.10f) names.Add($"Bleeding {bleed:P0}/d");
+                if (cp.IsContagious) names.Add("[CONTAGIOUS]");
+                if (cp.HasUndiagnosedCondition) names.Add("[EXAM NEEDED]");
+                if (bleed >= 0.10f) names.Add($"Bleed {bleed:P0}/d");
                 if (p.health?.hediffSet != null)
                 {
                     foreach (Hediff h in p.health.hediffSet.hediffs)
                     {
-                        if (h.def.defName.StartsWith("CM_") && h.def.isBad && h.def != ClinicalDefOf.CM_CardiacArrest)
+                        if (h.def.defName.StartsWith("CM_") && h.def.isBad && h.def != ClinicalDefOf.CM_CardiacArrest && h.def != ClinicalDefOf.CM_UndiagnosedSymptoms)
                             names.Add($"{h.LabelCap} ({h.Severity:P0})");
                     }
                 }
                 string summary = names.Count > 0 ? string.Join(" • ", names) : "Healthy & Stable";
                 GUI.color = codeBlue ? new Color(1f, 0.35f, 0.35f) : (names.Count > 0 ? new Color(0.98f, 0.78f, 0.42f) : new Color(0.55f, 0.88f, 0.65f));
-                Text.Font = GameFont.Tiny;
-                Widgets.Label(new Rect(row.x + 226f, row.y + 10f, row.width - 320f, 20f), summary);
+                Widgets.Label(new Rect(row.x + 436f, row.y + 10f, row.width - 530f, 20f), summary);
                 GUI.color = Color.white;
                 Text.Font = GameFont.Small;
 

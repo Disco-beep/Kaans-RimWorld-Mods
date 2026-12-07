@@ -173,7 +173,63 @@
     </comps>
   </ThingDef>
 
+  <!-- 6. Epinephrine Auto-Injector -->
+  <ThingDef ParentName="DrugPillBase">
+    <defName>CM_Epinephrine</defName>
+    <label>epinephrine auto-injector</label>
+    <description>Emergency ER adrenaline shot. Instantly counters Circulatory Shock, reverses Morphine respiratory depression, spikes blood pressure and airway dilation, and adds +25% revival chance during Code Blue resuscitation!</description>
+    <graphicData>
+      <texPath>Things/Item/Clinical/Morphine</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(255, 225, 110)</color>
+    </graphicData>
+    <statBases>
+      <WorkToMake>380</WorkToMake>
+      <MarketValue>32</MarketValue>
+      <Mass>0.04</Mass>
+    </statBases>
+    <techLevel>Industrial</techLevel>
+    <ingestible>
+      <drugCategory>Medical</drugCategory>
+      <outcomeDoers>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>CM_EpinephrineActive</hediffDef>
+          <severity>1.0</severity>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <recipeMaker>
+      <researchPrerequisite>CM_Res_ClinicalMedicine</researchPrerequisite>
+      <recipeUsers><li>DrugLab</li></recipeUsers>
+      <skillRequirements><Intellectual>5</Intellectual></skillRequirements>
+    </recipeMaker>
+    <costList><Neutroamine>2</Neutroamine><MedicineIndustrial>1</MedicineIndustrial></costList>
+    <comps>
+      <li Class="CompProperties_Drug">
+        <listOrder>1108</listOrder>
+      </li>
+    </comps>
+  </ThingDef>
+
   <!-- ==================== CLINICAL SURGERY RECIPES ==================== -->
+
+  <RecipeDef ParentName="SurgeryFlesh">
+    <defName>CM_Surgery_ChestTube</defName>
+    <label>insert chest tube (decompress lung)</label>
+    <description>Emergency thoracic decompression procedure to evacuate trapped chest air and reinflate a collapsed lung (Pneumothorax).</description>
+    <workerClass>KaansClinicalMedicine.Recipe_CureClinicalCondition</workerClass>
+    <jobString>Performing chest tube decompression.</jobString>
+    <workAmount>2000</workAmount>
+    <removesHediff>CM_Pneumothorax</removesHediff>
+    <skillRequirements><Medicine>6</Medicine></skillRequirements>
+    <ingredients>
+      <li>
+        <filter><categories><li>Medicine</li></categories></filter>
+        <count>2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter><categories><li>Medicine</li></categories></fixedIngredientFilter>
+  </RecipeDef>
 
   <RecipeDef ParentName="SurgeryFlesh">
     <defName>CM_Surgery_Appendectomy</defName>

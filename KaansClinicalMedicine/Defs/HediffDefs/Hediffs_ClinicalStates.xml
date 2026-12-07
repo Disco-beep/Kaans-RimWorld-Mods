@@ -233,6 +233,31 @@
     </stages>
   </HediffDef>
 
+  <!-- Epinephrine Emergency Boost -->
+  <HediffDef>
+    <defName>CM_EpinephrineActive</defName>
+    <label>epinephrine surge</label>
+    <description>Emergency clinical adrenaline rapidly restoring arterial blood pressure, reversing circulatory shock and opioid respiratory suppression, and boosting Code Blue resuscitation odds by +25%.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1.0, 0.84, 0.30)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>12000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li><capacity>BloodPumping</capacity><offset>0.25</offset></li>
+          <li><capacity>Breathing</capacity><offset>0.18</offset></li>
+          <li><capacity>Consciousness</capacity><offset>0.12</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
   <!-- Blood Donor Fatigue -->
   <HediffDef>
     <defName>CM_BloodDonorFatigue</defName>
