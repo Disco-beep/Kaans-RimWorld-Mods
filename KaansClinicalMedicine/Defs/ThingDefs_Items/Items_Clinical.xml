@@ -303,4 +303,40 @@
     <fixedIngredientFilter><thingDefs><li>MedicineIndustrial</li><li>MedicineUltratech</li></thingDefs></fixedIngredientFilter>
   </RecipeDef>
 
+  <RecipeDef ParentName="SurgeryFlesh">
+    <defName>CM_Surgery_OrthopedicRepair</defName>
+    <label>orthopedic ligament repair</label>
+    <description>Reconstructive orthopedic surgery to suture a Torn ACL or Rotator Cuff Tear cleanly.</description>
+    <workerClass>KaansClinicalMedicine.Recipe_CureClinicalCondition</workerClass>
+    <jobString>Performing orthopedic ligament repair.</jobString>
+    <workAmount>2200</workAmount>
+    <removesHediff>CM_TornACL</removesHediff>
+    <skillRequirements><Medicine>7</Medicine></skillRequirements>
+    <ingredients>
+      <li>
+        <filter><categories><li>Medicine</li></categories></filter>
+        <count>2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter><categories><li>Medicine</li></categories></fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="SurgeryFlesh">
+    <defName>CM_Surgery_SpinalDecompression</defName>
+    <label>spinal disc decompression</label>
+    <description>Microsurgical spinal decompression to permanently relieve a Herniated Spinal Disc.</description>
+    <workerClass>KaansClinicalMedicine.Recipe_CureClinicalCondition</workerClass>
+    <jobString>Performing spinal decompression.</jobString>
+    <workAmount>2800</workAmount>
+    <removesHediff>CM_HerniatedDisc</removesHediff>
+    <skillRequirements><Medicine>8</Medicine></skillRequirements>
+    <ingredients>
+      <li>
+        <filter><categories><li>Medicine</li></categories></filter>
+        <count>2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter><categories><li>Medicine</li></categories></fixedIngredientFilter>
+  </RecipeDef>
+
 </Defs>

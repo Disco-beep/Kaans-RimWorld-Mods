@@ -856,4 +856,292 @@
     </stages>
   </HediffDef>
 
+  <!-- ==================== E. SPORTS, LABOR & COMBAT INJURIES (5) ==================== -->
+
+  <!-- 22. Torn Ligament (ACL Tear) -->
+  <HediffDef ParentName="DiseaseBase">
+    <defName>CM_TornACL</defName>
+    <label>torn ligament (ACL)</label>
+    <description>A painful ligament tear in the knee or ankle from combat, heavy lifting, or explosive sprinting. Severely reduces mobility until healed with an Orthopedic Cast or Orthopedic Repair surgery.</description>
+    <tendable>true</tendable>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>-0.11</severityPerDay></li>
+      <li Class="HediffCompProperties_TendDuration">
+        <baseTendDurationHours>24</baseTendDurationHours>
+        <severityPerDayTended>-0.12</severityPerDayTended>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>sprained</label>
+        <painOffset>0.12</painOffset>
+        <capMods><li><capacity>Moving</capacity><offset>-0.18</offset></li></capMods>
+      </li>
+      <li>
+        <minSeverity>0.50</minSeverity>
+        <label>ruptured</label>
+        <painOffset>0.26</painOffset>
+        <capMods><li><capacity>Moving</capacity><offset>-0.38</offset></li></capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 23. Rotator Cuff Tear -->
+  <HediffDef ParentName="DiseaseBase">
+    <defName>CM_RotatorCuffTear</defName>
+    <label>rotator cuff tear</label>
+    <description>A torn shoulder tendon from heavy bench pressing, melee brawls, or carrying massive loads. Impairs arm manipulation and causes sharp aching pain until healed or surgically repaired.</description>
+    <tendable>true</tendable>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>-0.12</severityPerDay></li>
+      <li Class="HediffCompProperties_TendDuration">
+        <baseTendDurationHours>24</baseTendDurationHours>
+        <severityPerDayTended>-0.14</severityPerDayTended>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>strained</label>
+        <painOffset>0.10</painOffset>
+        <capMods><li><capacity>Manipulation</capacity><offset>-0.14</offset></li></capMods>
+      </li>
+      <li>
+        <minSeverity>0.50</minSeverity>
+        <label>torn</label>
+        <painOffset>0.24</painOffset>
+        <capMods><li><capacity>Manipulation</capacity><offset>-0.30</offset></li></capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 24. Herniated Spinal Disc -->
+  <HediffDef ParentName="DiseaseBase">
+    <defName>CM_HerniatedDisc</defName>
+    <label>herniated spinal disc</label>
+    <description>A compressed intervertebral disc bulging onto spinal nerves from brutal deadlifts, hauling, or crush impacts. Causes radiating back pain and stiff posture; relieved by Morphine, rest, or Spinal Decompression surgery.</description>
+    <tendable>true</tendable>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>-0.08</severityPerDay></li>
+      <li Class="HediffCompProperties_TendDuration">
+        <baseTendDurationHours>24</baseTendDurationHours>
+        <severityPerDayTended>-0.10</severityPerDayTended>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>bulging</label>
+        <painOffset>0.18</painOffset>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.16</offset></li>
+          <li><capacity>Manipulation</capacity><offset>-0.10</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.55</minSeverity>
+        <label>sciatic compression</label>
+        <painOffset>0.36</painOffset>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.32</offset></li>
+          <li><capacity>Manipulation</capacity><offset>-0.22</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 25. Dislocated Joint -->
+  <HediffDef ParentName="DiseaseBase">
+    <defName>CM_DislocatedJoint</defName>
+    <label>dislocated joint</label>
+    <description>A shoulder or hip forced completely out of its socket during combat or a hard fall. Excruciatingly painful and crippling until a doctor tends (reduces) the joint back into place.</description>
+    <tendable>true</tendable>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>-0.18</severityPerDay></li>
+      <li Class="HediffCompProperties_TendDuration">
+        <baseTendDurationHours>12</baseTendDurationHours>
+        <severityPerDayTended>-0.85</severityPerDayTended>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>subluxed</label>
+        <painOffset>0.22</painOffset>
+        <capMods>
+          <li><capacity>Manipulation</capacity><offset>-0.24</offset></li>
+          <li><capacity>Moving</capacity><offset>-0.18</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.48</minSeverity>
+        <label>dislocated</label>
+        <painOffset>0.42</painOffset>
+        <capMods>
+          <li><capacity>Manipulation</capacity><offset>-0.45</offset></li>
+          <li><capacity>Moving</capacity><offset>-0.35</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 26. Chronic Tendinitis -->
+  <HediffDef ParentName="DiseaseBase">
+    <defName>CM_Tendinitis</defName>
+    <label>tendinitis</label>
+    <description>Overuse inflammation of the elbow, wrist, or knee tendons from nonstop physical labor or overtraining. Mildly impairs work precision until rested and tended.</description>
+    <tendable>true</tendable>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>-0.28</severityPerDay></li>
+      <li Class="HediffCompProperties_TendDuration">
+        <baseTendDurationHours>18</baseTendDurationHours>
+        <severityPerDayTended>-0.30</severityPerDayTended>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>inflamed</label>
+        <painOffset>0.09</painOffset>
+        <capMods>
+          <li><capacity>Manipulation</capacity><offset>-0.12</offset></li>
+          <li><capacity>Moving</capacity><offset>-0.06</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- ==================== F. GYM EXPANSION STEROID SIDE-EFFECTS (4) ==================== -->
+
+  <!-- 27. Steroid Cardiomyopathy (LVH) -->
+  <HediffDef ParentName="DiseaseBase">
+    <defName>CM_SteroidCardiomyopathy</defName>
+    <label>steroid cardiomyopathy</label>
+    <description>Thickening and stiffening of the left ventricular heart wall caused by heavy prolonged anabolic steroid stacking. Elevates arterial blood pressure and cardiac arrest risk; slowly reverses when off-cycle with clinical care.</description>
+    <makesSickThought>true</makesSickThought>
+    <tendable>true</tendable>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>-0.05</severityPerDay></li>
+      <li Class="HediffCompProperties_TendDuration">
+        <baseTendDurationHours>24</baseTendDurationHours>
+        <severityPerDayTended>-0.08</severityPerDayTended>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>wall hypertrophy</label>
+        <capMods>
+          <li><capacity>BloodPumping</capacity><offset>-0.12</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.55</minSeverity>
+        <label>cardiac strain</label>
+        <lifeThreatening>true</lifeThreatening>
+        <painOffset>0.14</painOffset>
+        <capMods>
+          <li><capacity>BloodPumping</capacity><offset>-0.30</offset></li>
+          <li><capacity>Breathing</capacity><offset>-0.14</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 28. Hepatotoxicity (Steroid Liver Toxicity) -->
+  <HediffDef ParentName="DiseaseBase">
+    <defName>CM_Hepatotoxicity</defName>
+    <label>steroid hepatotoxicity</label>
+    <description>Toxic liver stress caused by oral anabolic compounds (Dianabol, Winstrol, Anavar) or stacked cycles. Impairs blood filtration and causes jaundiced fatigue; resolves with cycle cessation, IV Saline, and clinical tending.</description>
+    <makesSickThought>true</makesSickThought>
+    <tendable>true</tendable>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>-0.12</severityPerDay></li>
+      <li Class="HediffCompProperties_TendDuration">
+        <baseTendDurationHours>18</baseTendDurationHours>
+        <severityPerDayTended>-0.16</severityPerDayTended>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>elevated enzymes</label>
+        <capMods>
+          <li><capacity>BloodFiltration</capacity><offset>-0.18</offset></li>
+          <li><capacity>Metabolism</capacity><offset>-0.10</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.55</minSeverity>
+        <label>toxic hepatitis</label>
+        <painOffset>0.14</painOffset>
+        <vomitMtbDays>2.2</vomitMtbDays>
+        <capMods>
+          <li><capacity>BloodFiltration</capacity><offset>-0.38</offset></li>
+          <li><capacity>Consciousness</capacity><offset>-0.14</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 29. Endocrine / HPTA Hormonal Crash -->
+  <HediffDef ParentName="DiseaseBase">
+    <defName>CM_EndocrineCrash</defName>
+    <label>endocrine (HPTA) crash</label>
+    <description>Natural hormone production plummeted after heavy steroid use without Post-Cycle Therapy (PCT). Causes crushing fatigue, sluggishness, and low mood until restored with PCT or clinical recovery.</description>
+    <makesSickThought>true</makesSickThought>
+    <tendable>true</tendable>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>-0.14</severityPerDay></li>
+      <li Class="HediffCompProperties_TendDuration">
+        <baseTendDurationHours>24</baseTendDurationHours>
+        <severityPerDayTended>-0.18</severityPerDayTended>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>suppressed</label>
+        <restFallFactor>1.35</restFallFactor>
+        <statOffsets>
+          <WorkSpeedGlobal>-0.12</WorkSpeedGlobal>
+          <MentalBreakThreshold>0.06</MentalBreakThreshold>
+        </statOffsets>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.10</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 30. Rhabdomyolysis (Acute Muscle Breakdown) -->
+  <HediffDef ParentName="DiseaseBase">
+    <defName>CM_Rhabdomyolysis</defName>
+    <label>rhabdomyolysis</label>
+    <description>Acute breakdown of overworked skeletal muscle fibers releasing myoglobin into the bloodstream, straining the kidneys! Triggered by extreme overtraining under dehydration or steroid strain; flush rapidly with IV Saline and IV Drip support!</description>
+    <makesSickThought>true</makesSickThought>
+    <lethalSeverity>1</lethalSeverity>
+    <tendable>true</tendable>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.18</severityPerDay></li>
+      <li Class="HediffCompProperties_TendDuration">
+        <baseTendDurationHours>10</baseTendDurationHours>
+        <severityPerDayTended>-0.32</severityPerDayTended>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>myoglobinuria</label>
+        <painOffset>0.20</painOffset>
+        <capMods>
+          <li><capacity>BloodFiltration</capacity><offset>-0.20</offset></li>
+          <li><capacity>Moving</capacity><offset>-0.22</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.55</minSeverity>
+        <label>acute renal strain</label>
+        <lifeThreatening>true</lifeThreatening>
+        <painOffset>0.32</painOffset>
+        <capMods>
+          <li><capacity>BloodFiltration</capacity><offset>-0.48</offset></li>
+          <li><capacity>Consciousness</capacity><offset>-0.24</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
 </Defs>

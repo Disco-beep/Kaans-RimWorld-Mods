@@ -26,7 +26,7 @@
     </value>
   </Operation>
 
-  <!-- Link IV Drip, Defib Cart, MRI Scanner & Sterile Cabinet to all Beds with CompAffectedByFacilities -->
+  <!-- Link hospital ICU equipment to all Beds with CompAffectedByFacilities -->
   <Operation Class="PatchOperationAdd">
     <xpath>/Defs/ThingDef[thingClass="Building_Bed"]/comps/li[@Class="CompProperties_AffectedByFacilities"]/linkableFacilities</xpath>
     <value>
@@ -34,6 +34,9 @@
       <li>CM_DefibCrashCart</li>
       <li>CM_MRIScanner</li>
       <li>CM_MedicalCabinet</li>
+      <li>CM_SurgicalLamp</li>
+      <li>CM_VentilatorUnit</li>
+      <li>CM_XRayLightbox</li>
     </value>
   </Operation>
 
@@ -46,6 +49,8 @@
       <li>CM_Surgery_InternalHemorrhage</li>
       <li>CM_Surgery_Lithotripsy</li>
       <li>CM_Surgery_EpilepsyNeuro</li>
+      <li>CM_Surgery_OrthopedicRepair</li>
+      <li>CM_Surgery_SpinalDecompression</li>
     </value>
   </Operation>
 

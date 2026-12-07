@@ -36,7 +36,16 @@ namespace KaansClinicalMedicine
             ("Circulatory Shock", "ICU Vital Failure (BP<75)", "Blood Transfusion, IV Saline Bag, IV Drip, or Epinephrine shot!"),
             ("Severe Hypoxia", "ICU Vital Failure (SpO2<82%)", "Treat lung collapse/pneumonia or inject Epinephrine for airway relief"),
             ("Tourniquet Ischemia", "Field Complication (>6h)", "Evacuate wounded to a bed and tend so tourniquet auto-releases"),
-            ("Undiagnosed Symptoms", "Differential Diagnosis", "Right-click with Doctor (Clinical Exam) or use MRI Scanner to identify")
+            ("Undiagnosed Symptoms", "Differential Diagnosis", "Doctors automatically examine or use MRI Scanner to identify"),
+            ("Torn Ligament (ACL)", "Sports / Combat Injury", "Orthopedic Cast speeds healing, or Orthopedic Ligament Repair surgery"),
+            ("Rotator Cuff Tear", "Lifting / Combat Injury", "Rest, tending & Orthopedic Cast restore shoulder strength"),
+            ("Herniated Spinal Disc", "Deadlift / Crush Injury", "Morphine + bed rest, or Spinal Decompression surgery"),
+            ("Dislocated Joint", "Combat / Fall Trauma", "Doctors rapidly reduce (pop back) via standard tending"),
+            ("Tendinitis", "Overuse Inflammation", "Clears quickly with rest, tending, or Gym Ice Bath / Sauna"),
+            ("Steroid Cardiomyopathy", "Gym Steroid Side-Effect", "Heavy stacked steroids -> elevated BP & heart risk; stop cycles & rest"),
+            ("Steroid Hepatotoxicity", "Gym Oral Steroid Effect", "Oral anabolics (Dianabol/Winstrol/Anavar) -> flush with IV Saline"),
+            ("Endocrine (HPTA) Crash", "Gym Post-Cycle Crash", "Coming off steroids without PCT -> take PCT or clinical recovery"),
+            ("Rhabdomyolysis", "Gym Overtraining Crisis", "Extreme enhanced overtraining -> urgent IV Saline & IV Drip flush!")
         };
 
         public override void DoWindowContents(Rect inRect)

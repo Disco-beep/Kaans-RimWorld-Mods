@@ -188,6 +188,7 @@ namespace KaansClinicalMedicine
             bool hasEpi = hs.HasHediff(ClinicalDefOf.CM_EpinephrineActive);
             bool hasMorphine = hs.HasHediff(ClinicalDefOf.CM_MorphineActive);
             bool hasIV = HasLinkedHospitalFacility(ClinicalDefOf.CM_IVDripStand) || hs.HasHediff(ClinicalDefOf.CM_SalineHydrated);
+            bool hasVent = HasLinkedHospitalFacility(ClinicalDefOf.CM_VentilatorUnit);
 
             float pneumonia = hs.GetFirstHediffOfDef(ClinicalDefOf.CM_Pneumonia)?.Severity ?? 0f;
             float tb = hs.GetFirstHediffOfDef(ClinicalDefOf.CM_Tuberculosis)?.Severity ?? 0f;
@@ -199,6 +200,7 @@ namespace KaansClinicalMedicine
             float pneumothorax = hs.GetFirstHediffOfDef(ClinicalDefOf.CM_Pneumothorax)?.Severity ?? 0f;
             float intHem = hs.GetFirstHediffOfDef(ClinicalDefOf.CM_InternalHemorrhage)?.Severity ?? 0f;
             float hyper = hs.GetFirstHediffOfDef(ClinicalDefOf.CM_Hypertension)?.Severity ?? 0f;
+            float cardio = hs.GetFirstHediffOfDef(ClinicalDefOf.CM_SteroidCardiomyopathy)?.Severity ?? 0f;
 
             // Core Body Temperature (°C)
             float fever = (pneumonia * 2.2f) + (sepsis * 3.1f) + (meningitis * 2.9f) + (dengue * 2.4f) + (appendicitis * 1.8f) + (tb * 1.1f);
@@ -206,14 +208,14 @@ namespace KaansClinicalMedicine
             coreTempC = Mathf.Clamp(36.8f + Mathf.Min(4.4f, fever), 34.5f, 41.4f);
 
             // Heart Rate (BPM)
-            float hr = 70f + (bl * 62f) + (pain * 36f) + (fever * 8.5f) + (sepsis * 32f) + (intHem * 28f) + (pneumothorax * 25f);
+            float hr = 70f + (bl * 62f) + (pain * 36f) + (fever * 8.5f) + (sepsis * 32f) + (intHem * 28f) + (pneumothorax * 25f) + (cardio * 18f);
             if (hasEpi) hr += 32f;
             if (hasMorphine) hr -= 16f;
             if (p.InBed() && !p.Awake()) hr -= 10f;
             heartRateBpm = Mathf.Clamp(hr, 38f, 182f);
 
             // Blood Pressure (mmHg)
-            float sys = 118f + (hyper * 52f) - (bl * 58f) - (sepsis * 42f) - (cholera * 34f) - (intHem * 38f) - ((1f - pumping) * 28f);
+            float sys = 118f + (hyper * 52f) + (cardio * 32f) - (bl * 58f) - (sepsis * 42f) - (cholera * 34f) - (intHem * 38f) - ((1f - pumping) * 28f);
             if (hasIV) sys += 14f;
             if (hasEpi) sys += 26f;
             systolicBp = Mathf.Clamp(sys, 48f, 196f);
@@ -224,6 +226,7 @@ namespace KaansClinicalMedicine
             if (hasMorphine && (pneumonia > 0.3f || pneumothorax > 0.2f)) spo2 -= 5f; // Opioid respiratory depression risk!
             if (hasEpi) spo2 += 5f;
             if (hasIV) spo2 += 3f;
+            if (hasVent) spo2 += 15f; // ICU Mechanical Ventilator actively restores oxygen!
             oxygenSpO2 = Mathf.Clamp(spo2, 62f, 100f);
         }
 
@@ -313,7 +316,8 @@ namespace KaansClinicalMedicine
                 antibioticResistance = Mathf.Max(0f, antibioticResistance - 0.0008f);
             }
 
-            // D. IV Drip Stand / Saline Fluid Support
+            // D. IV Drip Stand / Saline Fluid Support & Mechanical Ventilator Eye-Candy
+            bool hasVent = HasLinkedHospitalFacility(ClinicalDefOf.CM_VentilatorUnit);
             if (hasIVStand || hasSaline)
             {
                 float rate = (hasIVStand ? 0.0024f : 0f) + (hasSaline ? 0.0034f : 0f);
@@ -322,10 +326,24 @@ namespace KaansClinicalMedicine
                 ReduceIfPresent(hs, ClinicalDefOf.CM_Cholera, rate * 1.5f);
                 ReduceIfPresent(hs, ClinicalDefOf.CM_KidneyStones, rate * 1.6f);
                 ReduceIfPresent(hs, ClinicalDefOf.CM_Anemia, rate * 1.4f);
+                ReduceIfPresent(hs, ClinicalDefOf.CM_Rhabdomyolysis, rate * 2.2f);
+                ReduceIfPresent(hs, ClinicalDefOf.CM_Hepatotoxicity, rate * 1.3f);
+            }
+            if (hasVent)
+            {
+                ReduceIfPresent(hs, ClinicalDefOf.CM_Hypoxia, 0.045f);
+                ReduceIfPresent(hs, ClinicalDefOf.CM_Pneumonia, 0.0014f);
+                if (p.Map != null && p.IsHashIntervalTick(250))
+                    FleckMaker.ThrowAirPuffUp(p.DrawPos + new Vector3(0f, 0f, 0.15f), p.Map);
             }
 
             // E. Cast & Morphine
-            if (hasCast) ReduceIfPresent(hs, ClinicalDefOf.CM_BoneFracture, 0.0024f);
+            if (hasCast)
+            {
+                ReduceIfPresent(hs, ClinicalDefOf.CM_BoneFracture, 0.0024f);
+                ReduceIfPresent(hs, ClinicalDefOf.CM_TornACL, 0.0020f);
+                ReduceIfPresent(hs, ClinicalDefOf.CM_RotatorCuffTear, 0.0020f);
+            }
             if (hasMorphine) ReduceIfPresent(hs, ClinicalDefOf.CM_Migraine, 0.0045f);
 
             // F. Field Tourniquet auto-removal in bed OR Ischemia Timer (> 6 hours / 15000 ticks!)
@@ -388,10 +406,15 @@ namespace KaansClinicalMedicine
                 TickContagion(p, hs, hasAntibiotics);
             }
 
-            // J. Organic Clinical Conditions
+            // J. Organic Clinical Conditions + Gym Expansion Steroid Bridge + Auto-Queue Urgent Surgeries!
             if ((ClinicalMedicineMod.Settings?.enableOrganicDiseases ?? true) && p.IsColonistPlayerControlled)
             {
                 TickOrganicConditions(p, hs);
+                GymExpansionSteroidBridge.TickGymAndSteroidEffects(p, this);
+            }
+            if (p.IsColonistPlayerControlled)
+            {
+                GymExpansionSteroidBridge.AutoQueueUrgentSurgeries(p);
             }
         }
 

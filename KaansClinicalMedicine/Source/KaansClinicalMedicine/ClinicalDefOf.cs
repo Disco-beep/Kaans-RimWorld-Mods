@@ -28,6 +28,15 @@ namespace KaansClinicalMedicine
         public static HediffDef CM_Hypoxia;
         public static HediffDef CM_TourniquetIschemia;
         public static HediffDef CM_UndiagnosedSymptoms;
+        public static HediffDef CM_TornACL;
+        public static HediffDef CM_RotatorCuffTear;
+        public static HediffDef CM_HerniatedDisc;
+        public static HediffDef CM_DislocatedJoint;
+        public static HediffDef CM_Tendinitis;
+        public static HediffDef CM_SteroidCardiomyopathy;
+        public static HediffDef CM_Hepatotoxicity;
+        public static HediffDef CM_EndocrineCrash;
+        public static HediffDef CM_Rhabdomyolysis;
 
         // Clinical Emergency & Treatment Hediffs
         public static HediffDef CM_CardiacArrest;
@@ -48,15 +57,28 @@ namespace KaansClinicalMedicine
         public static ThingDef CM_BloodBankFridge;
         public static ThingDef CM_MRIScanner;
         public static ThingDef CM_MedicalCabinet;
+        public static ThingDef CM_SurgicalLamp;
+        public static ThingDef CM_VentilatorUnit;
+        public static ThingDef CM_XRayLightbox;
         public static ThingDef CM_BloodPack;
+        public static ThingDef CM_Antibiotics;
+        public static ThingDef CM_Morphine;
+        public static ThingDef CM_Epinephrine;
+        public static ThingDef CM_SalineIVBag;
+        public static ThingDef CM_OrthopedicCast;
 
-        // Jobs & Thoughts
+        // Jobs, Recipes & Thoughts
         public static JobDef CM_PerformCPR;
         public static JobDef CM_ApplyTourniquet;
         public static JobDef CM_DrawBlood;
         public static JobDef CM_TransfuseBlood;
         public static JobDef CM_MRIScan;
         public static JobDef CM_ClinicalExamine;
+        public static JobDef CM_AdministerClinicalSupply;
+
+        public static RecipeDef CM_Surgery_ChestTube;
+        public static RecipeDef CM_Surgery_Appendectomy;
+        public static RecipeDef CM_Surgery_InternalHemorrhage;
 
         public static ThoughtDef CM_SavedMyLife;
         public static ThoughtDef CM_SurvivedCodeBlue;

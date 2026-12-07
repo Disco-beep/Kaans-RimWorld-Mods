@@ -64,7 +64,9 @@ namespace KaansClinicalMedicine
                     exactCulprit.def == ClinicalDefOf.CM_Meningitis ||
                     exactCulprit.def == ClinicalDefOf.CM_Pneumothorax ||
                     exactCulprit.def == ClinicalDefOf.CM_HypovolemicShock ||
-                    exactCulprit.def == ClinicalDefOf.CM_Hypoxia)
+                    exactCulprit.def == ClinicalDefOf.CM_Hypoxia ||
+                    exactCulprit.def == ClinicalDefOf.CM_Rhabdomyolysis ||
+                    exactCulprit.def == ClinicalDefOf.CM_SteroidCardiomyopathy)
                 {
                     resuscitable = true;
                 }
@@ -122,16 +124,29 @@ namespace KaansClinicalMedicine
                     __instance.health.AddHediff(c);
                 }
             }
-            // 2. Heavy blunt/crush limb hit -> Bone Fracture
+            // 2. Heavy blunt/crush limb hit -> Bone Fracture, Dislocated Joint, or Torn ACL
             else if ((dinfo.Def == DamageDefOf.Blunt || dinfo.Def == DamageDefOf.Crush) &&
                      totalDamageDealt >= 14f &&
                      (partDef == "Arm" || partDef == "Leg" || partDef == "Shoulder" || partDef == "Tibia" || partDef == "Femur" || partDef == "Humerus"))
             {
-                if (!hs.HasHediff(ClinicalDefOf.CM_BoneFracture) && Rand.Value < 0.20f * mult)
+                float r = Rand.Value;
+                if (r < 0.16f * mult && !hs.HasHediff(ClinicalDefOf.CM_BoneFracture))
                 {
                     Hediff f = HediffMaker.MakeHediff(ClinicalDefOf.CM_BoneFracture, __instance);
                     f.Severity = Mathf.Clamp(0.42f + totalDamageDealt * 0.012f, 0.42f, 0.80f);
                     __instance.health.AddHediff(f);
+                }
+                else if (r < 0.25f * mult && !hs.HasHediff(ClinicalDefOf.CM_DislocatedJoint))
+                {
+                    Hediff dj = HediffMaker.MakeHediff(ClinicalDefOf.CM_DislocatedJoint, __instance);
+                    dj.Severity = 0.56f;
+                    __instance.health.AddHediff(dj);
+                }
+                else if (r < 0.32f * mult && (partDef == "Leg" || partDef == "Tibia" || partDef == "Femur") && !hs.HasHediff(ClinicalDefOf.CM_TornACL))
+                {
+                    Hediff acl = HediffMaker.MakeHediff(ClinicalDefOf.CM_TornACL, __instance);
+                    acl.Severity = 0.52f;
+                    __instance.health.AddHediff(acl);
                 }
             }
             // 3. Penetrating chest/lung trauma -> Pneumothorax (Collapsed Lung!)

@@ -49,6 +49,12 @@
     <reportString>performing clinical examination on TargetA.</reportString>
   </JobDef>
 
+  <JobDef>
+    <defName>CM_AdministerClinicalSupply</defName>
+    <driverClass>KaansClinicalMedicine.JobDriver_AdministerClinicalSupply</driverClass>
+    <reportString>administering TargetB to TargetA.</reportString>
+  </JobDef>
+
   <WorkGiverDef>
     <defName>CM_WorkGiver_CodeBlueRescue</defName>
     <label>resuscitate Code Blue patient</label>
@@ -58,9 +64,7 @@
     <verb>resuscitate</verb>
     <gerund>resuscitating</gerund>
     <priorityInType>140</priorityInType>
-    <requiredCapacities>
-      <li>Manipulation</li>
-    </requiredCapacities>
+    <requiredCapacities><li>Manipulation</li></requiredCapacities>
   </WorkGiverDef>
 
   <WorkGiverDef>
@@ -72,9 +76,41 @@
     <verb>apply tourniquet to</verb>
     <gerund>applying tourniquet to</gerund>
     <priorityInType>125</priorityInType>
-    <requiredCapacities>
-      <li>Manipulation</li>
-    </requiredCapacities>
+    <requiredCapacities><li>Manipulation</li></requiredCapacities>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>CM_WorkGiver_AutoTransfuse</defName>
+    <label>transfuse compatible blood</label>
+    <giverClass>KaansClinicalMedicine.WorkGiver_AutoTransfuse</giverClass>
+    <workType>Doctor</workType>
+    <emergency>true</emergency>
+    <verb>transfuse blood to</verb>
+    <gerund>transfusing blood to</gerund>
+    <priorityInType>115</priorityInType>
+    <requiredCapacities><li>Manipulation</li></requiredCapacities>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>CM_WorkGiver_AutoClinicalExam</defName>
+    <label>perform clinical examination</label>
+    <giverClass>KaansClinicalMedicine.WorkGiver_AutoClinicalExam</giverClass>
+    <workType>Doctor</workType>
+    <verb>examine</verb>
+    <gerund>examining</gerund>
+    <priorityInType>92</priorityInType>
+    <requiredCapacities><li>Manipulation</li></requiredCapacities>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>CM_WorkGiver_AutoAdministerMeds</defName>
+    <label>administer clinical medication</label>
+    <giverClass>KaansClinicalMedicine.WorkGiver_AutoAdministerMeds</giverClass>
+    <workType>Doctor</workType>
+    <verb>treat</verb>
+    <gerund>administering clinical meds to</gerund>
+    <priorityInType>88</priorityInType>
+    <requiredCapacities><li>Manipulation</li></requiredCapacities>
   </WorkGiverDef>
 
   <ThoughtDef>

@@ -274,4 +274,209 @@
     <placeWorkers><li>PlaceWorker_ShowFacilitiesConnections</li></placeWorkers>
   </ThingDef>
 
+  <!-- 6. Overhead Surgical Operating Lamp (1x1, bright sterile light + surgery precision!) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>CM_SurgicalLamp</defName>
+    <label>surgical operating lamp</label>
+    <description>A shadowless multi-LED clinical operating light on an articulated arm. Illuminates the operating theater and links to nearby hospital beds to grant +8% Surgery Success Chance and +5% Medical Tend Quality.</description>
+    <graphicData>
+      <texPath>Things/Building/Clinical/SurgicalLamp</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.35, 1.35)</drawSize>
+      <shadowData><volume>(0.35, 0.8, 0.35)</volume></shadowData>
+    </graphicData>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsMisc</li></thingCategories>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>25</pathCost>
+    <fillPercent>0.25</fillPercent>
+    <rotatable>false</rotatable>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <WorkToBuild>1200</WorkToBuild>
+      <Mass>18</Mass>
+      <Beauty>4</Beauty>
+      <Flammability>0.2</Flammability>
+    </statBases>
+    <costList><Steel>55</Steel><ComponentIndustrial>2</ComponentIndustrial></costList>
+    <researchPrerequisites><li>CM_Res_ClinicalMedicine</li></researchPrerequisites>
+    <designationCategory>Misc</designationCategory>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>45</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Glower">
+        <glowRadius>9</glowRadius>
+        <glowColor>(215, 245, 255, 0)</glowColor>
+      </li>
+      <li Class="CompProperties_Facility">
+        <statOffsets>
+          <SurgerySuccessChanceFactor>0.08</SurgerySuccessChanceFactor>
+          <MedicalTendQualityOffset>0.05</MedicalTendQualityOffset>
+        </statOffsets>
+        <maxSimultaneous>1</maxSimultaneous>
+        <maxDistance>5</maxDistance>
+      </li>
+    </comps>
+    <placeWorkers><li>PlaceWorker_ShowFacilitiesConnections</li></placeWorkers>
+  </ThingDef>
+
+  <!-- 7. ICU Mechanical Ventilator (1x1, boosts SpO2 & reverses Hypoxia/Pneumothorax!) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>CM_VentilatorUnit</defName>
+    <label>ICU mechanical ventilator</label>
+    <description>An intensive care respiratory ventilator delivering pressurized oxygen to adjacent hospital beds. Boosts blood oxygen saturation (+15% SpO2), actively reverses Severe Hypoxia, and accelerates Pneumonia and Pneumothorax stabilization!</description>
+    <graphicData>
+      <texPath>Things/Building/Clinical/VentilatorUnit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.32, 1.32)</drawSize>
+      <shadowData><volume>(0.5, 0.75, 0.5)</volume></shadowData>
+    </graphicData>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsMisc</li></thingCategories>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>35</pathCost>
+    <fillPercent>0.38</fillPercent>
+    <rotatable>false</rotatable>
+    <statBases>
+      <MaxHitPoints>130</MaxHitPoints>
+      <WorkToBuild>2100</WorkToBuild>
+      <Mass>30</Mass>
+      <Beauty>2</Beauty>
+      <Flammability>0.2</Flammability>
+    </statBases>
+    <costList><Steel>80</Steel><ComponentIndustrial>3</ComponentIndustrial><MedicineIndustrial>1</MedicineIndustrial></costList>
+    <researchPrerequisites><li>CM_Res_ClinicalMedicine</li></researchPrerequisites>
+    <designationCategory>Misc</designationCategory>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>85</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Facility">
+        <statOffsets>
+          <ImmunityGainSpeedFactor>0.08</ImmunityGainSpeedFactor>
+          <MedicalTendQualityOffset>0.05</MedicalTendQualityOffset>
+        </statOffsets>
+        <maxSimultaneous>1</maxSimultaneous>
+        <mustBePlacedAdjacent>true</mustBePlacedAdjacent>
+      </li>
+    </comps>
+    <placeWorkers><li>PlaceWorker_ShowFacilitiesConnections</li></placeWorkers>
+  </ThingDef>
+
+  <!-- 8. Diagnostic X-Ray Lightbox Stand (1x1, glowing hospital decor + diagnostic bonus!) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>CM_XRayLightbox</defName>
+    <label>X-ray diagnostic lightbox</label>
+    <description>An illuminated clinical X-ray viewing board displaying crisp skeletal and thoracic films. Adds modern hospital atmosphere, soft cyan diagnostic lighting, and +4% Medical Tend Quality to nearby beds.</description>
+    <graphicData>
+      <texPath>Things/Building/Clinical/XRayLightbox</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.28, 1.28)</drawSize>
+      <shadowData><volume>(0.45, 0.7, 0.35)</volume></shadowData>
+    </graphicData>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsMisc</li></thingCategories>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.30</fillPercent>
+    <rotatable>false</rotatable>
+    <statBases>
+      <MaxHitPoints>90</MaxHitPoints>
+      <WorkToBuild>950</WorkToBuild>
+      <Mass>14</Mass>
+      <Beauty>8</Beauty>
+      <Flammability>0.3</Flammability>
+    </statBases>
+    <costList><Steel>40</Steel><ComponentIndustrial>1</ComponentIndustrial></costList>
+    <researchPrerequisites><li>CM_Res_ClinicalMedicine</li></researchPrerequisites>
+    <designationCategory>Misc</designationCategory>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>25</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(140, 225, 255, 0)</glowColor>
+      </li>
+      <li Class="CompProperties_Facility">
+        <statOffsets>
+          <MedicalTendQualityOffset>0.04</MedicalTendQualityOffset>
+        </statOffsets>
+        <maxSimultaneous>1</maxSimultaneous>
+        <maxDistance>6</maxDistance>
+      </li>
+    </comps>
+    <placeWorkers><li>PlaceWorker_ShowFacilitiesConnections</li></placeWorkers>
+  </ThingDef>
+
+  <!-- 9. Clinical Anatomy Display Stand (1x1, decor + beauty!) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>CM_AnatomicalChart</defName>
+    <label>clinical anatomy display</label>
+    <description>A color-coded human anatomical and circulatory reference board for teaching doctors and elevating hospital ward impressiveness.</description>
+    <graphicData>
+      <texPath>Things/Building/Clinical/AnatomicalChart</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.26, 1.26)</drawSize>
+      <shadowData><volume>(0.45, 0.7, 0.30)</volume></shadowData>
+    </graphicData>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsMisc</li></thingCategories>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>25</pathCost>
+    <fillPercent>0.28</fillPercent>
+    <rotatable>false</rotatable>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <WorkToBuild>700</WorkToBuild>
+      <Mass>12</Mass>
+      <Beauty>12</Beauty>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <costList><Steel>25</Steel><Cloth>20</Cloth></costList>
+    <designationCategory>Misc</designationCategory>
+  </ThingDef>
+
+  <!-- 10. Surgical Scrub Sink (1x1, sterile hospital cleanliness & infection control!) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>CM_SterileScrubSink</defName>
+    <label>surgical scrub sink</label>
+    <description>A stainless-steel clinical handwashing and disinfectant scrub station. Raises hospital room Cleanliness (+0.8), boosts ward beauty, and helps suppress airborne and contact contagion.</description>
+    <graphicData>
+      <texPath>Things/Building/Clinical/SterileScrubSink</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.28, 1.28)</drawSize>
+      <shadowData><volume>(0.55, 0.65, 0.45)</volume></shadowData>
+    </graphicData>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsMisc</li></thingCategories>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>40</pathCost>
+    <fillPercent>0.42</fillPercent>
+    <rotatable>false</rotatable>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <WorkToBuild>1100</WorkToBuild>
+      <Mass>26</Mass>
+      <Beauty>6</Beauty>
+      <Cleanliness>0.8</Cleanliness>
+      <Flammability>0.1</Flammability>
+    </statBases>
+    <costList><Steel>60</Steel></costList>
+    <researchPrerequisites><li>CM_Res_ClinicalMedicine</li></researchPrerequisites>
+    <designationCategory>Misc</designationCategory>
+  </ThingDef>
+
 </Defs>
