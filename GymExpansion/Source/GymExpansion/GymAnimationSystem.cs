@@ -227,6 +227,37 @@ namespace GymExpansion
         }
 
         /// <summary>
+        /// Wall-safe visual offset: allows any position inside the building's own footprint OR on a standable tile,
+        /// and automatically clamps back toward the pawn's guaranteed walkable cell if an adjacent wall blocks it.
+        /// Makes clipping into walls mathematically impossible regardless of rotation or room layout!
+        /// </summary>
+        private static Vector3 SafeOffsetPos(Building bldg, Pawn pawn, float dx, float dz, float y)
+        {
+            Vector3 target = OffsetPos(bldg, dx, dz, y);
+            if (bldg?.Map == null || pawn == null) return target;
+
+            IntVec3 cell = target.ToIntVec3();
+            if (!cell.InBounds(bldg.Map))
+                return new Vector3(pawn.Position.x + 0.5f, y, pawn.Position.z + 0.5f);
+
+            if (bldg.OccupiedRect().Contains(cell) || cell.Standable(bldg.Map))
+                return target;
+
+            Vector3 safeBase = pawn.Position.ToVector3Shifted();
+            Vector3 delta = target - safeBase;
+            delta.y = 0f;
+            Vector3 mid = safeBase + delta * 0.45f;
+            IntVec3 midCell = mid.ToIntVec3();
+            if (midCell.InBounds(bldg.Map) && (bldg.OccupiedRect().Contains(midCell) || midCell.Standable(bldg.Map)))
+                return new Vector3(mid.x, y, mid.z);
+
+            return new Vector3(
+                Mathf.Clamp(target.x, pawn.Position.x + 0.20f, pawn.Position.x + 0.80f),
+                y,
+                Mathf.Clamp(target.z, pawn.Position.z + 0.20f, pawn.Position.z + 0.80f));
+        }
+
+        /// <summary>
         /// Helper kept for synced flecks in JobDriver_GymWorkout (handles square mirror cleanly).
         /// </summary>
         public static Vector3 LocalToWorld(Building bldg, float localX, float localZ, float y)
@@ -237,7 +268,21 @@ namespace GymExpansion
         }
 
         /// <summary>
+        /// Returns the exact world position of the hanging punching bag / burlap sandbag across all 4 rotations
+        /// (accounting for swapped E/W sprites where E has bag on LEFT -X and W has bag on RIGHT +X).
+        /// </summary>
+        public static Vector3 GetPunchingBagImpactPos(Building bldg, GymAnimKind kind)
+        {
+            if (bldg == null) return Vector3.zero;
+            Rot4 rot = bldg.Rotation;
+            float baseOff = kind == GymAnimKind.BurlapSandbag ? 0.25f : 0.14f;
+            float anchorX = (rot == Rot4.North || rot == Rot4.West) ? baseOff : -baseOff;
+            return OffsetPos(bldg, anchorX, 0.04f, bldg.DrawPos.y);
+        }
+
+        /// <summary>
         /// Explicit per-machine, per-direction natural colonist facing (locked 60 FPS via rotOverride!).
+        /// Every rotatable station respects all 4 rotations (North / East / South / West) cleanly!
         /// </summary>
         public static Rot4 GetDesiredFacing(Building bldg, GymAnimKind kind)
         {
@@ -247,36 +292,40 @@ namespace GymExpansion
             switch (kind)
             {
                 case GymAnimKind.LegExtension:
-                    if (rot == Rot4.East) return Rot4.East;   // Seated facing RIGHT toward ankle roller
-                    if (rot == Rot4.West) return Rot4.West;   // Seated facing LEFT toward ankle roller
-                    return Rot4.South;                        // Seated facing SOUTH (forward, NEVER back-turned!)
+                    if (rot == Rot4.North) return Rot4.South; // Tower TOP, seated facing SOUTH toward ankle roller
+                    if (rot == Rot4.South) return Rot4.North; // Tower BOTTOM, seated facing NORTH toward ankle roller
+                    if (rot == Rot4.East)  return Rot4.East;  // Tower LEFT, seated facing EAST toward ankle roller
+                    return Rot4.West;                         // Tower RIGHT, seated facing WEST toward ankle roller
 
                 case GymAnimKind.TBarRow:
-                    if (rot == Rot4.North) return Rot4.West;  // Facing LEFT toward plates/V-handle, pulling right toward chest
-                    if (rot == Rot4.South) return Rot4.East;  // Facing RIGHT toward plates/V-handle, pulling left toward chest
-                    return Rot4.North;                        // East/West vertical: facing NORTH toward top plates, pulling south toward chest
+                    if (rot == Rot4.North) return Rot4.West;  // Plates LEFT, chest pad RIGHT: faces WEST pulling right
+                    if (rot == Rot4.South) return Rot4.East;  // Plates RIGHT, chest pad LEFT: faces EAST pulling left
+                    if (rot == Rot4.East)  return Rot4.North; // Plates TOP, chest pad BOTTOM: faces NORTH pulling down
+                    return Rot4.South;                        // Plates BOTTOM, chest pad TOP: faces SOUTH pulling up
 
                 case GymAnimKind.LatPulldown:
-                    if (rot == Rot4.East) return Rot4.East;   // Seated on left facing RIGHT toward tower
-                    if (rot == Rot4.West) return Rot4.West;   // Seated on right facing LEFT toward tower
-                    return Rot4.North;                        // Vertical: seated at bottom facing NORTH toward weight stack
-
                 case GymAnimKind.Treadmill:
-                    if (rot == Rot4.East) return Rot4.East;   // Running RIGHT facing console
-                    if (rot == Rot4.West) return Rot4.West;   // Running LEFT facing console
-                    return Rot4.North;                        // Vertical: running NORTH facing console
-
-                case GymAnimKind.CableCrossover:
-                    if (rot == Rot4.East) return Rot4.East;   // Standing between top/bottom towers pressing East
-                    if (rot == Rot4.West) return Rot4.West;   // Standing between top/bottom towers pressing West
-                    return Rot4.South;                        // Standing between left/right towers pressing South
-
                 case GymAnimKind.LegPress:
                 case GymAnimKind.PunchingBag:
                 case GymAnimKind.BurlapSandbag:
-                    return Rot4.North;
+                case GymAnimKind.AtlasStone:
+                case GymAnimKind.PreacherCurl:
+                case GymAnimKind.LogPress:
+                    // All 8 stations face directly along building.Rotation (N->North, E->East, S->South, W->West)!
+                    return rot;
 
-                // Lying / reclining / front-facing machines always show the colonist's front/face (Rot4.South)
+                case GymAnimKind.CableCrossover:
+                    if (rot == Rot4.North) return Rot4.South; // Steps South out of center
+                    if (rot == Rot4.South) return Rot4.North; // Steps North out of center (matches ico=North!)
+                    if (rot == Rot4.East)  return Rot4.West;  // Steps West out of center (matches ico=West!)
+                    return Rot4.East;                         // Steps East out of center (matches ico=East!)
+
+                case GymAnimKind.DumbbellRack:
+                    if (rot == Rot4.East) return Rot4.East;   // Stands West side facing East toward rack
+                    if (rot == Rot4.West) return Rot4.West;   // Stands East side facing West toward rack
+                    return Rot4.South;                        // North/South: clear front-facing bicep curls
+
+                // Lying / reclining / symmetric front-facing stations
                 case GymAnimKind.BenchPress:
                 case GymAnimKind.InclinePress:
                 case GymAnimKind.AbBench:
@@ -286,12 +335,8 @@ namespace GymExpansion
                 case GymAnimKind.Deadlift:
                 case GymAnimKind.PullUpTower:
                 case GymAnimKind.TimberPullUp:
-                case GymAnimKind.DumbbellRack:
-                case GymAnimKind.PreacherCurl:
                 case GymAnimKind.Sauna:
                 case GymAnimKind.CalisthenicsSpot:
-                case GymAnimKind.AtlasStone:
-                case GymAnimKind.LogPress:
                 case GymAnimKind.GravityChamber:
                 default:
                     return Rot4.South;
@@ -331,9 +376,10 @@ namespace GymExpansion
             Vector3 desiredWorld;
             if (kind == GymAnimKind.BenchPress || kind == GymAnimKind.InclinePress)
             {
-                if (rot == Rot4.North)      desiredWorld = OffsetPos(bldg, -1.0f, 0f, 0f);
-                else if (rot == Rot4.South) desiredWorld = OffsetPos(bldg,  1.0f, 0f, 0f);
-                else                        desiredWorld = OffsetPos(bldg,  0f,  1.1f, 0f);
+                if (rot == Rot4.North)      desiredWorld = OffsetPos(bldg, -1.0f,  0f,   0f);
+                else if (rot == Rot4.South) desiredWorld = OffsetPos(bldg,  1.0f,  0f,   0f);
+                else if (rot == Rot4.East)  desiredWorld = OffsetPos(bldg,  0f,    1.1f, 0f);
+                else                        desiredWorld = OffsetPos(bldg,  0f,   -1.1f, 0f);
             }
             else
             {
@@ -368,7 +414,8 @@ namespace GymExpansion
             {
                 if (rot == Rot4.North) return Rot4.East;   // Behind left head looking right over lifter's chest & barbell
                 if (rot == Rot4.South) return Rot4.West;   // Behind right head looking left over lifter's chest & barbell
-                return Rot4.South;                         // Behind top head looking down over lifter's chest & barbell
+                if (rot == Rot4.East)  return Rot4.South;  // Behind top head looking down over lifter's chest & barbell
+                return Rot4.North;                         // Behind bottom head looking up over lifter's chest & barbell
             }
             float sqSign = (rot == Rot4.South || rot == Rot4.West) ? -1f : 1f;
             return sqSign > 0f ? Rot4.West : Rot4.East;
@@ -380,7 +427,7 @@ namespace GymExpansion
             // Handle active Spotter / Gym Buddy positioning & synced rep tracking first!
             if (TryGetSpottedMachine(pawn, out Building spotBldg, out CompGymEquipment spotEq, out Pawn lifter))
             {
-                ApplySpotterPositionAndFacing(spotBldg, spotEq.Props.animKind, lifter, ref drawLoc, ref rotOverride);
+                ApplySpotterPositionAndFacing(spotBldg, pawn, spotEq.Props.animKind, lifter, ref drawLoc, ref rotOverride);
                 return;
             }
 
@@ -403,20 +450,13 @@ namespace GymExpansion
                 {
                     float rep = HumanRepCurve(t, 1.90f, 0.30f, 0.14f, 0.42f);
                     if (rot == Rot4.North)
-                    {
-                        // Rollers LEFT (-0.85), board RIGHT (+0.85): feet at left rollers, torso crunches UP-LEFT toward knees
-                        drawLoc = OffsetPos(bldg, 0.24f - 0.24f * rep, 0.05f + 0.18f * rep, y);
-                    }
+                        drawLoc = SafeOffsetPos(bldg, pawn, 0.24f - 0.24f * rep, 0.05f + 0.18f * rep, y);
                     else if (rot == Rot4.South)
-                    {
-                        // Rollers RIGHT (+0.85), board LEFT (-0.85): feet at right rollers, torso crunches UP-RIGHT toward knees
-                        drawLoc = OffsetPos(bldg, -0.24f + 0.24f * rep, 0.05f + 0.18f * rep, y);
-                    }
+                        drawLoc = SafeOffsetPos(bldg, pawn, -0.24f + 0.24f * rep, 0.05f + 0.18f * rep, y);
+                    else if (rot == Rot4.East)
+                        drawLoc = SafeOffsetPos(bldg, pawn, 0f, -0.34f + 0.26f * rep, y);
                     else
-                    {
-                        // East & West vertical (1x2): rollers at TOP (+0.75), board extends DOWN (-0.80); crunches UP toward rollers!
-                        drawLoc = OffsetPos(bldg, 0f, -0.34f + 0.26f * rep, y);
-                    }
+                        drawLoc = SafeOffsetPos(bldg, pawn, 0f,  0.34f - 0.26f * rep, y);
                     break;
                 }
 
@@ -424,62 +464,41 @@ namespace GymExpansion
                 {
                     float rep = HumanRepCurve(t, 1.95f, 0.26f, 0.16f, 0.44f);
                     if (rot == Rot4.North)
-                    {
-                        // Plates LEFT (-0.45), V-handle (+0.28), red chest pad RIGHT (+0.85): faces WEST, pulls bar RIGHT toward own chest!
-                        drawLoc = OffsetPos(bldg, 0.38f + 0.14f * rep, 0.05f + 0.06f * rep, y);
-                    }
+                        drawLoc = SafeOffsetPos(bldg, pawn, 0.38f + 0.14f * rep, 0.05f + 0.06f * rep, y);
                     else if (rot == Rot4.South)
-                    {
-                        // Plates RIGHT (+0.45), V-handle (-0.28), red chest pad LEFT (-0.85): faces EAST, pulls bar LEFT toward own chest!
-                        drawLoc = OffsetPos(bldg, -0.38f - 0.14f * rep, 0.05f + 0.06f * rep, y);
-                    }
+                        drawLoc = SafeOffsetPos(bldg, pawn, -0.38f - 0.14f * rep, 0.05f + 0.06f * rep, y);
+                    else if (rot == Rot4.East)
+                        drawLoc = SafeOffsetPos(bldg, pawn, 0f, -0.44f - 0.14f * rep, y);
                     else
-                    {
-                        // East & West vertical (1x2): plates TOP (+0.92), V-handle (-0.25), red pad BOTTOM (-0.68): faces NORTH, pulls DOWN toward chest!
-                        drawLoc = OffsetPos(bldg, 0f, -0.44f - 0.14f * rep, y);
-                    }
+                        drawLoc = SafeOffsetPos(bldg, pawn, 0f,  0.44f + 0.14f * rep, y);
                     break;
                 }
 
                 case GymAnimKind.LegExtension:
                 {
                     float rep = HumanRepCurve(t, 2.05f, 0.28f, 0.16f, 0.42f);
-                    if (rot == Rot4.North || rot == Rot4.South)
-                    {
-                        // Vertical (1x2): tower TOP (+0.72), backrest (+0.15), red seat (-0.42), ankle roller BOTTOM (-0.92); faces SOUTH!
-                        drawLoc = OffsetPos(bldg, 0f, -0.30f + 0.05f * rep, y);
-                    }
+                    if (rot == Rot4.North)
+                        drawLoc = SafeOffsetPos(bldg, pawn, 0f, -0.30f + 0.05f * rep, y);
+                    else if (rot == Rot4.South)
+                        drawLoc = SafeOffsetPos(bldg, pawn, 0f,  0.30f - 0.05f * rep, y);
                     else if (rot == Rot4.East)
-                    {
-                        // Horizontal (2x1): tower LEFT (-0.70), red backrest/seat (+0.12), ankle roller RIGHT (+0.62); faces EAST!
-                        drawLoc = OffsetPos(bldg, 0.12f - 0.05f * rep, -0.14f, y);
-                    }
+                        drawLoc = SafeOffsetPos(bldg, pawn, 0.12f - 0.05f * rep, -0.14f, y);
                     else
-                    {
-                        // West mirrored: tower RIGHT (+0.70), red backrest/seat (-0.12), ankle roller LEFT (-0.62); faces WEST!
-                        drawLoc = OffsetPos(bldg, -0.12f + 0.05f * rep, -0.14f, y);
-                    }
+                        drawLoc = SafeOffsetPos(bldg, pawn, -0.12f + 0.05f * rep, -0.14f, y);
                     break;
                 }
 
                 case GymAnimKind.LatPulldown:
                 {
                     float rep = HumanRepCurve(t, 2.25f, 0.28f, 0.16f, 0.43f);
-                    if (rot == Rot4.North || rot == Rot4.South)
-                    {
-                        // Vertical (1x2): tower TOP (+0.58), grey seat BOTTOM (-0.72); faces NORTH!
-                        drawLoc = OffsetPos(bldg, 0f, -0.66f - 0.08f * rep, y);
-                    }
+                    if (rot == Rot4.North)
+                        drawLoc = SafeOffsetPos(bldg, pawn, 0f, -0.66f - 0.08f * rep, y);
+                    else if (rot == Rot4.South)
+                        drawLoc = SafeOffsetPos(bldg, pawn, 0f,  0.66f + 0.08f * rep, y);
                     else if (rot == Rot4.East)
-                    {
-                        // Horizontal (2x1): tower RIGHT (+0.62), grey seat LEFT (-0.35); faces EAST, leans slightly back-left on pull!
-                        drawLoc = OffsetPos(bldg, -0.35f - 0.08f * rep, -0.12f, y);
-                    }
+                        drawLoc = SafeOffsetPos(bldg, pawn, -0.35f - 0.08f * rep, -0.12f, y);
                     else
-                    {
-                        // West mirrored: tower LEFT (-0.62), grey seat RIGHT (+0.35); faces WEST!
-                        drawLoc = OffsetPos(bldg, 0.35f + 0.08f * rep, -0.12f, y);
-                    }
+                        drawLoc = SafeOffsetPos(bldg, pawn,  0.35f + 0.08f * rep, -0.12f, y);
                     break;
                 }
 
@@ -488,20 +507,13 @@ namespace GymExpansion
                     float rep = HumanRepCurve(t, 2.35f, 0.28f, 0.15f, 0.43f);
                     float strain = rep > 0.92f ? Mathf.Sin(t * 36f) * 0.008f : 0f;
                     if (rot == Rot4.North)
-                    {
-                        // Uprights LEFT (-0.50), red bench goes RIGHT (+0.75); supine head LEFT!
-                        drawLoc = OffsetPos(bldg, 0.16f + strain, -0.08f + 0.04f * rep, y);
-                    }
+                        drawLoc = SafeOffsetPos(bldg, pawn,  0.16f + strain, -0.08f + 0.04f * rep, y);
                     else if (rot == Rot4.South)
-                    {
-                        // Uprights RIGHT (+0.50), red bench goes LEFT (-0.75); supine head RIGHT!
-                        drawLoc = OffsetPos(bldg, -0.16f - strain, -0.08f + 0.04f * rep, y);
-                    }
+                        drawLoc = SafeOffsetPos(bldg, pawn, -0.16f - strain, -0.08f + 0.04f * rep, y);
+                    else if (rot == Rot4.East)
+                        drawLoc = SafeOffsetPos(bldg, pawn, strain, -0.16f + 0.03f * rep, y);
                     else
-                    {
-                        // East & West vertical (1x2): uprights TOP (+0.70), red bench goes DOWN (-0.95); supine head TOP!
-                        drawLoc = OffsetPos(bldg, strain, -0.16f + 0.03f * rep, y);
-                    }
+                        drawLoc = SafeOffsetPos(bldg, pawn, strain,  0.16f - 0.03f * rep, y);
                     break;
                 }
 
@@ -509,20 +521,13 @@ namespace GymExpansion
                 {
                     float rep = HumanRepCurve(t, 2.25f, 0.28f, 0.14f, 0.44f);
                     if (rot == Rot4.North)
-                    {
-                        // Uprights LEFT (-0.35), blue incline pad slopes UP-LEFT to DOWN-RIGHT; head UP-LEFT!
-                        drawLoc = OffsetPos(bldg, 0.10f - 0.02f * rep, -0.02f + 0.05f * rep, y);
-                    }
+                        drawLoc = SafeOffsetPos(bldg, pawn,  0.10f - 0.02f * rep, -0.02f + 0.05f * rep, y);
                     else if (rot == Rot4.South)
-                    {
-                        // Uprights RIGHT (+0.35), blue incline pad slopes UP-RIGHT to DOWN-LEFT; head UP-RIGHT!
-                        drawLoc = OffsetPos(bldg, -0.10f + 0.02f * rep, -0.02f + 0.05f * rep, y);
-                    }
+                        drawLoc = SafeOffsetPos(bldg, pawn, -0.10f + 0.02f * rep, -0.02f + 0.05f * rep, y);
+                    else if (rot == Rot4.East)
+                        drawLoc = SafeOffsetPos(bldg, pawn, 0f, -0.16f + 0.04f * rep, y);
                     else
-                    {
-                        // East & West vertical (1x2): uprights TOP (+0.72), blue pad goes DOWN (-0.95); head TOP!
-                        drawLoc = OffsetPos(bldg, 0f, -0.16f + 0.04f * rep, y);
-                    }
+                        drawLoc = SafeOffsetPos(bldg, pawn, 0f,  0.16f - 0.04f * rep, y);
                     break;
                 }
 
@@ -530,42 +535,28 @@ namespace GymExpansion
                 {
                     float stride = Mathf.Sin(t * 11.2f);
                     float bounce = Mathf.Abs(stride);
-                    if (rot == Rot4.North || rot == Rot4.South)
-                    {
-                        // Vertical (1x2): console TOP (+0.88), deck center (-0.25); runs NORTH!
-                        drawLoc = OffsetPos(bldg, 0.055f * stride, -0.25f + 0.14f * bounce, y);
-                    }
+                    if (rot == Rot4.North)
+                        drawLoc = SafeOffsetPos(bldg, pawn,  0.055f * stride, -0.25f + 0.14f * bounce, y);
+                    else if (rot == Rot4.South)
+                        drawLoc = SafeOffsetPos(bldg, pawn, -0.055f * stride,  0.25f - 0.14f * bounce, y);
                     else if (rot == Rot4.East)
-                    {
-                        // Horizontal (2x1): console RIGHT (+0.62), deck left-center (-0.22, -0.16); runs EAST!
-                        drawLoc = OffsetPos(bldg, -0.22f + 0.04f * stride, -0.16f + 0.15f * bounce, y);
-                    }
+                        drawLoc = SafeOffsetPos(bldg, pawn, -0.22f + 0.04f * stride, -0.16f + 0.15f * bounce, y);
                     else
-                    {
-                        // West mirrored: console LEFT (-0.62), deck right-center (+0.22, -0.16); runs WEST!
-                        drawLoc = OffsetPos(bldg, 0.22f - 0.04f * stride, -0.16f + 0.15f * bounce, y);
-                    }
+                        drawLoc = SafeOffsetPos(bldg, pawn,  0.22f - 0.04f * stride, -0.16f + 0.15f * bounce, y);
                     break;
                 }
 
                 case GymAnimKind.CableCrossover:
                 {
                     float rep = HumanRepCurve(t, 2.15f, 0.28f, 0.18f, 0.42f);
-                    if (rot == Rot4.North || rot == Rot4.South)
-                    {
-                        // Wide (3x1): towers LEFT/RIGHT, stands in center stepping South into chest fly!
-                        drawLoc = OffsetPos(bldg, 0f, -0.18f - 0.16f * rep, y);
-                    }
+                    if (rot == Rot4.North)
+                        drawLoc = SafeOffsetPos(bldg, pawn, 0f, -0.18f - 0.16f * rep, y);
+                    else if (rot == Rot4.South)
+                        drawLoc = SafeOffsetPos(bldg, pawn, 0f,  0.18f + 0.16f * rep, y);
                     else if (rot == Rot4.East)
-                    {
-                        // Tall (1x3): towers TOP/BOTTOM, stands in center stepping East into chest fly!
-                        drawLoc = OffsetPos(bldg, 0.16f * rep, 0f, y);
-                    }
+                        drawLoc = SafeOffsetPos(bldg, pawn, -0.16f - 0.16f * rep, 0f, y);
                     else
-                    {
-                        // Tall (1x3) West: steps West into chest fly!
-                        drawLoc = OffsetPos(bldg, -0.16f * rep, 0f, y);
-                    }
+                        drawLoc = SafeOffsetPos(bldg, pawn,  0.16f + 0.16f * rep, 0f, y);
                     break;
                 }
 
@@ -573,78 +564,98 @@ namespace GymExpansion
                 {
                     float shiver = Mathf.Sin(t * 34f) * 0.024f;
                     float breath = Mathf.Sin(t * 1.4f) * 0.02f;
-                    if (rot == Rot4.North || rot == Rot4.South)
-                    {
-                        // Vertical (1x2): chiller TOP (+0.92), icy tub (-0.22)
-                        drawLoc = OffsetPos(bldg, shiver, -0.22f + breath, y);
-                    }
+                    if (rot == Rot4.North)
+                        drawLoc = SafeOffsetPos(bldg, pawn, shiver, -0.22f + breath, y);
+                    else if (rot == Rot4.South)
+                        drawLoc = SafeOffsetPos(bldg, pawn, shiver,  0.22f - breath, y);
                     else if (rot == Rot4.East)
-                    {
-                        // Horizontal (2x1): chiller LEFT (-0.78), icy tub RIGHT (+0.42)
-                        drawLoc = OffsetPos(bldg, 0.42f + shiver, -0.15f + breath, y);
-                    }
+                        drawLoc = SafeOffsetPos(bldg, pawn,  0.42f + shiver, -0.15f + breath, y);
                     else
-                    {
-                        // West mirrored: chiller RIGHT (+0.78), icy tub LEFT (-0.42)
-                        drawLoc = OffsetPos(bldg, -0.42f + shiver, -0.15f + breath, y);
-                    }
+                        drawLoc = SafeOffsetPos(bldg, pawn, -0.42f + shiver, -0.15f + breath, y);
                     break;
                 }
 
-                // ================= SQUARE MACHINES (1x1 & 2x2) =================
+                // ================= SQUARE & STANDING MACHINES (TRUE 4-DIRECTION N / E / S / W!) =================
 
                 case GymAnimKind.DumbbellRack:
                 {
                     float leftCurl = HumanRepCurve(t, 2.0f, 0.30f, 0.14f, 0.42f);
                     float rightCurl = HumanRepCurve(t + 1.0f, 2.0f, 0.30f, 0.14f, 0.42f);
-                    float swayX = (rightCurl - leftCurl) * 0.065f;
-                    float heaveZ = Mathf.Max(leftCurl, rightCurl) * 0.065f;
-                    drawLoc = OffsetPos(bldg, swayX, -0.86f + heaveZ, y);
+                    float sway = (rightCurl - leftCurl) * 0.065f;
+                    float heave = Mathf.Max(leftCurl, rightCurl) * 0.065f;
+                    if (rot == Rot4.North)
+                        drawLoc = SafeOffsetPos(bldg, pawn, sway, -0.82f + heave, y);
+                    else if (rot == Rot4.South)
+                        drawLoc = SafeOffsetPos(bldg, pawn, sway,  0.76f - heave, y);
+                    else if (rot == Rot4.East)
+                        drawLoc = SafeOffsetPos(bldg, pawn, -0.78f + heave, sway, y);
+                    else
+                        drawLoc = SafeOffsetPos(bldg, pawn,  0.78f - heave, sway, y);
                     break;
                 }
                 case GymAnimKind.SquatRack:
                 {
                     float depth = HumanRepCurve(t, 2.70f, 0.42f, 0.14f, 0.30f);
-                    drawLoc = OffsetPos(bldg, 0f, -0.06f - 0.34f * depth, y);
+                    drawLoc = SafeOffsetPos(bldg, pawn, 0f, -0.06f - 0.34f * depth, y);
                     break;
                 }
                 case GymAnimKind.Deadlift:
                 {
                     float pull = DeadliftCurve(t, 2.75f);
                     float hinge = 1f - pull;
-                    drawLoc = OffsetPos(bldg, 0f, 0.14f - 0.18f * hinge + 0.14f * pull, y);
+                    drawLoc = SafeOffsetPos(bldg, pawn, 0f, 0.14f - 0.18f * hinge + 0.14f * pull, y);
                     break;
                 }
                 case GymAnimKind.PullUpTower:
                 {
                     float rep = HumanRepCurve(t, 2.20f, 0.30f, 0.16f, 0.40f);
-                    drawLoc = OffsetPos(bldg, 0f, -0.26f + 0.48f * rep, y + 0.02f);
+                    drawLoc = SafeOffsetPos(bldg, pawn, 0f, -0.26f + 0.48f * rep, y + 0.02f);
                     break;
                 }
                 case GymAnimKind.LegPress:
                 {
                     float rep = HumanRepCurve(t, 2.45f, 0.30f, 0.15f, 0.42f);
-                    drawLoc = OffsetPos(bldg, 0f, -0.64f - 0.055f * rep, y);
+                    if (rot == Rot4.North)
+                        drawLoc = SafeOffsetPos(bldg, pawn, 0f, -0.62f - 0.055f * rep, y);
+                    else if (rot == Rot4.South)
+                        drawLoc = SafeOffsetPos(bldg, pawn, 0f,  0.62f + 0.055f * rep, y);
+                    else if (rot == Rot4.East)
+                        drawLoc = SafeOffsetPos(bldg, pawn, -0.62f - 0.055f * rep, 0f, y);
+                    else
+                        drawLoc = SafeOffsetPos(bldg, pawn,  0.62f + 0.055f * rep, 0f, y);
                     break;
                 }
                 case GymAnimKind.PreacherCurl:
                 {
                     float rep = HumanRepCurve(t, 2.15f, 0.30f, 0.16f, 0.42f);
-                    drawLoc = OffsetPos(bldg, 0f, 0.40f + 0.06f * rep, y);
+                    if (rot == Rot4.North)
+                        drawLoc = SafeOffsetPos(bldg, pawn, 0f, -0.44f + 0.06f * rep, y);
+                    else if (rot == Rot4.South)
+                        drawLoc = SafeOffsetPos(bldg, pawn, 0f,  0.44f - 0.06f * rep, y);
+                    else if (rot == Rot4.East)
+                        drawLoc = SafeOffsetPos(bldg, pawn, -0.44f + 0.06f * rep, 0f, y);
+                    else
+                        drawLoc = SafeOffsetPos(bldg, pawn,  0.44f - 0.06f * rep, 0f, y);
                     break;
                 }
                 case GymAnimKind.PunchingBag:
                 {
                     EvalBoxingCombo(t, out float lunge, out float sideSign, out _, out _, out float footBounce);
-                    float bx = 0.12f * sqSign + 0.08f * sideSign * lunge + 0.025f * Mathf.Sin(t * 4.2f);
-                    float bz = -0.84f + 0.28f * lunge + 0.04f * footBounce;
-                    drawLoc = OffsetPos(bldg, bx, bz, y);
+                    float weave = 0.025f * Mathf.Sin(t * 4.2f);
+                    if (rot == Rot4.North)
+                        drawLoc = SafeOffsetPos(bldg, pawn,  0.14f + 0.08f * sideSign * lunge + weave, -0.78f + 0.26f * lunge + 0.04f * footBounce, y);
+                    else if (rot == Rot4.South)
+                        drawLoc = SafeOffsetPos(bldg, pawn, -0.14f - 0.08f * sideSign * lunge + weave,  0.76f - 0.26f * lunge + 0.04f * footBounce, y);
+                    else if (rot == Rot4.East)
+                        drawLoc = SafeOffsetPos(bldg, pawn, -0.78f + 0.26f * lunge, -0.04f + 0.08f * sideSign * lunge + 0.04f * footBounce, y);
+                    else
+                        drawLoc = SafeOffsetPos(bldg, pawn,  0.78f - 0.26f * lunge, -0.04f - 0.08f * sideSign * lunge + 0.04f * footBounce, y);
                     break;
                 }
                 case GymAnimKind.Sauna:
                 {
                     float breath = Mathf.Sin(t * 1.35f) * 0.032f;
-                    drawLoc = OffsetPos(bldg, -0.22f * sqSign, 0.38f + breath, y);
+                    drawLoc = SafeOffsetPos(bldg, pawn, -0.22f * sqSign, 0.38f + breath, y);
                     break;
                 }
 
@@ -652,25 +663,25 @@ namespace GymExpansion
                 case GymAnimKind.CalisthenicsSpot:
                 {
                     int phase = GetCalisthenicsPhase(t);
-                    if (phase == 0) // Push-ups (prone horizontal bobbing cleanly on spot)
+                    if (phase == 0)
                     {
                         float rep = HumanRepCurve(t, 1.55f, 0.30f, 0.14f, 0.42f);
-                        drawLoc = OffsetPos(bldg, 0f, -0.06f + 0.13f * rep, y);
+                        drawLoc = SafeOffsetPos(bldg, pawn, 0f, -0.06f + 0.13f * rep, y);
                     }
-                    else if (phase == 1) // Sit-ups / Crunches
+                    else if (phase == 1)
                     {
                         float rep = HumanRepCurve(t, 1.75f, 0.30f, 0.14f, 0.42f);
-                        drawLoc = OffsetPos(bldg, 0.14f - 0.16f * rep, -0.04f + 0.14f * rep, y);
+                        drawLoc = SafeOffsetPos(bldg, pawn, 0.14f - 0.16f * rep, -0.04f + 0.14f * rep, y);
                     }
-                    else if (phase == 2) // Bodyweight Squats
+                    else if (phase == 2)
                     {
                         float depth = HumanRepCurve(t, 1.95f, 0.38f, 0.14f, 0.34f);
-                        drawLoc = OffsetPos(bldg, 0f, 0.04f - 0.26f * depth, y);
+                        drawLoc = SafeOffsetPos(bldg, pawn, 0f, 0.04f - 0.26f * depth, y);
                     }
-                    else // Shadowboxing
+                    else
                     {
                         EvalBoxingCombo(t, out float lunge, out float sideSign, out _, out _, out float footBounce);
-                        drawLoc = OffsetPos(bldg, 0.14f * sideSign * lunge + 0.04f * Mathf.Sin(t * 3.8f), 0.14f * lunge + 0.04f * footBounce, y);
+                        drawLoc = SafeOffsetPos(bldg, pawn, 0.14f * sideSign * lunge + 0.04f * Mathf.Sin(t * 3.8f), 0.14f * lunge + 0.04f * footBounce, y);
                     }
                     break;
                 }
@@ -678,55 +689,70 @@ namespace GymExpansion
                 {
                     float pull = DeadliftCurve(t, 2.85f);
                     float hinge = 1f - pull;
-                    drawLoc = OffsetPos(bldg, 0f, -0.50f - 0.14f * hinge + 0.18f * pull, y);
+                    float shift = -0.14f * hinge + 0.18f * pull;
+                    if (rot == Rot4.North)
+                        drawLoc = SafeOffsetPos(bldg, pawn, 0f, -0.54f + shift, y);
+                    else if (rot == Rot4.South)
+                        drawLoc = SafeOffsetPos(bldg, pawn, 0f,  0.54f - shift, y);
+                    else if (rot == Rot4.East)
+                        drawLoc = SafeOffsetPos(bldg, pawn, -0.54f + shift, 0f, y);
+                    else
+                        drawLoc = SafeOffsetPos(bldg, pawn,  0.54f - shift, 0f, y);
                     break;
                 }
                 case GymAnimKind.LogPress:
                 {
                     float rep = HumanRepCurve(t, 2.40f, 0.28f, 0.16f, 0.42f);
-                    if (rot == Rot4.North || rot == Rot4.South)
-                        drawLoc = OffsetPos(bldg, 0f, -0.54f + 0.10f * rep, y);
+                    if (rot == Rot4.North)
+                        drawLoc = SafeOffsetPos(bldg, pawn, 0f, -0.54f + 0.10f * rep, y);
+                    else if (rot == Rot4.South)
+                        drawLoc = SafeOffsetPos(bldg, pawn, 0f,  0.54f - 0.10f * rep, y);
                     else if (rot == Rot4.East)
-                        drawLoc = OffsetPos(bldg, -0.52f + 0.08f * rep, 0f, y);
+                        drawLoc = SafeOffsetPos(bldg, pawn, -0.52f + 0.08f * rep, 0f, y);
                     else
-                        drawLoc = OffsetPos(bldg,  0.52f - 0.08f * rep, 0f, y);
+                        drawLoc = SafeOffsetPos(bldg, pawn,  0.52f - 0.08f * rep, 0f, y);
                     break;
                 }
                 case GymAnimKind.TimberPullUp:
                 {
                     float rep = HumanRepCurve(t, 2.25f, 0.30f, 0.16f, 0.40f);
-                    drawLoc = OffsetPos(bldg, 0f, -0.22f + 0.46f * rep, y + 0.02f);
+                    drawLoc = SafeOffsetPos(bldg, pawn, 0f, -0.22f + 0.46f * rep, y + 0.02f);
                     break;
                 }
                 case GymAnimKind.BurlapSandbag:
                 {
                     EvalBoxingCombo(t, out float lunge, out float sideSign, out _, out _, out float footBounce);
-                    float bx = 0.24f * sqSign + 0.08f * sideSign * lunge + 0.025f * Mathf.Sin(t * 4.2f);
-                    float bz = -0.82f + 0.26f * lunge + 0.04f * footBounce;
-                    drawLoc = OffsetPos(bldg, bx, bz, y);
+                    float weave = 0.025f * Mathf.Sin(t * 4.2f);
+                    if (rot == Rot4.North)
+                        drawLoc = SafeOffsetPos(bldg, pawn,  0.24f + 0.08f * sideSign * lunge + weave, -0.78f + 0.25f * lunge + 0.04f * footBounce, y);
+                    else if (rot == Rot4.South)
+                        drawLoc = SafeOffsetPos(bldg, pawn, -0.24f - 0.08f * sideSign * lunge + weave,  0.76f - 0.25f * lunge + 0.04f * footBounce, y);
+                    else if (rot == Rot4.East)
+                        drawLoc = SafeOffsetPos(bldg, pawn, -0.78f + 0.25f * lunge, -0.06f + 0.08f * sideSign * lunge + 0.04f * footBounce, y);
+                    else
+                        drawLoc = SafeOffsetPos(bldg, pawn,  0.78f - 0.25f * lunge, -0.06f - 0.08f * sideSign * lunge + 0.04f * footBounce, y);
                     break;
                 }
                 case GymAnimKind.GravityChamber:
                 {
-                    // DBZ-style High-G 3-move cycle: 0=High-G Push-Ups, 1=High-G Squats, 2=High-G Shadowboxing!
                     int phase = GetGravityPhase(t);
                     float tierShake = 1f + eq.GravityTier * 0.45f;
-                    if (phase == 0) // High-G Push-Ups
+                    if (phase == 0)
                     {
                         float rep = HumanRepCurve(t, 1.70f, 0.30f, 0.14f, 0.42f);
                         float vib = rep < 0.25f ? Mathf.Sin(t * 44f) * 0.012f * tierShake : 0f;
-                        drawLoc = OffsetPos(bldg, vib, -0.06f + 0.14f * rep, y + 0.03f);
+                        drawLoc = SafeOffsetPos(bldg, pawn, vib, -0.06f + 0.14f * rep, y + 0.03f);
                     }
-                    else if (phase == 1) // High-G Squats
+                    else if (phase == 1)
                     {
                         float depth = HumanRepCurve(t, 2.30f, 0.40f, 0.15f, 0.32f);
                         float vibrate = depth > 0.78f ? Mathf.Sin(t * 42f) * 0.014f * tierShake : 0f;
-                        drawLoc = OffsetPos(bldg, vibrate, 0.08f - 0.30f * depth, y + 0.03f);
+                        drawLoc = SafeOffsetPos(bldg, pawn, vibrate, 0.08f - 0.30f * depth, y + 0.03f);
                     }
-                    else // High-G Shadowboxing
+                    else
                     {
                         EvalBoxingCombo(t, out float lunge, out float sideSign, out _, out _, out float footBounce);
-                        drawLoc = OffsetPos(bldg, 0.16f * sideSign * lunge, 0.16f * lunge + 0.04f * footBounce, y + 0.03f);
+                        drawLoc = SafeOffsetPos(bldg, pawn, 0.16f * sideSign * lunge, 0.16f * lunge + 0.04f * footBounce, y + 0.03f);
                     }
                     break;
                 }
@@ -734,20 +760,20 @@ namespace GymExpansion
                 {
                     float breath = Mathf.Sin(t * 1.15f) * 0.018f;
                     if (rot == Rot4.North || rot == Rot4.South)
-                        drawLoc = OffsetPos(bldg, 0f, -0.14f + breath, y);
+                        drawLoc = SafeOffsetPos(bldg, pawn, 0f, -0.14f + breath, y);
                     else if (rot == Rot4.East)
-                        drawLoc = OffsetPos(bldg, -0.14f + breath, 0f, y);
+                        drawLoc = SafeOffsetPos(bldg, pawn, -0.14f + breath, 0f, y);
                     else
-                        drawLoc = OffsetPos(bldg,  0.14f + breath, 0f, y);
+                        drawLoc = SafeOffsetPos(bldg, pawn,  0.14f + breath, 0f, y);
                     break;
                 }
             }
         }
 
-        private static void ApplySpotterPositionAndFacing(Building bldg, GymAnimKind kind, Pawn lifter, ref Vector3 drawLoc, ref Rot4? rotOverride)
+        private static void ApplySpotterPositionAndFacing(Building bldg, Pawn spotter, GymAnimKind kind, Pawn lifter, ref Vector3 drawLoc, ref Rot4? rotOverride)
         {
             Rot4 rot = bldg.Rotation;
-            float t = GetAnimTime(lifter.thingIDNumber); // Synced 100% to the LIFTER'S exact rep phase!
+            float t = GetAnimTime(lifter.thingIDNumber);
             float y = drawLoc.y + 0.05f;
             rotOverride = GetSpotterFacing(bldg, kind);
 
@@ -756,13 +782,15 @@ namespace GymExpansion
                 case GymAnimKind.BenchPress:
                 {
                     float rep = HumanRepCurve(t, 2.35f, 0.28f, 0.15f, 0.43f);
-                    float ready = 1f - rep; // Leans slightly closer over bar as it nears chest!
+                    float ready = 1f - rep;
                     if (rot == Rot4.North)
-                        drawLoc = OffsetPos(bldg, -0.84f + 0.09f * ready, -0.04f, y);
+                        drawLoc = SafeOffsetPos(bldg, spotter, -0.84f + 0.09f * ready, -0.04f, y);
                     else if (rot == Rot4.South)
-                        drawLoc = OffsetPos(bldg,  0.84f - 0.09f * ready, -0.04f, y);
+                        drawLoc = SafeOffsetPos(bldg, spotter,  0.84f - 0.09f * ready, -0.04f, y);
+                    else if (rot == Rot4.East)
+                        drawLoc = SafeOffsetPos(bldg, spotter, 0f,  0.92f - 0.09f * ready, y);
                     else
-                        drawLoc = OffsetPos(bldg, 0f, 0.92f - 0.09f * ready, y);
+                        drawLoc = SafeOffsetPos(bldg, spotter, 0f, -0.92f + 0.09f * ready, y);
                     break;
                 }
                 case GymAnimKind.InclinePress:
@@ -770,28 +798,28 @@ namespace GymExpansion
                     float rep = HumanRepCurve(t, 2.25f, 0.28f, 0.14f, 0.44f);
                     float ready = 1f - rep;
                     if (rot == Rot4.North)
-                        drawLoc = OffsetPos(bldg, -0.78f + 0.08f * ready, 0.18f - 0.04f * ready, y);
+                        drawLoc = SafeOffsetPos(bldg, spotter, -0.78f + 0.08f * ready, 0.18f - 0.04f * ready, y);
                     else if (rot == Rot4.South)
-                        drawLoc = OffsetPos(bldg,  0.78f - 0.08f * ready, 0.18f - 0.04f * ready, y);
+                        drawLoc = SafeOffsetPos(bldg, spotter,  0.78f - 0.08f * ready, 0.18f - 0.04f * ready, y);
+                    else if (rot == Rot4.East)
+                        drawLoc = SafeOffsetPos(bldg, spotter, 0f,  0.94f - 0.08f * ready, y);
                     else
-                        drawLoc = OffsetPos(bldg, 0f, 0.94f - 0.08f * ready, y);
+                        drawLoc = SafeOffsetPos(bldg, spotter, 0f, -0.94f + 0.08f * ready, y);
                     break;
                 }
                 case GymAnimKind.SquatRack:
                 {
-                    // Stands right outside the side cage upright, dipping down smoothly in sync with the squatter!
                     float depth = HumanRepCurve(t, 2.70f, 0.42f, 0.14f, 0.30f);
                     float sqSign = (rot == Rot4.South || rot == Rot4.West) ? -1f : 1f;
-                    drawLoc = OffsetPos(bldg, 1.08f * sqSign, -0.08f - 0.16f * depth, y);
+                    drawLoc = SafeOffsetPos(bldg, spotter, 1.08f * sqSign, -0.08f - 0.16f * depth, y);
                     break;
                 }
                 case GymAnimKind.Deadlift:
                 {
-                    // Stands right at the side edge of the oak platform, hype-nodding at top lockout!
                     float pull = DeadliftCurve(t, 2.75f);
                     float sqSign = (rot == Rot4.South || rot == Rot4.West) ? -1f : 1f;
                     float hype = pull > 0.85f ? Mathf.Abs(Mathf.Sin(t * 14f)) * 0.05f : 0f;
-                    drawLoc = OffsetPos(bldg, 1.06f * sqSign, 0.08f + hype, y);
+                    drawLoc = SafeOffsetPos(bldg, spotter, 1.06f * sqSign, 0.08f + hype, y);
                     break;
                 }
             }
@@ -835,38 +863,17 @@ namespace GymExpansion
                 case GymAnimKind.AbBench:
                 {
                     float rep = HumanRepCurve(t, 1.90f, 0.30f, 0.14f, 0.42f);
-                    if (rot == Rot4.North)
-                    {
-                        // Feet at LEFT rollers, HEAD on RIGHT (+78 deg flat -> +28 deg crunched UP-LEFT toward knees!)
-                        angle = 78f - 50f * rep;
-                        return true;
-                    }
-                    if (rot == Rot4.South)
-                    {
-                        // Feet at RIGHT rollers, HEAD on LEFT (-78 deg flat -> -28 deg crunched UP-RIGHT toward knees!)
-                        angle = -78f + 50f * rep;
-                        return true;
-                    }
-                    // East/West vertical: clean vertical crunch without sideways tipping
+                    if (rot == Rot4.North) { angle =  78f - 50f * rep; return true; }
+                    if (rot == Rot4.South) { angle = -78f + 50f * rep; return true; }
+                    if (rot == Rot4.West)  { angle = 180f; return true; } // Vertical reversed: rollers BOTTOM, head TOP!
                     return false;
                 }
 
                 case GymAnimKind.TBarRow:
                 {
                     float rep = HumanRepCurve(t, 1.95f, 0.26f, 0.16f, 0.44f);
-                    if (rot == Rot4.North)
-                    {
-                        // Facing WEST: hinged forward-left (-22 deg) pulling upright-back (-4 deg) toward chest!
-                        angle = -22f + 18f * rep;
-                        return true;
-                    }
-                    if (rot == Rot4.South)
-                    {
-                        // Facing EAST: hinged forward-right (+22 deg) pulling upright-back (+4 deg) toward chest!
-                        angle = 22f - 18f * rep;
-                        return true;
-                    }
-                    // East/West vertical: clean straight rowing pull
+                    if (rot == Rot4.North) { angle = -22f + 18f * rep; return true; }
+                    if (rot == Rot4.South) { angle =  22f - 18f * rep; return true; }
                     return false;
                 }
 
@@ -883,21 +890,24 @@ namespace GymExpansion
                     float rep = HumanRepCurve(t, 2.35f, 0.28f, 0.15f, 0.43f);
                     if (rot == Rot4.North) { angle = -90f + 3f * rep; return true; } // Head LEFT under bar
                     if (rot == Rot4.South) { angle =  90f - 3f * rep; return true; } // Head RIGHT under bar
-                    return false; // East/West vertical: head already at TOP under bar!
+                    if (rot == Rot4.West)  { angle = 180f; return true; }            // Head BOTTOM under bar!
+                    return false; // East vertical: head TOP under bar!
                 }
 
                 case GymAnimKind.InclinePress:
                 {
                     float rep = HumanRepCurve(t, 2.25f, 0.28f, 0.14f, 0.44f);
-                    if (rot == Rot4.North) { angle = -56f + 5f * rep; return true; } // Head UP-LEFT along blue incline pad
-                    if (rot == Rot4.South) { angle =  56f - 5f * rep; return true; } // Head UP-RIGHT along blue incline pad
-                    return false; // East/West vertical: head already at TOP under bar!
+                    if (rot == Rot4.North) { angle = -56f + 5f * rep; return true; }
+                    if (rot == Rot4.South) { angle =  56f - 5f * rep; return true; }
+                    if (rot == Rot4.West)  { angle = 180f; return true; }            // Head BOTTOM under bar!
+                    return false;
                 }
 
                 case GymAnimKind.IceBath:
                 {
-                    if (rot == Rot4.East) { angle = -90f; return true; } // Lying horizontal, head LEFT toward chiller
-                    if (rot == Rot4.West) { angle =  90f; return true; } // Lying horizontal, head RIGHT toward chiller
+                    if (rot == Rot4.East)  { angle = -90f; return true; } // Lying horizontal, head LEFT toward chiller
+                    if (rot == Rot4.West)  { angle =  90f; return true; } // Lying horizontal, head RIGHT toward chiller
+                    if (rot == Rot4.South) { angle = 180f; return true; } // Lying vertical, head BOTTOM toward chiller
                     return false;
                 }
 
@@ -1202,11 +1212,16 @@ namespace GymExpansion
                         DrawWorldCable(building, 0.42f, 0.00f, hx, hz, altOver - 0.01f, 0.055f, MatSteelMid);
                         DrawWorldBoxOutlined(building, hx, hz, altOver, 0.10f, 0.34f, MatSteelBright);
                     }
-                    else
+                    else if (rot == Rot4.East)
                     {
-                        // East & West vertical: pulls DOWN (-Z) from (-0.14 -> -0.44) toward colonist's chest!
                         float hz = -0.14f - 0.30f * rep;
                         DrawWorldCable(building, 0f, 0.65f, 0f, hz, altOver - 0.01f, 0.055f, MatSteelMid);
+                        DrawWorldBoxOutlined(building, 0f, hz, altOver, 0.36f, 0.10f, MatSteelBright);
+                    }
+                    else
+                    {
+                        float hz = 0.14f + 0.30f * rep;
+                        DrawWorldCable(building, 0f, -0.65f, 0f, hz, altOver - 0.01f, 0.055f, MatSteelMid);
                         DrawWorldBoxOutlined(building, 0f, hz, altOver, 0.36f, 0.10f, MatSteelBright);
                     }
                     break;
@@ -1217,21 +1232,24 @@ namespace GymExpansion
                 {
                     float rep = HumanRepCurve(t, 2.05f, 0.28f, 0.16f, 0.42f);
                     float s = 1f + 0.18f * rep;
-                    if (rot == Rot4.North || rot == Rot4.South)
+                    if (rot == Rot4.North)
                     {
                         DrawWorldBoxOutlined(building, 0f, 0.56f + 0.28f * rep, altMid + 0.02f, 0.46f, 0.16f, MatSteelDark);
                         DrawWorldBoxOutlined(building, 0f, -0.86f - 0.26f * rep, altOver, 0.62f * s, 0.15f * s, MatFoamPad);
                     }
+                    else if (rot == Rot4.South)
+                    {
+                        DrawWorldBoxOutlined(building, 0f, -0.56f - 0.28f * rep, altMid + 0.02f, 0.46f, 0.16f, MatSteelDark);
+                        DrawWorldBoxOutlined(building, 0f,  0.86f + 0.26f * rep, altOver, 0.62f * s, 0.15f * s, MatFoamPad);
+                    }
                     else if (rot == Rot4.East)
                     {
-                        // Left tower weight stack rises + right ankle roller swings UP-RIGHT!
                         DrawWorldBoxOutlined(building, -0.68f, -0.22f + 0.36f * rep, altMid + 0.02f, 0.24f, 0.16f, MatSteelDark);
                         DrawWorldCable(building, 0.42f, -0.42f, 0.56f + 0.26f * rep, -0.46f + 0.26f * rep, altOver - 0.01f, 0.05f, MatSteelMid);
                         DrawWorldBoxOutlined(building, 0.56f + 0.26f * rep, -0.46f + 0.26f * rep, altOver, 0.16f * s, 0.30f * s, MatFoamPad);
                     }
                     else
                     {
-                        // Right tower weight stack rises + left ankle roller swings UP-LEFT!
                         DrawWorldBoxOutlined(building, 0.68f, -0.22f + 0.36f * rep, altMid + 0.02f, 0.24f, 0.16f, MatSteelDark);
                         DrawWorldCable(building, -0.42f, -0.42f, -0.56f - 0.26f * rep, -0.46f + 0.26f * rep, altOver - 0.01f, 0.05f, MatSteelMid);
                         DrawWorldBoxOutlined(building, -0.56f - 0.26f * rep, -0.46f + 0.26f * rep, altOver, 0.16f * s, 0.30f * s, MatFoamPad);
@@ -1243,7 +1261,7 @@ namespace GymExpansion
                 case GymAnimKind.LatPulldown:
                 {
                     float rep = HumanRepCurve(t, 2.25f, 0.28f, 0.16f, 0.43f);
-                    if (rot == Rot4.North || rot == Rot4.South)
+                    if (rot == Rot4.North)
                     {
                         float barZ = 0.02f - 0.54f * rep;
                         float s = 1.18f - 0.14f * rep;
@@ -1252,6 +1270,16 @@ namespace GymExpansion
                         DrawWorldBoxOutlined(building, 0f, barZ, altOver, 0.98f * s, 0.08f * s, MatSteelBright);
                         DrawWorldBoxOutlined(building, -0.44f * s, barZ - 0.02f, altOver + 0.01f, 0.18f * s, 0.09f * s, MatFoamPad);
                         DrawWorldBoxOutlined(building,  0.44f * s, barZ - 0.02f, altOver + 0.01f, 0.18f * s, 0.09f * s, MatFoamPad);
+                    }
+                    else if (rot == Rot4.South)
+                    {
+                        float barZ = -0.02f + 0.54f * rep;
+                        float s = 1.18f - 0.14f * rep;
+                        DrawWorldBoxOutlined(building, 0f, -0.44f - 0.32f * rep, altMid + 0.02f, 0.42f, 0.16f, MatSteelDark);
+                        DrawWorldCable(building, 0f, -0.40f, 0f, barZ, altOver - 0.01f, 0.036f, MatCable);
+                        DrawWorldBoxOutlined(building, 0f, barZ, altOver, 0.98f * s, 0.08f * s, MatSteelBright);
+                        DrawWorldBoxOutlined(building, -0.44f * s, barZ + 0.02f, altOver + 0.01f, 0.18f * s, 0.09f * s, MatFoamPad);
+                        DrawWorldBoxOutlined(building,  0.44f * s, barZ + 0.02f, altOver + 0.01f, 0.18f * s, 0.09f * s, MatFoamPad);
                     }
                     else if (rot == Rot4.East)
                     {
@@ -1288,12 +1316,17 @@ namespace GymExpansion
                         float barZ = 0.02f + 0.36f * rep;
                         DrawSideProfileBarbell(building, 0.14f, barZ, altOver, 0.78f, tiltDeg: -10f, MatPlateRed, MatPlateBlue);
                     }
-                    else
+                    else if (rot == Rot4.East)
                     {
-                        // East & West vertical (1x2): full horizontal barbell pressing straight up off chest!
                         float s = 1f + 0.26f * rep;
                         DrawWorldBox(building, 0f, 0.28f, altOver - 0.02f, 1.35f, 0.16f, MatShadow);
                         DrawWorldBarbell(building, 0f, 0.30f + 0.18f * rep, altOver, 1.46f * s, 0.085f * s, vertical: false, MatPlateRed, MatPlateBlue);
+                    }
+                    else
+                    {
+                        float s = 1f + 0.26f * rep;
+                        DrawWorldBox(building, 0f, -0.28f, altOver - 0.02f, 1.35f, 0.16f, MatShadow);
+                        DrawWorldBarbell(building, 0f, -0.30f - 0.18f * rep, altOver, 1.46f * s, 0.085f * s, vertical: false, MatPlateRed, MatPlateBlue);
                     }
                     break;
                 }
@@ -1314,11 +1347,17 @@ namespace GymExpansion
                         float barZ = 0.10f + 0.34f * rep;
                         DrawSideProfileBarbell(building, barX, barZ, altOver, 0.76f, tiltDeg: -16f, MatPlateBlue, MatPlateIron);
                     }
-                    else
+                    else if (rot == Rot4.East)
                     {
                         float s = 1f + 0.24f * rep;
                         DrawWorldBox(building, 0f, 0.28f, altOver - 0.02f, 1.32f, 0.15f, MatShadow);
                         DrawWorldBarbell(building, 0f, 0.30f + 0.18f * rep, altOver, 1.42f * s, 0.085f * s, vertical: false, MatPlateBlue, MatPlateIron);
+                    }
+                    else
+                    {
+                        float s = 1f + 0.24f * rep;
+                        DrawWorldBox(building, 0f, -0.28f, altOver - 0.02f, 1.32f, 0.15f, MatShadow);
+                        DrawWorldBarbell(building, 0f, -0.30f - 0.18f * rep, altOver, 1.42f * s, 0.085f * s, vertical: false, MatPlateBlue, MatPlateIron);
                     }
                     break;
                 }
@@ -1327,7 +1366,7 @@ namespace GymExpansion
                 case GymAnimKind.Treadmill:
                 {
                     float scroll = (t * 3.4f) % 1f;
-                    if (rot == Rot4.North || rot == Rot4.South)
+                    if (rot == Rot4.North)
                     {
                         for (int i = 0; i < 6; i++)
                         {
@@ -1336,6 +1375,16 @@ namespace GymExpansion
                         }
                         if (Mathf.Sin(t * 6.5f) > 0f)
                             DrawWorldBox(building, 0f, 0.92f, altMid + 0.02f, 0.28f, 0.07f, MatLedGreen);
+                    }
+                    else if (rot == Rot4.South)
+                    {
+                        for (int i = 0; i < 6; i++)
+                        {
+                            float frac = ((i / 6f) + scroll) % 1f;
+                            DrawWorldBox(building, 0f, -0.52f + frac * 1.48f, altMid, 0.72f, 0.052f, MatBeltStrip);
+                        }
+                        if (Mathf.Sin(t * 6.5f) > 0f)
+                            DrawWorldBox(building, 0f, -0.92f, altMid + 0.02f, 0.28f, 0.07f, MatLedGreen);
                     }
                     else if (rot == Rot4.East)
                     {
@@ -1366,7 +1415,7 @@ namespace GymExpansion
                 case GymAnimKind.CableCrossover:
                 {
                     float rep = HumanRepCurve(t, 2.15f, 0.28f, 0.18f, 0.42f);
-                    if (rot == Rot4.North || rot == Rot4.South)
+                    if (rot == Rot4.North)
                     {
                         float handX = Mathf.Lerp(0.76f, 0.15f, rep);
                         float handZ = -0.18f - 0.22f * rep;
@@ -1375,11 +1424,20 @@ namespace GymExpansion
                         DrawWorldBoxOutlined(building, -handX, handZ, altOver + 0.02f, 0.10f, 0.10f, MatSteelBright);
                         DrawWorldBoxOutlined(building,  handX, handZ, altOver + 0.02f, 0.10f, 0.10f, MatSteelBright);
                     }
+                    else if (rot == Rot4.South)
+                    {
+                        float handX = Mathf.Lerp(0.76f, 0.15f, rep);
+                        float handZ =  0.18f + 0.22f * rep;
+                        DrawWorldCable(building, -1.18f, -0.32f, -handX, handZ, altOver + 0.01f, 0.035f, MatCable);
+                        DrawWorldCable(building,  1.18f, -0.32f,  handX, handZ, altOver + 0.01f, 0.035f, MatCable);
+                        DrawWorldBoxOutlined(building, -handX, handZ, altOver + 0.02f, 0.10f, 0.10f, MatSteelBright);
+                        DrawWorldBoxOutlined(building,  handX, handZ, altOver + 0.02f, 0.10f, 0.10f, MatSteelBright);
+                    }
                     else
                     {
-                        float dirX = rot == Rot4.East ? 1f : -1f;
+                        float dirX = rot == Rot4.East ? -1f : 1f;
                         float handZ = Mathf.Lerp(0.72f, 0.15f, rep);
-                        float handX = dirX * (0.08f + 0.24f * rep);
+                        float handX = dirX * (0.14f + 0.22f * rep);
                         DrawWorldCable(building, 0f,  0.96f, handX,  handZ, altOver + 0.01f, 0.035f, MatCable);
                         DrawWorldCable(building, 0f, -0.96f, handX, -handZ, altOver + 0.01f, 0.035f, MatCable);
                         DrawWorldBoxOutlined(building, handX,  handZ, altOver + 0.02f, 0.10f, 0.10f, MatSteelBright);
@@ -1392,10 +1450,15 @@ namespace GymExpansion
                 case GymAnimKind.IceBath:
                 {
                     float wave = Mathf.Sin(t * 4.5f) * 0.06f;
-                    if (rot == Rot4.North || rot == Rot4.South)
+                    if (rot == Rot4.North)
                     {
                         DrawWorldBox(building, 0f, -0.50f + wave, altOver - 0.02f, 0.62f, 0.055f, MatIceRipple);
                         DrawWorldBox(building, 0f,  0.14f - wave, altOver - 0.02f, 0.58f, 0.05f,  MatIceRipple);
+                    }
+                    else if (rot == Rot4.South)
+                    {
+                        DrawWorldBox(building, 0f,  0.50f - wave, altOver - 0.02f, 0.62f, 0.055f, MatIceRipple);
+                        DrawWorldBox(building, 0f, -0.14f + wave, altOver - 0.02f, 0.58f, 0.05f,  MatIceRipple);
                     }
                     else
                     {
@@ -1406,14 +1469,32 @@ namespace GymExpansion
                     break;
                 }
 
-                // ---- SQUARE MACHINES ----
+                // ---- SQUARE & STANDING MACHINES (TRUE 4-DIRECTION OVERLAYS!) ----
 
                 case GymAnimKind.DumbbellRack:
                 {
                     float leftCurl = HumanRepCurve(t, 2.0f, 0.30f, 0.14f, 0.42f);
                     float rightCurl = HumanRepCurve(t + 1.0f, 2.0f, 0.30f, 0.14f, 0.42f);
-                    DrawWorldDumbbell(building, -0.34f, -0.90f + 0.32f * leftCurl, altOver, 1f + 0.22f * leftCurl);
-                    DrawWorldDumbbell(building,  0.34f, -0.90f + 0.32f * rightCurl, altOver, 1f + 0.22f * rightCurl);
+                    if (rot == Rot4.North)
+                    {
+                        DrawWorldDumbbell(building, -0.34f, -0.84f + 0.30f * leftCurl,  altOver, 1f + 0.22f * leftCurl);
+                        DrawWorldDumbbell(building,  0.34f, -0.84f + 0.30f * rightCurl, altOver, 1f + 0.22f * rightCurl);
+                    }
+                    else if (rot == Rot4.South)
+                    {
+                        DrawWorldDumbbell(building, -0.34f,  0.74f + 0.26f * leftCurl,  altOver, 1f + 0.22f * leftCurl);
+                        DrawWorldDumbbell(building,  0.34f,  0.74f + 0.26f * rightCurl, altOver, 1f + 0.22f * rightCurl);
+                    }
+                    else if (rot == Rot4.East)
+                    {
+                        DrawWorldDumbbell(building, -0.78f + 0.22f * leftCurl,  -0.28f, altOver, 1f + 0.20f * leftCurl);
+                        DrawWorldDumbbell(building, -0.78f + 0.22f * rightCurl,  0.28f, altOver, 1f + 0.20f * rightCurl);
+                    }
+                    else
+                    {
+                        DrawWorldDumbbell(building,  0.78f - 0.22f * leftCurl,  -0.28f, altOver, 1f + 0.20f * leftCurl);
+                        DrawWorldDumbbell(building,  0.78f - 0.22f * rightCurl,  0.28f, altOver, 1f + 0.20f * rightCurl);
+                    }
                     break;
                 }
                 case GymAnimKind.SquatRack:
@@ -1445,12 +1526,32 @@ namespace GymExpansion
                 }
                 case GymAnimKind.LegPress:
                 {
-                    // Clean silver foot-sled highlight sliding up/down along the chrome rails (no bulky duplicate red plates!)
                     float rep = HumanRepCurve(t, 2.45f, 0.30f, 0.15f, 0.42f);
-                    float sledZ = 0.02f + 0.46f * rep;
                     float s = 0.98f + 0.15f * rep;
-                    DrawWorldBox(building, 0f, sledZ - 0.07f, altOver - 0.02f, 0.90f * s, 0.24f * s, MatShadow);
-                    DrawWorldBoxOutlined(building, 0f, sledZ, altOver, 0.86f * s, 0.26f * s, MatSteelBright);
+                    if (rot == Rot4.North)
+                    {
+                        float sledZ = 0.02f + 0.46f * rep;
+                        DrawWorldBox(building, 0f, sledZ - 0.07f, altOver - 0.02f, 0.90f * s, 0.24f * s, MatShadow);
+                        DrawWorldBoxOutlined(building, 0f, sledZ, altOver, 0.86f * s, 0.26f * s, MatSteelBright);
+                    }
+                    else if (rot == Rot4.South)
+                    {
+                        float sledZ = -0.02f - 0.46f * rep;
+                        DrawWorldBox(building, 0f, sledZ + 0.07f, altOver - 0.02f, 0.90f * s, 0.24f * s, MatShadow);
+                        DrawWorldBoxOutlined(building, 0f, sledZ, altOver, 0.86f * s, 0.26f * s, MatSteelBright);
+                    }
+                    else if (rot == Rot4.East)
+                    {
+                        float sledX = 0.02f + 0.46f * rep;
+                        DrawWorldBox(building, sledX - 0.07f, 0f, altOver - 0.02f, 0.24f * s, 0.90f * s, MatShadow);
+                        DrawWorldBoxOutlined(building, sledX, 0f, altOver, 0.26f * s, 0.86f * s, MatSteelBright);
+                    }
+                    else
+                    {
+                        float sledX = -0.02f - 0.46f * rep;
+                        DrawWorldBox(building, sledX + 0.07f, 0f, altOver - 0.02f, 0.24f * s, 0.90f * s, MatShadow);
+                        DrawWorldBoxOutlined(building, sledX, 0f, altOver, 0.26f * s, 0.86f * s, MatSteelBright);
+                    }
                     break;
                 }
                 case GymAnimKind.PreacherCurl:
@@ -1458,23 +1559,53 @@ namespace GymExpansion
                     // Static EZ-bar hidden by _Active!
                     float rep = HumanRepCurve(t, 2.15f, 0.30f, 0.16f, 0.42f);
                     float s = 0.96f + 0.22f * rep;
-                    DrawWorldBarbell(building, 0f, -0.38f + 0.44f * rep, altOver, 0.96f * s, 0.08f * s, vertical: false, MatPlateIron, MatSteelMid);
+                    if (rot == Rot4.North)
+                        DrawWorldBarbell(building, 0f, -0.32f + 0.38f * rep, altOver, 0.94f * s, 0.08f * s, vertical: false, MatPlateIron, MatSteelMid);
+                    else if (rot == Rot4.South)
+                        DrawWorldBarbell(building, 0f,  0.32f - 0.38f * rep, altOver, 0.94f * s, 0.08f * s, vertical: false, MatPlateIron, MatSteelMid);
+                    else if (rot == Rot4.East)
+                        DrawWorldBarbell(building, -0.32f + 0.38f * rep, 0f, altOver, 0.90f * s, 0.08f * s, vertical: true, MatPlateIron, MatSteelMid);
+                    else
+                        DrawWorldBarbell(building,  0.32f - 0.38f * rep, 0f, altOver, 0.90f * s, 0.08f * s, vertical: true, MatPlateIron, MatSteelMid);
                     break;
                 }
                 case GymAnimKind.PunchingBag:
                 {
-                    // Static bag hidden by _Active! Draw live swinging heavy bag EVERY frame!
+                    // Static bag hidden by _Active! Swings accurately away from the boxer in ALL 4 directions!
                     EvalBoxingCombo(t, out _, out float sideSign, out float recoil, out float flash, out _);
                     float idleSway = Mathf.Sin(t * 2.6f) * 0.03f;
-                    float anchorX = 0.14f * sqSign;
-                    float bagX = anchorX + idleSway + 0.09f * sideSign * recoil;
-                    float bagZ = 0.08f + 0.26f * recoil;
-                    float s = 1f + 0.15f * recoil;
+                    float anchorX = (rot == Rot4.North || rot == Rot4.West) ? 0.14f : -0.14f;
+                    float bagX, bagZ, flashX, flashZ;
+                    if (rot == Rot4.North)
+                    {
+                        bagX = anchorX + idleSway + 0.09f * sideSign * recoil;
+                        bagZ = 0.08f + 0.24f * recoil;
+                        flashX = bagX; flashZ = bagZ - 0.26f;
+                    }
+                    else if (rot == Rot4.South)
+                    {
+                        bagX = anchorX + idleSway - 0.09f * sideSign * recoil;
+                        bagZ = 0.08f - 0.24f * recoil;
+                        flashX = bagX; flashZ = bagZ + 0.26f;
+                    }
+                    else if (rot == Rot4.East)
+                    {
+                        bagX = anchorX + 0.24f * recoil;
+                        bagZ = 0.06f + 0.07f * sideSign * recoil + idleSway;
+                        flashX = bagX - 0.20f; flashZ = bagZ;
+                    }
+                    else
+                    {
+                        bagX = anchorX - 0.24f * recoil;
+                        bagZ = 0.06f - 0.07f * sideSign * recoil + idleSway;
+                        flashX = bagX + 0.20f; flashZ = bagZ;
+                    }
+                    float s = 1f + 0.14f * recoil;
                     DrawWorldCable(building, anchorX, 0.62f, bagX, bagZ + 0.30f * s, altOver - 0.01f, 0.045f, MatSteelMid);
                     DrawWorldBoxOutlined(building, bagX, bagZ, altOver, 0.42f * s, 0.72f * s, MatPlateRed);
                     DrawWorldBox(building, bagX, bagZ - 0.02f, altOver + 0.01f, 0.40f * s, 0.17f * s, MatCreamBand);
                     if (flash > 0.05f)
-                        DrawWorldBox(building, bagX, bagZ - 0.26f, altOver + 0.02f, 0.32f * flash, 0.16f * flash, MatImpactFlash);
+                        DrawWorldBox(building, flashX, flashZ, altOver + 0.02f, 0.30f * flash, 0.18f * flash, MatImpactFlash);
                     break;
                 }
                 case GymAnimKind.Sauna:
@@ -1484,27 +1615,36 @@ namespace GymExpansion
                     break;
                 }
 
-                // ================= v1.1 ERAS OF IRON LIVE EQUIPMENT OVERLAYS =================
+                // ================= v1.1 ERAS OF IRON LIVE EQUIPMENT OVERLAYS (4-DIRECTIONAL!) =================
                 case GymAnimKind.AtlasStone:
                 {
-                    // Static boulder hidden by _Active! Draw rough-hewn Atlas boulder hoisted right in front of lifter onto pedestal!
                     float pull = DeadliftCurve(t, 2.85f);
-                    float stoneZ = -0.34f + 0.56f * pull;
                     float s = 0.94f + 0.20f * pull;
-                    DrawWorldBox(building, 0f, -0.40f, altMid, 0.54f, 0.20f, MatShadow);
-                    DrawWorldBoxOutlined(building, 0f, stoneZ, altOver, 0.54f * s, 0.50f * s, MatStoneBody);
-                    DrawWorldBox(building, -0.06f * s, stoneZ + 0.08f * s, altOver + 0.01f, 0.28f * s, 0.20f * s, MatStoneHi);
+                    float sx = 0f, sz = 0f;
+                    if (rot == Rot4.North)      { sz = -0.34f + 0.54f * pull; }
+                    else if (rot == Rot4.South) { sz =  0.34f - 0.54f * pull; }
+                    else if (rot == Rot4.East)  { sx = -0.34f + 0.50f * pull; sz = 0.16f * pull; }
+                    else                        { sx =  0.34f - 0.50f * pull; sz = 0.16f * pull; }
+                    DrawWorldBox(building, sx * 0.7f, sz - 0.10f, altMid, 0.50f, 0.20f, MatShadow);
+                    DrawWorldBoxOutlined(building, sx, sz, altOver, 0.54f * s, 0.50f * s, MatStoneBody);
+                    DrawWorldBox(building, sx - 0.06f * s, sz + 0.08f * s, altOver + 0.01f, 0.28f * s, 0.20f * s, MatStoneHi);
                     break;
                 }
                 case GymAnimKind.LogPress:
                 {
-                    // Static timber log hidden by _Active! Draw heavy overhead-pressing timber log with hemp rope rings!
                     float rep = HumanRepCurve(t, 2.40f, 0.28f, 0.16f, 0.42f);
                     float s = 0.96f + 0.16f * rep;
-                    bool vert = (rot == Rot4.East || rot == Rot4.West);
-                    if (!vert)
+                    if (rot == Rot4.North)
                     {
                         float logZ = -0.30f + 0.54f * rep;
+                        DrawWorldBoxOutlined(building, 0f, logZ, altOver, 1.56f * s, 0.28f * s, MatTimberWood);
+                        DrawWorldBox(building, 0f, logZ - 0.05f * s, altOver + 0.008f, 1.50f * s, 0.07f * s, MatTimberDark);
+                        DrawWorldBoxOutlined(building, -0.52f * s, logZ, altOver + 0.012f, 0.12f * s, 0.30f * s, MatHempRope);
+                        DrawWorldBoxOutlined(building,  0.52f * s, logZ, altOver + 0.012f, 0.12f * s, 0.30f * s, MatHempRope);
+                    }
+                    else if (rot == Rot4.South)
+                    {
+                        float logZ = 0.30f - 0.54f * rep;
                         DrawWorldBoxOutlined(building, 0f, logZ, altOver, 1.56f * s, 0.28f * s, MatTimberWood);
                         DrawWorldBox(building, 0f, logZ - 0.05f * s, altOver + 0.008f, 1.50f * s, 0.07f * s, MatTimberDark);
                         DrawWorldBoxOutlined(building, -0.52f * s, logZ, altOver + 0.012f, 0.12f * s, 0.30f * s, MatHempRope);
@@ -1530,18 +1670,41 @@ namespace GymExpansion
                 }
                 case GymAnimKind.BurlapSandbag:
                 {
-                    // Static burlap bag hidden by _Active! Draw live swinging burlap punching bag & hemp rope connected cleanly to top beam!
+                    // Static burlap bag hidden by _Active! Swings accurately away from the boxer in ALL 4 directions!
                     EvalBoxingCombo(t, out _, out float sideSign, out float recoil, out float flash, out _);
                     float idleSway = Mathf.Sin(t * 2.5f) * 0.03f;
-                    float anchorX = 0.26f * sqSign;
-                    float bagX = anchorX + idleSway + 0.09f * sideSign * recoil;
-                    float bagZ = -0.04f + 0.24f * recoil;
+                    float anchorX = (rot == Rot4.North || rot == Rot4.West) ? 0.26f : -0.26f;
+                    float bagX, bagZ, flashX, flashZ;
+                    if (rot == Rot4.North)
+                    {
+                        bagX = anchorX + idleSway + 0.09f * sideSign * recoil;
+                        bagZ = -0.04f + 0.24f * recoil;
+                        flashX = bagX; flashZ = bagZ - 0.24f;
+                    }
+                    else if (rot == Rot4.South)
+                    {
+                        bagX = anchorX + idleSway - 0.09f * sideSign * recoil;
+                        bagZ = -0.04f - 0.24f * recoil;
+                        flashX = bagX; flashZ = bagZ + 0.24f;
+                    }
+                    else if (rot == Rot4.East)
+                    {
+                        bagX = anchorX + 0.24f * recoil;
+                        bagZ = -0.04f + 0.07f * sideSign * recoil + idleSway;
+                        flashX = bagX - 0.20f; flashZ = bagZ;
+                    }
+                    else
+                    {
+                        bagX = anchorX - 0.24f * recoil;
+                        bagZ = -0.04f - 0.07f * sideSign * recoil + idleSway;
+                        flashX = bagX + 0.20f; flashZ = bagZ;
+                    }
                     float s = 1f + 0.14f * recoil;
                     DrawWorldCable(building, anchorX, 0.68f, bagX, bagZ + 0.30f * s, altOver - 0.01f, 0.055f, MatHempRope);
                     DrawWorldBoxOutlined(building, bagX, bagZ, altOver, 0.40f * s, 0.68f * s, MatBurlap);
                     DrawWorldBox(building, bagX, bagZ, altOver + 0.01f, 0.05f * s, 0.58f * s, MatBurlapSeam);
                     if (flash > 0.05f)
-                        DrawWorldBox(building, bagX, bagZ - 0.24f, altOver + 0.02f, 0.30f * flash, 0.15f * flash, MatImpactFlash);
+                        DrawWorldBox(building, flashX, flashZ, altOver + 0.02f, 0.28f * flash, 0.16f * flash, MatImpactFlash);
                     break;
                 }
                 case GymAnimKind.GravityChamber:

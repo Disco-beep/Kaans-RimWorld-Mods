@@ -763,6 +763,164 @@ namespace GymExpansion
             waterRetentionOffset = Mathf.Clamp(waterRetentionOffset + deltaFraction, -0.055f, 0.045f);
         }
 
+        // === EXACT DEV-MODE PRECISION SETTERS (Bypass metabolism/leptin scaling so +1/-1 and sliders hit exact values!) ===
+
+        public float DevMinHeightCm => 125f * RaceHeightMultiplier;
+        public float DevMaxHeightCm => 245f * RaceHeightMultiplier;
+        public float DevMinMuscleKg => HumanIdealMuscleKg * 0.58f * AdultBodySizeScale;
+        public float DevMaxMuscleKg => HumanIdealMuscleKg * 2.35f * AdultBodySizeScale;
+        public float DevMinFatKg
+        {
+            get
+            {
+                float leanMass = HumanLeanBaseMassKg + muscleMassKg;
+                float minPct = EssentialBodyFatFloorFraction;
+                return leanMass * (minPct / (1f - minPct)) * AdultBodySizeScale;
+            }
+        }
+        public float DevMaxFatKg => HumanIdealWeightKg * 0.95f * AdultBodySizeScale;
+        public float DevMinTotalWeightKg
+        {
+            get
+            {
+                float minM = HumanIdealMuscleKg * 0.58f;
+                float lean = HumanLeanBaseMassKg + minM;
+                float minPct = EssentialBodyFatFloorFraction;
+                float minF = lean * (minPct / (1f - minPct));
+                return Mathf.Max(20f, lean + minF + HumanWaterShiftKg) * AdultBodySizeScale;
+            }
+        }
+        public float DevMaxTotalWeightKg => (HumanLeanBaseMassKg + HumanIdealMuscleKg * 2.35f + HumanIdealWeightKg * 0.95f + HumanWaterShiftKg) * AdultBodySizeScale;
+
+        public void DevSetExactHeightCm(float targetDisplayedCm)
+        {
+            EnsureInitialized();
+            float raceMult = Mathf.Max(0.1f, RaceHeightMultiplier);
+            float baseTarget = targetDisplayedCm / raceMult;
+            float age = Pawn?.ageTracker?.AgeBiologicalYearsFloat ?? 25f;
+            if (age < 18f && age > 0.1f)
+            {
+                float f = Mathf.Pow(Mathf.Clamp01(age / 18f), 0.62f);
+                if (f > 0.05f) baseTarget = 50f + (baseTarget - 50f) / f;
+            }
+            geneticAdultHeightCm = Mathf.Clamp(baseTarget, 125f, 245f);
+            DevClampMassesPrecise();
+            RefreshDevVisuals();
+        }
+
+        public void DevSetExactMuscleKg(float targetDisplayedMuscleKg)
+        {
+            EnsureInitialized();
+            float scale = Mathf.Max(0.1f, AdultBodySizeScale);
+            float minM = HumanIdealMuscleKg * 0.58f;
+            float maxM = HumanIdealMuscleKg * 2.35f;
+            muscleMassKg = Mathf.Clamp(targetDisplayedMuscleKg / scale, minM, maxM);
+            DevClampMassesPrecise();
+            RefreshDevVisuals();
+        }
+
+        public void DevSetExactFatKg(float targetDisplayedFatKg)
+        {
+            EnsureInitialized();
+            float scale = Mathf.Max(0.1f, AdultBodySizeScale);
+            float leanMass = HumanLeanBaseMassKg + muscleMassKg;
+            float minPct = EssentialBodyFatFloorFraction;
+            float minF = leanMass * (minPct / (1f - minPct));
+            float maxF = HumanIdealWeightKg * 0.95f;
+            fatMassKg = Mathf.Clamp(targetDisplayedFatKg / scale, minF, maxF);
+            RefreshDevVisuals();
+        }
+
+        public void DevSetExactTotalWeightKg(float targetDisplayedWeightKg)
+        {
+            EnsureInitialized();
+            float scale = Mathf.Max(0.1f, AdultBodySizeScale);
+            float targetHumanTotal = targetDisplayedWeightKg / scale;
+            float desiredSoft = targetHumanTotal - HumanLeanBaseMassKg - HumanWaterShiftKg;
+
+            float minM = HumanIdealMuscleKg * 0.58f;
+            float maxM = HumanIdealMuscleKg * 2.35f;
+            float maxF = HumanIdealWeightKg * 0.95f;
+
+            float curSoft = Mathf.Max(1f, muscleMassKg + fatMassKg);
+            float mShare = Mathf.Clamp(muscleMassKg / curSoft, 0.20f, 0.85f);
+
+            float newM = Mathf.Clamp(desiredSoft * mShare, minM, maxM);
+            float lean = HumanLeanBaseMassKg + newM;
+            float minPct = EssentialBodyFatFloorFraction;
+            float minF = lean * (minPct / (1f - minPct));
+            float newF = Mathf.Clamp(desiredSoft - newM, minF, maxF);
+
+            // Second pass: if fat hit a clamp bound, absorb remaining delta into muscle cleanly
+            float diff = desiredSoft - (newM + newF);
+            if (Mathf.Abs(diff) > 0.02f)
+            {
+                newM = Mathf.Clamp(newM + diff, minM, maxM);
+                lean = HumanLeanBaseMassKg + newM;
+                minF = lean * (minPct / (1f - minPct));
+                newF = Mathf.Clamp(desiredSoft - newM, minF, maxF);
+            }
+
+            muscleMassKg = newM;
+            fatMassKg = newF;
+            RefreshDevVisuals();
+        }
+
+        public void DevSetWaterOffsetPercent(float offsetPercent)
+        {
+            EnsureInitialized();
+            waterRetentionOffset = Mathf.Clamp(offsetPercent / 100f, -0.055f, 0.045f);
+            RefreshDevVisuals();
+        }
+
+        public void DevApplyPreset(string presetKey)
+        {
+            EnsureInitialized();
+            switch (presetKey)
+            {
+                case "Natural":
+                    muscleMassKg = HumanIdealMuscleKg;
+                    fatMassKg = HumanIdealFatKg;
+                    waterRetentionOffset = 0f;
+                    break;
+                case "LeanAthlete":
+                    muscleMassKg = HumanIdealMuscleKg * 1.18f;
+                    fatMassKg = (HumanLeanBaseMassKg + muscleMassKg) * (IsFemale ? 0.19f / 0.81f : 0.115f / 0.885f);
+                    waterRetentionOffset = -0.015f;
+                    break;
+                case "Bodybuilder":
+                    muscleMassKg = HumanIdealMuscleKg * 1.62f;
+                    fatMassKg = (HumanLeanBaseMassKg + muscleMassKg) * (IsFemale ? 0.165f / 0.835f : 0.095f / 0.905f);
+                    waterRetentionOffset = 0.015f;
+                    break;
+                case "Powerlifter":
+                    muscleMassKg = HumanIdealMuscleKg * 1.48f;
+                    fatMassKg = (HumanLeanBaseMassKg + muscleMassKg) * (IsFemale ? 0.32f / 0.68f : 0.26f / 0.74f);
+                    waterRetentionOffset = 0.025f;
+                    break;
+            }
+            DevClampMassesPrecise();
+            RefreshDevVisuals();
+        }
+
+        private void DevClampMassesPrecise()
+        {
+            float minM = HumanIdealMuscleKg * 0.58f;
+            float maxM = HumanIdealMuscleKg * 2.35f;
+            muscleMassKg = Mathf.Clamp(muscleMassKg, minM, maxM);
+            float leanMass = HumanLeanBaseMassKg + muscleMassKg;
+            float minPct = EssentialBodyFatFloorFraction;
+            float minF = leanMass * (minPct / (1f - minPct));
+            float maxF = HumanIdealWeightKg * 0.95f;
+            fatMassKg = Mathf.Clamp(fatMassKg, minF, maxF);
+        }
+
+        private void RefreshDevVisuals()
+        {
+            TryUpdateDynamicBodyType();
+            Pawn?.Drawer?.renderer?.SetAllGraphicsDirty();
+        }
+
         public float EstimateMachinePerformance(GymAnimKind kind)
         {
             float basePower = MuscleMassKg * 2.05f + (TotalWeightKg * 0.25f);

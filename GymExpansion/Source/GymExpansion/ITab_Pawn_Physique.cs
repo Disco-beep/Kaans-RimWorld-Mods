@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.Globalization;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -168,51 +170,30 @@ namespace GymExpansion
             {
                 curY += 6f;
                 float btnW = (outer.width - 15f) / 4f;
-                if (Widgets.ButtonText(new Rect(outer.x, curY, btnW, 24f), "+4kg Mus"))
+                if (Widgets.ButtonText(new Rect(outer.x, curY, btnW, 23f), "-1cm Hgt"))
                 {
-                    phys.ModifyMuscle(4f, respectCap: false);
-                    phys.TryUpdateDynamicBodyType();
+                    phys.DevSetExactHeightCm(phys.CurrentHeightCm - 1f);
                 }
-                if (Widgets.ButtonText(new Rect(outer.x + btnW + 5f, curY, btnW, 24f), "-4kg Mus"))
+                if (Widgets.ButtonText(new Rect(outer.x + btnW + 5f, curY, btnW, 23f), "+1cm Hgt"))
                 {
-                    phys.ModifyMuscle(-4f, respectCap: false);
-                    phys.TryUpdateDynamicBodyType();
+                    phys.DevSetExactHeightCm(phys.CurrentHeightCm + 1f);
                 }
-                if (Widgets.ButtonText(new Rect(outer.x + (btnW + 5f) * 2f, curY, btnW, 24f), "+4kg Fat"))
+                if (Widgets.ButtonText(new Rect(outer.x + (btnW + 5f) * 2f, curY, btnW, 23f), "-1kg Wgt"))
                 {
-                    phys.ModifyFat(4f);
-                    phys.TryUpdateDynamicBodyType();
+                    phys.DevSetExactTotalWeightKg(phys.TotalWeightKg - 1f);
                 }
-                if (Widgets.ButtonText(new Rect(outer.x + (btnW + 5f) * 3f, curY, btnW, 24f), "-4kg Fat"))
+                if (Widgets.ButtonText(new Rect(outer.x + (btnW + 5f) * 3f, curY, btnW, 23f), "+1kg Wgt"))
                 {
-                    phys.ModifyFat(-4f);
-                    phys.TryUpdateDynamicBodyType();
+                    phys.DevSetExactTotalWeightKg(phys.TotalWeightKg + 1f);
                 }
 
-                // Second DevMode row: Height & Balanced Weight controls!
-                curY += 28f;
-                if (Widgets.ButtonText(new Rect(outer.x, curY, btnW, 24f), "+5cm Hgt"))
+                curY += 27f;
+                GUI.color = new Color(1f, 0.90f, 0.52f);
+                if (Widgets.ButtonText(new Rect(outer.x, curY, outer.width, 26f), "GymExp_DevOpenEditor".Translate()))
                 {
-                    phys.GeneticAdultHeightCm += 5f;
-                    pawn.Drawer?.renderer?.SetAllGraphicsDirty();
+                    Find.WindowStack.Add(new Dialog_DevPhysiqueEditor(pawn, phys));
                 }
-                if (Widgets.ButtonText(new Rect(outer.x + btnW + 5f, curY, btnW, 24f), "-5cm Hgt"))
-                {
-                    phys.GeneticAdultHeightCm -= 5f;
-                    pawn.Drawer?.renderer?.SetAllGraphicsDirty();
-                }
-                if (Widgets.ButtonText(new Rect(outer.x + (btnW + 5f) * 2f, curY, btnW, 24f), "+5kg Wgt"))
-                {
-                    phys.ModifyMuscle(3f, respectCap: false);
-                    phys.ModifyFat(2f);
-                    phys.TryUpdateDynamicBodyType();
-                }
-                if (Widgets.ButtonText(new Rect(outer.x + (btnW + 5f) * 3f, curY, btnW, 24f), "-5kg Wgt"))
-                {
-                    phys.ModifyMuscle(-3f, respectCap: false);
-                    phys.ModifyFat(-2f);
-                    phys.TryUpdateDynamicBodyType();
-                }
+                GUI.color = Color.white;
             }
         }
 
@@ -315,6 +296,227 @@ namespace GymExpansion
                 "GymExp_AllPRsFooter".Translate(phys.PowerliftingTotalKg.ToString("F1"), phys.TotalWorkoutsCompleted));
             GUI.color = Color.white;
             Text.Font = GameFont.Small;
+        }
+    }
+
+    /// <summary>
+    /// Precision Dev-Mode Physique Editor with smooth sliders, -5/-1/+1/+5 exact steppers,
+    /// direct numeric input fields, live body/visual preview, and quick physique presets.
+    /// </summary>
+    public class Dialog_DevPhysiqueEditor : Window
+    {
+        private readonly Pawn pawn;
+        private readonly CompPhysique phys;
+
+        private string heightBuf;
+        private string weightBuf;
+        private string muscleBuf;
+        private string fatBuf;
+        private string waterBuf;
+
+        public override Vector2 InitialSize => new Vector2(620f, 545f);
+
+        public Dialog_DevPhysiqueEditor(Pawn pawn, CompPhysique phys)
+        {
+            this.pawn = pawn;
+            this.phys = phys;
+            doCloseX = true;
+            doCloseButton = true;
+            closeOnClickedOutside = false;
+            absorbInputAroundWindow = false;
+            draggable = true;
+            SyncBuffers();
+        }
+
+        private void SyncBuffers()
+        {
+            if (phys == null) return;
+            phys.EnsureInitialized();
+            heightBuf = phys.CurrentHeightCm.ToString("F1", CultureInfo.InvariantCulture);
+            weightBuf = phys.TotalWeightKg.ToString("F1", CultureInfo.InvariantCulture);
+            muscleBuf = phys.MuscleMassKg.ToString("F1", CultureInfo.InvariantCulture);
+            fatBuf    = phys.FatMassKg.ToString("F1", CultureInfo.InvariantCulture);
+            waterBuf  = (phys.WaterRetentionOffset * 100f).ToString("F1", CultureInfo.InvariantCulture);
+        }
+
+        public override void DoWindowContents(Rect inRect)
+        {
+            if (pawn == null || pawn.Destroyed || phys == null)
+            {
+                Close();
+                return;
+            }
+            phys.EnsureInitialized();
+
+            float y = inRect.y;
+
+            // Header
+            Text.Font = GameFont.Medium;
+            GUI.color = new Color(0.98f, 0.86f, 0.44f);
+            Widgets.Label(new Rect(inRect.x, y, inRect.width, 30f), "GymExp_DevEditorTitle".Translate(pawn.LabelShortCap));
+            GUI.color = Color.white;
+            y += 30f;
+
+            Text.Font = GameFont.Tiny;
+            GUI.color = new Color(0.75f, 0.79f, 0.84f);
+            Widgets.Label(new Rect(inRect.x, y, inRect.width, 20f), "GymExp_DevEditorHint".Translate());
+            GUI.color = Color.white;
+            Text.Font = GameFont.Small;
+            y += 22f;
+
+            // Live Summary Readout Box
+            Rect summaryRect = new Rect(inRect.x, y, inRect.width, 50f);
+            Widgets.DrawBoxSolid(summaryRect, new Color(0.12f, 0.14f, 0.17f));
+            Widgets.DrawBox(summaryRect);
+
+            float hCm = phys.CurrentHeightCm;
+            float totalIn = hCm / 2.54f;
+            int ft = Mathf.FloorToInt(totalIn / 12f);
+            int inch = Mathf.RoundToInt(totalIn - ft * 12f);
+            if (inch == 12) { ft++; inch = 0; }
+            float wKg = phys.TotalWeightKg;
+            float wLb = wKg * 2.20462f;
+
+            GUI.color = phys.CategoryColor;
+            Widgets.Label(new Rect(summaryRect.x + 10f, summaryRect.y + 5f, summaryRect.width - 20f, 22f),
+                $"{hCm:F1} cm ({ft}'{inch}\")   |   {wKg:F1} kg ({wLb:F0} lb)   |   BMI {phys.BMI:F1}   —   {phys.CategoryLabel}");
+            GUI.color = new Color(0.78f, 0.84f, 0.90f);
+            Text.Font = GameFont.Tiny;
+            Widgets.Label(new Rect(summaryRect.x + 10f, summaryRect.y + 27f, summaryRect.width - 20f, 18f),
+                $"Muscle: {phys.MuscleMassKg:F1} kg ({phys.MusclePercent:F1}%)   |   Body Fat: {phys.FatMassKg:F1} kg ({phys.BodyFatPercent:F1}%)   |   Body Water: {phys.BodyWaterKg:F1} kg ({phys.BodyWaterPercent:F1}% — {phys.HydrationStatusLabel})");
+            GUI.color = Color.white;
+            Text.Font = GameFont.Small;
+            y += 60f;
+
+            // 1. Height (cm)
+            DrawPrecisionRow(inRect.x, ref y, inRect.width,
+                "GymExp_DevRow_Height".Translate(),
+                $"{phys.CurrentHeightCm:F1} cm",
+                phys.CurrentHeightCm, phys.DevMinHeightCm, phys.DevMaxHeightCm,
+                1f, 5f, 0.5f, ref heightBuf,
+                val => { phys.DevSetExactHeightCm(val); SyncBuffers(); });
+
+            // 2. Total Weight (kg)
+            DrawPrecisionRow(inRect.x, ref y, inRect.width,
+                "GymExp_DevRow_Weight".Translate(),
+                $"{phys.TotalWeightKg:F1} kg ({wLb:F0} lb)",
+                phys.TotalWeightKg, phys.DevMinTotalWeightKg, phys.DevMaxTotalWeightKg,
+                1f, 5f, 0.5f, ref weightBuf,
+                val => { phys.DevSetExactTotalWeightKg(val); SyncBuffers(); });
+
+            // 3. Muscle Mass (kg)
+            DrawPrecisionRow(inRect.x, ref y, inRect.width,
+                "GymExp_DevRow_Muscle".Translate(),
+                $"{phys.MuscleMassKg:F1} kg ({phys.MusclePercent:F1}%)",
+                phys.MuscleMassKg, phys.DevMinMuscleKg, phys.DevMaxMuscleKg,
+                1f, 5f, 0.5f, ref muscleBuf,
+                val => { phys.DevSetExactMuscleKg(val); SyncBuffers(); });
+
+            // 4. Body Fat (kg)
+            DrawPrecisionRow(inRect.x, ref y, inRect.width,
+                "GymExp_DevRow_Fat".Translate(),
+                $"{phys.FatMassKg:F1} kg ({phys.BodyFatPercent:F1}%)",
+                phys.FatMassKg, phys.DevMinFatKg, phys.DevMaxFatKg,
+                1f, 5f, 0.5f, ref fatBuf,
+                val => { phys.DevSetExactFatKg(val); SyncBuffers(); });
+
+            // 5. Body Water Retention Offset (%)
+            float waterPct = phys.WaterRetentionOffset * 100f;
+            DrawPrecisionRow(inRect.x, ref y, inRect.width,
+                "GymExp_DevRow_Water".Translate(),
+                $"{(waterPct >= 0f ? "+" : "")}{waterPct:F1}% ({phys.HydrationStatusLabel})",
+                waterPct, -5.5f, 4.5f,
+                0.5f, 2f, 0.5f, ref waterBuf,
+                val => { phys.DevSetWaterOffsetPercent(val); SyncBuffers(); });
+
+            // Quick Presets row
+            y += 6f;
+            Widgets.DrawLineHorizontal(inRect.x, y, inRect.width);
+            y += 10f;
+
+            float pW = (inRect.width - 18f) / 4f;
+            if (Widgets.ButtonText(new Rect(inRect.x, y, pW, 28f), "GymExp_DevPreset_Natural".Translate()))
+            {
+                phys.DevApplyPreset("Natural");
+                SyncBuffers();
+            }
+            if (Widgets.ButtonText(new Rect(inRect.x + (pW + 6f), y, pW, 28f), "GymExp_DevPreset_Lean".Translate()))
+            {
+                phys.DevApplyPreset("LeanAthlete");
+                SyncBuffers();
+            }
+            if (Widgets.ButtonText(new Rect(inRect.x + (pW + 6f) * 2f, y, pW, 28f), "GymExp_DevPreset_Bodybuilder".Translate()))
+            {
+                phys.DevApplyPreset("Bodybuilder");
+                SyncBuffers();
+            }
+            if (Widgets.ButtonText(new Rect(inRect.x + (pW + 6f) * 3f, y, pW, 28f), "GymExp_DevPreset_Powerlifter".Translate()))
+            {
+                phys.DevApplyPreset("Powerlifter");
+                SyncBuffers();
+            }
+        }
+
+        private static void DrawPrecisionRow(
+            float x, ref float y, float width,
+            string label, string valueReadout,
+            float curVal, float minVal, float maxVal,
+            float smallStep, float bigStep, float sliderSnap,
+            ref string textBuf, Action<float> onApply)
+        {
+            if (maxVal <= minVal + 0.1f) maxVal = minVal + 1f;
+
+            // Top label line
+            Widgets.Label(new Rect(x, y, width * 0.55f, 20f), label);
+            Text.Anchor = TextAnchor.UpperRight;
+            GUI.color = new Color(0.95f, 0.88f, 0.58f);
+            Widgets.Label(new Rect(x + width * 0.55f, y, width * 0.45f, 20f), valueReadout);
+            GUI.color = Color.white;
+            Text.Anchor = TextAnchor.UpperLeft;
+            y += 21f;
+
+            // Controls line: [-5] [-1] [===== Slider =====] [+1] [+5] [TextBox] [Set]
+            float cx = x;
+            string bigNegLbl = $"-{bigStep:0.#}";
+            string smNegLbl  = $"-{smallStep:0.#}";
+            string smPosLbl  = $"+{smallStep:0.#}";
+            string bigPosLbl = $"+{bigStep:0.#}";
+
+            if (Widgets.ButtonText(new Rect(cx, y, 36f, 24f), bigNegLbl)) onApply(curVal - bigStep);
+            cx += 40f;
+            if (Widgets.ButtonText(new Rect(cx, y, 36f, 24f), smNegLbl)) onApply(curVal - smallStep);
+            cx += 42f;
+
+            float rightBlockW = 36f + 4f + 36f + 8f + 56f + 4f + 38f;
+            float sliderW = Mathf.Max(80f, width - (cx - x) - rightBlockW - 6f);
+            Rect sliderRect = new Rect(cx, y + 4f, sliderW, 20f);
+            float clampedCur = Mathf.Clamp(curVal, minVal, maxVal);
+            float sliderVal = Widgets.HorizontalSlider(sliderRect, clampedCur, minVal, maxVal, middleAlignment: true);
+            if (Mathf.Abs(sliderVal - clampedCur) > 0.001f)
+            {
+                float snapped = Mathf.Round(sliderVal / sliderSnap) * sliderSnap;
+                onApply(snapped);
+            }
+            cx += sliderW + 6f;
+
+            if (Widgets.ButtonText(new Rect(cx, y, 36f, 24f), smPosLbl)) onApply(curVal + smallStep);
+            cx += 40f;
+            if (Widgets.ButtonText(new Rect(cx, y, 36f, 24f), bigPosLbl)) onApply(curVal + bigStep);
+            cx += 44f;
+
+            textBuf = Widgets.TextField(new Rect(cx, y, 56f, 24f), textBuf ?? "");
+            cx += 60f;
+
+            if (Widgets.ButtonText(new Rect(cx, y, 38f, 24f), "Set"))
+            {
+                string cleaned = (textBuf ?? "").Trim().Replace(',', '.');
+                if (float.TryParse(cleaned, NumberStyles.Float, CultureInfo.InvariantCulture, out float parsed))
+                {
+                    onApply(parsed);
+                }
+            }
+
+            y += 34f;
         }
     }
 }

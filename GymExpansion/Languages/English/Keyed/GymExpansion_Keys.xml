@@ -167,6 +167,20 @@
   <GymExp_EqType_Recovery>Recovery</GymExp_EqType_Recovery>
   <GymExp_RecoveryShortInfo>Clears Soreness &amp; Muscle Strain</GymExp_RecoveryShortInfo>
 
+  <!-- Dev Mode Precision Physique Editor -->
+  <GymExp_DevOpenEditor>Precision Physique Editor (Sliders &amp; Exact Values)...</GymExp_DevOpenEditor>
+  <GymExp_DevEditorTitle>{0} — Precision Physique Editor (Dev Mode)</GymExp_DevEditorTitle>
+  <GymExp_DevEditorHint>Drag sliders, tap -1/+1 for exact increments, or type a number and press Apply. Bypasses metabolism multipliers.</GymExp_DevEditorHint>
+  <GymExp_DevRow_Height>Height (cm)</GymExp_DevRow_Height>
+  <GymExp_DevRow_Weight>Total Weight (kg)</GymExp_DevRow_Weight>
+  <GymExp_DevRow_Muscle>Muscle Mass (kg)</GymExp_DevRow_Muscle>
+  <GymExp_DevRow_Fat>Body Fat (kg)</GymExp_DevRow_Fat>
+  <GymExp_DevRow_Water>Body Water Offset (%)</GymExp_DevRow_Water>
+  <GymExp_DevPreset_Natural>Natural Baseline</GymExp_DevPreset_Natural>
+  <GymExp_DevPreset_Lean>Lean Athlete</GymExp_DevPreset_Lean>
+  <GymExp_DevPreset_Bodybuilder>Bodybuilder</GymExp_DevPreset_Bodybuilder>
+  <GymExp_DevPreset_Powerlifter>Powerlifter</GymExp_DevPreset_Powerlifter>
+
   <!-- Physique Categories -->
   <GymExp_Cat_Underweight>Underweight</GymExp_Cat_Underweight>
   <GymExp_Cat_Lean>Lean</GymExp_Cat_Lean>

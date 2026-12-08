@@ -148,7 +148,7 @@ namespace GymExpansion
                         if ((props.animKind == GymAnimKind.PunchingBag || props.animKind == GymAnimKind.BurlapSandbag) &&
                             pawn.IsHashIntervalTick(12) && GymAnimationSystem.IsBoxingImpactMoment(pawn))
                         {
-                            Vector3 bagHit = GymAnimationSystem.LocalToWorld(bldg, 0.14f, 0.04f, bldg.DrawPos.y);
+                            Vector3 bagHit = GymAnimationSystem.GetPunchingBagImpactPos(bldg, props.animKind);
                             FleckMaker.ThrowDustPuff(bagHit, pawn.Map, 0.55f);
                         }
                         else if ((props.animKind == GymAnimKind.Deadlift || props.animKind == GymAnimKind.AtlasStone) &&
