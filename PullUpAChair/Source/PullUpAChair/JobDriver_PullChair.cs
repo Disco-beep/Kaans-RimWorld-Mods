@@ -71,8 +71,9 @@ namespace PullUpAChair
                     return;
                 }
 
-                // Final safety re-check right at pickup moment
-                if (chair.Position.GetFirstPawn(map) != null || !ChairPullUtility.CanPlaceChairAt(DestCell, map))
+                // Final safety re-check right at pickup moment (ignore our own pawn standing on the chair)
+                Pawn occupant = chair.Position.GetFirstPawn(map);
+                if ((occupant != null && occupant != pawn) || !ChairPullUtility.CanPlaceChairAt(DestCell, map))
                 {
                     EndJobWith(JobCondition.Incompletable);
                     return;
@@ -129,7 +130,7 @@ namespace PullUpAChair
             if (dropCell.IsValid)
             {
                 Rot4 finalRot = chair.def.rotatable ? preferredRot : Rot4.North;
-                GenSpawn.Spawn(chair, dropCell, map, finalRot, WipeMode.Vanish, respawningAfterLoad: false);
+                GenSpawn.Spawn(chair, dropCell, map, finalRot, WipeMode.VanishOrMoveAside, respawningAfterLoad: false);
                 if (playEffects)
                 {
                     SoundDef sfx = chair.def.soundPickup ?? SoundDefOf.Designate_PlaceBuilding;

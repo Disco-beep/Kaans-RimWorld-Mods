@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -20,7 +21,25 @@ namespace PullUpAChair
 
     public static class ChairPullUtility
     {
+        private sealed class HandledMarker
+        {
+            public int loadId = int.MinValue;
+        }
+
         private static readonly Dictionary<int, int> LastPullTickByPawn = new Dictionary<int, int>();
+        private static readonly ConditionalWeakTable<Job, HandledMarker> HandledJobs = new ConditionalWeakTable<Job, HandledMarker>();
+
+        public static bool WasJobHandled(Job job)
+        {
+            if (job == null) return true;
+            return HandledJobs.TryGetValue(job, out HandledMarker marker) && marker.loadId == job.loadID;
+        }
+
+        public static void MarkJobHandled(Job job)
+        {
+            if (job == null) return;
+            HandledJobs.GetOrCreateValue(job).loadId = job.loadID;
+        }
 
         public static bool IsOnCooldown(Pawn pawn)
         {
@@ -63,6 +82,13 @@ namespace PullUpAChair
             CompChairLock lockComp = b.TryGetComp<CompChairLock>();
             if (lockComp != null && lockComp.locked) return false;
 
+            if (b.Map?.designationManager != null)
+            {
+                if (b.Map.designationManager.DesignationOn(b, DesignationDefOf.Deconstruct) != null ||
+                    b.Map.designationManager.DesignationOn(b, DesignationDefOf.Uninstall) != null)
+                    return false;
+            }
+
             if (seeker != null && b.IsForbidden(seeker)) return false;
             return true;
         }
@@ -89,14 +115,17 @@ namespace PullUpAChair
             if (chair == null || map == null) return true;
             IntVec3 pos = chair.Position;
 
-            // 1. Someone is standing/sitting directly on the chair
-            if (pos.GetFirstPawn(map) != null) return true;
+            // 1. Someone ELSE is standing/sitting directly on the chair (allow taking the chair seeker just stood up from!)
+            Pawn occupant = pos.GetFirstPawn(map);
+            if (occupant != null && occupant != seeker) return true;
 
-            // 2. Chair or its cell is currently reserved by anyone
-            if (map.reservationManager.IsReserved(chair) || map.reservationManager.IsReserved(pos))
-                return true;
+            // 2. Chair or its cell is currently reserved by someone ELSE
+            Pawn chairReserver = map.reservationManager.FirstRespectedReserver(chair, seeker);
+            if (chairReserver != null && chairReserver != seeker) return true;
+            Pawn cellReserver = map.reservationManager.FirstRespectedReserver(pos, seeker);
+            if (cellReserver != null && cellReserver != seeker) return true;
 
-            // 3. Protect chairs currently serving a reserved/active adjacent workstation (e.g. crafter stepped away to haul materials!)
+            // 3. Protect chairs currently serving an adjacent workstation reserved by someone ELSE (e.g. crafter stepped away to haul materials!)
             for (int i = 0; i < 4; i++)
             {
                 IntVec3 adj = pos + GenAdj.CardinalDirections[i];
@@ -106,7 +135,8 @@ namespace PullUpAChair
                 {
                     if (things[k] is Building station && station != chair && station.def.hasInteractionCell && station.InteractionCell == pos)
                     {
-                        if (map.reservationManager.IsReserved(station))
+                        Pawn benchReserver = map.reservationManager.FirstRespectedReserver(station, seeker);
+                        if (benchReserver != null && benchReserver != seeker)
                             return true;
                     }
                 }

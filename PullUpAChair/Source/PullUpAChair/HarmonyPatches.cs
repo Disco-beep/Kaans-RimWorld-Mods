@@ -30,7 +30,7 @@ namespace PullUpAChair
                 harmony.Patch(drawPhase, postfix: new HarmonyMethod(typeof(PullChairHarmonyPatches), nameof(PullChairHarmonyPatches.Postfix_DynamicDrawPhaseAt)));
             }
 
-            Log.Message("[Pull Up a Chair!] Initialized v1.0.0: Automatic workshop & dining chair-pulling with live visual carrying and 1-click Lock Chair gizmo.");
+            Log.Message("[Pull Up a Chair!] Initialized v1.0.1: Automatic workshop & dining chair-pulling with live visual carrying and 1-click Lock Chair gizmo.");
         }
 
         private static void InjectChairLockComp()
@@ -58,11 +58,13 @@ namespace PullUpAChair
         private static readonly AccessTools.FieldRef<PawnRenderer, Pawn> RendererPawnRef =
             AccessTools.FieldRefAccess<PawnRenderer, Pawn>("pawn");
 
-        public static void Prefix_StartJob(Pawn_JobTracker __instance, ref Job newJob, JobTag? tag, bool fromQueue)
+        public static void Prefix_StartJob(Pawn_JobTracker __instance, ref Job newJob, JobTag? tag, bool resumeCurJobAfterwards)
         {
             try
             {
-                if (fromQueue || newJob?.def == null || newJob.def == PullChairDefOf.PUC_PullChair) return;
+                if (resumeCurJobAfterwards || newJob?.def == null || newJob.def == PullChairDefOf.PUC_PullChair) return;
+                if (ChairPullUtility.WasJobHandled(newJob)) return;
+
                 Pawn pawn = TrackerPawnRef(__instance);
                 if (pawn == null || !pawn.Spawned || pawn.Dead || pawn.Downed || pawn.Drafted) return;
                 if (!pawn.RaceProps.Humanlike || pawn.Faction != Faction.OfPlayer) return;
@@ -75,7 +77,9 @@ namespace PullUpAChair
                 // 1. WORKSTATIONS (Workbenches, Research Benches, Comms Consoles, Scanners, Study desks)
                 if (settings.enableForWorkstations && TryFindWorkstationChairJob(pawn, newJob, settings, out Job pullWorkJob))
                 {
+                    ChairPullUtility.MarkJobHandled(newJob);
                     ChairPullUtility.MarkPullAttempt(pawn);
+                    pullWorkJob.playerForced = newJob.playerForced;
                     __instance.jobQueue.EnqueueFirst(newJob, tag);
                     newJob = pullWorkJob;
                     return;
@@ -84,7 +88,9 @@ namespace PullUpAChair
                 // 2. DINING TABLES (Pull a spare chair up to an open table edge instead of Ate Without Table!)
                 if (settings.enableForDiningTables && newJob.def == JobDefOf.Ingest && TryFindDiningChairJob(pawn, newJob, out Job pullDiningJob))
                 {
+                    ChairPullUtility.MarkJobHandled(newJob);
                     ChairPullUtility.MarkPullAttempt(pawn);
+                    pullDiningJob.playerForced = newJob.playerForced;
                     __instance.jobQueue.EnqueueFirst(newJob, tag);
                     newJob = pullDiningJob;
                 }
@@ -93,6 +99,18 @@ namespace PullUpAChair
             {
                 Log.Warning($"[Pull Up a Chair!] Prefix_StartJob skipped safely: {ex.Message}");
             }
+        }
+
+        private static float GetEstimatedBillWorkAmount(Bill bill)
+        {
+            RecipeDef recipe = bill?.recipe;
+            if (recipe == null) return -1f;
+            if (recipe.workAmount > 0f) return recipe.workAmount;
+            if (recipe.products != null && recipe.products.Count > 0 && recipe.products[0]?.thingDef != null)
+            {
+                return recipe.products[0].thingDef.GetStatValueAbstract(StatDefOf.WorkToMake);
+            }
+            return -1f;
         }
 
         private static bool TryFindWorkstationChairJob(Pawn pawn, Job job, PullChairSettings settings, out Job pullJob)
@@ -107,7 +125,8 @@ namespace PullUpAChair
                           || jdn == "OperateScanner"
                           || jdn == "OperateLongRangeScanner"
                           || jdn == "OperateGroundPenetratingScanner"
-                          || jdn == "StudyInteract";
+                          || jdn == "StudyInteract"
+                          || jdn == "StudyItem";
 
             if (!isBill && !isDeskJob) return false;
 
@@ -118,8 +137,12 @@ namespace PullUpAChair
             if (bench.def.fillPercent <= 0.1f && !bench.def.MadeFromStuff && (bench.def.costList == null || bench.def.costList.Count == 0))
                 return false;
 
-            if (isBill && job.bill?.recipe != null && settings.minBillWorkAmount > 0 && job.bill.recipe.workAmount < settings.minBillWorkAmount)
-                return false;
+            if (isBill && job.bill?.recipe != null && settings.minBillWorkAmount > 0)
+            {
+                float estWork = GetEstimatedBillWorkAmount(job.bill);
+                if (estWork > 0f && estWork < settings.minBillWorkAmount)
+                    return false;
+            }
 
             Map map = pawn.Map;
             IntVec3 seatCell = bench.InteractionCell;
@@ -171,7 +194,8 @@ namespace PullUpAChair
 
             Vector3 forward = pawn.Rotation.FacingCell.ToVector3() * 0.34f;
             float bob = Mathf.Abs(Mathf.Sin((Find.TickManager.TicksGame + pawn.thingIDNumber) * 0.18f)) * 0.055f;
-            Vector3 carryPos = drawLoc + forward + new Vector3(0f, 0.06f, 0.10f + bob);
+            float yOff = pawn.Rotation == Rot4.North ? -0.02f : 0.06f;
+            Vector3 carryPos = drawLoc + forward + new Vector3(0f, yOff, 0.10f + bob);
             Rot4 drawRot = chair.def.rotatable ? pawn.Rotation : Rot4.North;
             chair.Graphic.Draw(carryPos, drawRot, chair);
         }

@@ -5,7 +5,8 @@
     <defName>PUC_PullChair</defName>
     <driverClass>PullUpAChair.JobDriver_PullChair</driverClass>
     <reportString>pulling up TargetA.</reportString>
-    <casualInterruptible>true</casualInterruptible>
+    <casualInterruptible>false</casualInterruptible>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
   </JobDef>
 
 </Defs>
