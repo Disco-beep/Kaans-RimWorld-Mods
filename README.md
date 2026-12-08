@@ -8,7 +8,7 @@ A cohesive 5-mod collection of RimWorld **1.6 & 1.7** character progression, fit
 
 ## Included Mods
 
-### 1. [Gym Expansion](./GymExpansion) (`kaan.gymexpansion`) — v1.2.0
+### 1. [Gym Expansion](./GymExpansion) (`kaan.gymexpansion`) — v1.2.2
 > Steam Workshop: [Gym Expansion (#3849251185)](https://steamcommunity.com/sharedfiles/filedetails/?id=3849251185)
 
 ![Gym Expansion Cover](./GymExpansion/About/Preview.png)
@@ -49,7 +49,20 @@ Deep real-world & legendary martial arts disciplines with procedural multi-limb 
 
 ---
 
-### 4. [Kaan's Living Skills](./KaansLivingSkills) (`kaan.livingskills`)
+### 4. [Pull Up a Chair! (Auto Move Chairs)](./PullUpAChair) (`kaan.pullupachair`) — v1.0.1
+> Steam Workshop: [Pull Up a Chair! (#3853033330)](https://steamcommunity.com/sharedfiles/filedetails/?id=3853033330)
+
+![Pull Up a Chair! Cover](./PullUpAChair/About/Preview.png)
+
+Ultra-lightweight vanilla-feeling QoL mod so colonists never stand at empty workbenches or eat without a table when a spare chair is nearby:
+- **Smart Workshop Chair-Pulling:** Colonists automatically fetch the comfiest nearby idle chair, visibly carry it to empty workbenches, research benches, comms consoles, scanners, or study desks, face it toward the station, and sit down.
+- **Smart Dining Table Fallback:** Pulls a spare chair up to an open table edge before eating instead of suffering *Ate Without Table*.
+- **Zero Stolen Chairs & 1-Click Lock Chair Gizmo:** Never touches occupied/reserved chairs, protects chairs belonging to crafters fetching ingredients, protects dining chairs from workshop borrowing by default, skips Royal Thrones & pews, and adds a 1-click **Lock chair** toggle to every movable chair.
+- **Universal & Vanish-Proof:** Automatically supports all vanilla and modded 1x1 movable chairs/workbenches, preserves Quality/Stuff/HP/Style, and safely sets the chair down if drafted or interrupted mid-carry.
+
+---
+
+### 5. [Kaan's Living Skills](./KaansLivingSkills) (`kaan.livingskills`) *(Source Archive)*
 ![Kaan's Living Skills Cover](./KaansLivingSkills/About/Preview.png)
 
 A zero-texture, pure-mechanics skill mastery, Muscle Memory, and mentorship overhaul:
@@ -60,7 +73,7 @@ A zero-texture, pure-mechanics skill mastery, Muscle Memory, and mentorship over
 
 ---
 
-### 5. [Kaan's Clinical Medicine](./KaansClinicalMedicine) (`kaan.clinicalmedicine`)
+### 6. [Kaan's Clinical Medicine](./KaansClinicalMedicine) (`kaan.clinicalmedicine`) *(Source Archive)*
 ![Kaan's Clinical Medicine Cover](./KaansClinicalMedicine/About/Preview.png)
 
 A deep, 100% autonomous ICU, emergency trauma, diagnostic, and clinical pathology expansion:
@@ -73,12 +86,13 @@ A deep, 100% autonomous ICU, emergency trauma, diagnostic, and clinical patholog
 
 ## Building from Source
 
-All five mods target `net472` and use NuGet packages (`Krafs.Rimworld.Ref` & `Lib.Harmony`)—no local RimWorld install path edits required:
+All mods target `net472` and use NuGet packages (`Krafs.Rimworld.Ref` & `Lib.Harmony`)—no local RimWorld install path edits required:
 
 ```bash
 dotnet build GymExpansion/Source/GymExpansion/GymExpansion.csproj -c Release
 dotnet build KaansLivingTraits/Source/KaansLivingTraits/KaansLivingTraits.csproj -c Release
 dotnet build KaansMartialArts/Source/KaansMartialArts/KaansMartialArts.csproj -c Release
+dotnet build PullUpAChair/Source/PullUpAChair/PullUpAChair.csproj -c Release
 dotnet build KaansLivingSkills/Source/KaansLivingSkills/KaansLivingSkills.csproj -c Release
 dotnet build KaansClinicalMedicine/Source/KaansClinicalMedicine/KaansClinicalMedicine.csproj -c Release
 ```
