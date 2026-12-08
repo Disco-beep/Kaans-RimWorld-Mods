@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Mod Settings -->
+  <PUC_SettingsTitle>Pull Up a Chair! (Auto Move Chairs)</PUC_SettingsTitle>
+  <PUC_EnableWorkstations>Pull chairs to workbenches, research benches &amp; consoles</PUC_EnableWorkstations>
+  <PUC_EnableWorkstationsDesc>When a colonist starts working at a bench with no chair on its interaction cell, they automatically fetch a nearby idle chair, carry it over, and place it facing the bench.</PUC_EnableWorkstationsDesc>
+  <PUC_EnableDining>Pull chairs to empty dining table spots when eating</PUC_EnableDining>
+  <PUC_EnableDiningDesc>If no dining chair is free when a colonist goes to eat, they will pull a nearby spare chair up to an open table edge instead of eating without a table.</PUC_EnableDiningDesc>
+  <PUC_ProtectDiningChairs>Protect dining table chairs from workshop borrowing</PUC_ProtectDiningChairs>
+  <PUC_ProtectDiningChairsDesc>Prevents workshop crafters and researchers from taking chairs that are placed next to a dining table.</PUC_ProtectDiningChairsDesc>
+  <PUC_SameRoomOnly>Only borrow chairs from the same room</PUC_SameRoomOnly>
+  <PUC_SameRoomOnlyDesc>Restricts chair borrowing to the same enclosed room. Uncheck to let colonists fetch idle chairs from adjacent rooms within the search radius.</PUC_SameRoomOnlyDesc>
+  <PUC_AllowArmchairs>Allow moving heavy armchairs</PUC_AllowArmchairs>
+  <PUC_AllowArmchairsDesc>Allows colonists to scoot/carry heavy armchairs as well as lighter dining chairs and stools. Uncheck to only move lighter chairs (&lt; 20 kg).</PUC_AllowArmchairsDesc>
+  <PUC_ShowCallout>Show subtle floating text when pulling a chair</PUC_ShowCallout>
+  <PUC_ShowCalloutDesc>Displays a brief floating "Pulled up chair" note when a colonist moves a chair into position.</PUC_ShowCalloutDesc>
+  <PUC_MaxDistance>Maximum Chair Search Distance: {0} tiles</PUC_MaxDistance>
+  <PUC_MinWorkAmount>Minimum Bill Work Amount to Pull Chair: {0} work</PUC_MinWorkAmount>
+  <PUC_MinWorkAmountDesc>Skips pulling a chair for very quick bills below this work threshold (0 = always pull for every bill).</PUC_MinWorkAmountDesc>
+  <PUC_ResetDefaults>Reset to Defaults</PUC_ResetDefaults>
+
+  <!-- Gizmo & UI -->
+  <PUC_LockChairLabel>Lock chair</PUC_LockChairLabel>
+  <PUC_LockChairDesc>When locked, colonists will never automatically move or borrow this chair for workbenches or dining tables.</PUC_LockChairDesc>
+  <PUC_ChairLockedInspect>Position locked (won't be auto-moved)</PUC_ChairLockedInspect>
+  <PUC_PulledMote>Pulled up chair</PUC_PulledMote>
+
+</LanguageData>

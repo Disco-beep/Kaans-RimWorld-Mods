@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <JobDef>
+    <defName>PUC_PullChair</defName>
+    <driverClass>PullUpAChair.JobDriver_PullChair</driverClass>
+    <reportString>pulling up TargetA.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+
+</Defs>
