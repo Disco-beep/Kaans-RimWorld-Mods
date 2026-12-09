@@ -7,7 +7,7 @@ namespace KaansMartialArts
 {
     public class ITab_Pawn_MartialArts : ITab
     {
-        private static readonly Vector2 WinSize = new Vector2(475f, 708f);
+        private static readonly Vector2 WinSize = new Vector2(475f, 728f);
         private Vector2 techScrollPos;
 
         public ITab_Pawn_MartialArts()

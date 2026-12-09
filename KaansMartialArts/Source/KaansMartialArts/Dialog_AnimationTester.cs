@@ -131,14 +131,15 @@ namespace KaansMartialArts
             }
             y += 30f;
 
-            // SECTION 4: Switch Active Style (All 9 incl. Savate, Pankration, Blindfolded Mushin & Bartitsu)
-            DrawSectionHeader(ref y, inRect, "4. Active Fighting Style (All 9 Disciplines)");
+            // SECTION 4: Switch Active Style (All 10 incl. Savate, Power Wrestling, Pankration, Blindfolded Mushin & Bartitsu)
+            DrawSectionHeader(ref y, inRect, "4. Active Fighting Style (All 10 Disciplines)");
+            float bw5Style = (inRect.width - 16f) / 5f;
             for (int i = 0; i < MartialTechniqueCatalog.AllStyles.Length; i++)
             {
                 MartialStyle st = MartialTechniqueCatalog.AllStyles[i];
-                int row = i / 3;
-                int col = i % 3;
-                Rect r = new Rect(inRect.x + col * (bw3 + 4f), y + row * 27f, bw3, 24f);
+                int row = i / 5;
+                int col = i % 5;
+                Rect r = new Rect(inRect.x + col * (bw5Style + 4f), y + row * 27f, bw5Style, 24f);
                 bool active = ma.ActiveStyle == st;
                 GUI.color = active ? MartialTechniqueCatalog.GetStyleColor(st) : Color.white;
                 if (Widgets.ButtonText(r, MartialTechniqueCatalog.GetStyleLabel(st)))
@@ -148,7 +149,7 @@ namespace KaansMartialArts
                 }
                 GUI.color = Color.white;
             }
-            y += 85f;
+            y += 58f;
 
             // SECTION 5: Fire ANY of the Active Style's 11 Techniques Immediately (0 Cooldown!)
             DrawSectionHeader(ref y, inRect, $"5. Fire {MartialTechniqueCatalog.GetStyleLabel(ma.ActiveStyle)} Techniques Instantly (Spawns Target if Needed)");

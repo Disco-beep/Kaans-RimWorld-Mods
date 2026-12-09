@@ -96,7 +96,7 @@ namespace KaansMartialArts
             InjectCompAndTabToHumanlikes();
             InjectStatParts();
             LongEventHandler.ExecuteWhenFinished(MergeGymAndDojoTabsIfBothInstalled);
-            Log.Message($"[Kaan's Martial Arts] Initialized 9 styles (99 techniques, incl. French Savate, secret Ancient Pankration, Blindfolded Mushin & Victorian Bartitsu), multi-limb choreography, live 2-pawn sparring, Blunt/Sharp/Grappler synergy & balanced auto-cast (Gym Expansion: {(GymExpansionBridge.IsGymExpansionActive ? "ACTIVE" : "Standalone")}, Combat Motion & Parry: {(IsCombatMotionActive ? "COMPAT ACTIVE" : "Standalone")}).");
+            Log.Message($"[Kaan's Martial Arts] Initialized 10 styles (110 techniques, incl. French Savate, Power Wrestling, secret Ancient Pankration, Blindfolded Mushin & Victorian Bartitsu), multi-limb choreography, live 2-pawn sparring, Blunt/Sharp/Grappler synergy & balanced auto-cast (Gym Expansion: {(GymExpansionBridge.IsGymExpansionActive ? "ACTIVE" : "Standalone")}, Combat Motion & Parry: {(IsCombatMotionActive ? "COMPAT ACTIVE" : "Standalone")}).");
         }
 
         private static void MergeGymAndDojoTabsIfBothInstalled()

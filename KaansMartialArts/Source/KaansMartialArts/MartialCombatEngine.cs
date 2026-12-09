@@ -24,7 +24,7 @@ namespace KaansMartialArts
             // 1. Self-Buff Stances (Bob & Weave, Philly Shell, Shin Check, Crane Guard, CQC Focus, Echo-Step, En Garde, Victorian Guard)
             if (tech.Effect == TechniqueEffectKind.SelfBuff)
             {
-                HediffDef buffDef = (tech.Id == "Box_06" || tech.Id == "BJJ_04" || tech.Id == "MT_05" || tech.Id == "Bart_03")
+                HediffDef buffDef = (tech.Id == "Box_06" || tech.Id == "BJJ_04" || tech.Id == "MT_05" || tech.Id == "Bart_03" || tech.Id == "Wres_03")
                     ? MartialArtsDefOf.MA_DefensiveGuard
                     : MartialArtsDefOf.MA_CombatFocus;
                 AddOrRefreshHediff(caster, buffDef, 1.0f);

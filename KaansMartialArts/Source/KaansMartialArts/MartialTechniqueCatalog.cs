@@ -11,6 +11,7 @@ namespace KaansMartialArts
         KarateTaekwondo,
         KravMaga,
         Savate,
+        Wrestling,
         Pankration,
         BlindMushin,
         Bartitsu
@@ -73,7 +74,8 @@ namespace KaansMartialArts
             MartialStyle.BJJWrestling,
             MartialStyle.KarateTaekwondo,
             MartialStyle.KravMaga,
-            MartialStyle.Savate
+            MartialStyle.Savate,
+            MartialStyle.Wrestling
         };
 
         public static readonly MartialStyle[] AllStyles = new[]
@@ -84,6 +86,7 @@ namespace KaansMartialArts
             MartialStyle.KarateTaekwondo,
             MartialStyle.KravMaga,
             MartialStyle.Savate,
+            MartialStyle.Wrestling,
             MartialStyle.Pankration,
             MartialStyle.BlindMushin,
             MartialStyle.Bartitsu
@@ -214,6 +217,19 @@ namespace KaansMartialArts
                 case "Bart_10": return StrikeAnimKind.EightLimbsCombo;  // Grand Master of Bartitsu
                 case "Bart_Blunt": return StrikeAnimKind.StaffBluntWhirl;// Baker Street Cane Strike
 
+                // 10. WRESTLING (OLYMPIC & POWER SLAMS)
+                case "Wres_01": return StrikeAnimKind.DoubleLegTakedown;// Single-Leg Shoot
+                case "Wres_02": return StrikeAnimKind.LowShinChop;      // Snapmare & Arm Drag
+                case "Wres_03": return StrikeAnimKind.StanceAuraBuff;   // Sprawl & Heavy Base
+                case "Wres_04": return StrikeAnimKind.HipThrowSuplex;   // Fireman's Carry Slam
+                case "Wres_05": return StrikeAnimKind.HipThrowSuplex;   // Belly-to-Belly Suplex
+                case "Wres_06": return StrikeAnimKind.HookSweep;        // Flying Lariat
+                case "Wres_07": return StrikeAnimKind.DoubleLegTakedown;// Spinebuster Slam
+                case "Wres_08": return StrikeAnimKind.HipThrowSuplex;   // Greco-Roman High Arch
+                case "Wres_09": return StrikeAnimKind.HipThrowSuplex;   // Thunder Powerbomb
+                case "Wres_10": return StrikeAnimKind.HipThrowSuplex;   // Olympic 5-Point Grand Slam
+                case "Wres_Blunt": return StrikeAnimKind.StaffBluntWhirl;// Ringside Steel Smash
+
                 default: return StrikeAnimKind.StraightPunch;
             }
         }
@@ -244,6 +260,7 @@ namespace KaansMartialArts
             BuildKarate();
             BuildKravMaga();
             BuildSavate();
+            BuildWrestling();
             BuildPankration();
             BuildBlindMushin();
             BuildBartitsu();
@@ -279,6 +296,7 @@ namespace KaansMartialArts
                 case MartialStyle.KarateTaekwondo: return "Karate & Taekwondo";
                 case MartialStyle.KravMaga:        return "Krav Maga";
                 case MartialStyle.Savate:          return "Savate (French)";
+                case MartialStyle.Wrestling:       return "Wrestling (Power)";
                 case MartialStyle.Pankration:      return "Pankration (Ancient)";
                 case MartialStyle.BlindMushin:     return "Mushin (Blindfolded)";
                 case MartialStyle.Bartitsu:        return "Bartitsu (Victorian)";
@@ -296,6 +314,7 @@ namespace KaansMartialArts
                 case MartialStyle.KarateTaekwondo: return new Color(0.92f, 0.92f, 0.96f);
                 case MartialStyle.KravMaga:        return new Color(0.55f, 0.88f, 0.50f);
                 case MartialStyle.Savate:          return new Color(0.32f, 0.82f, 0.94f);
+                case MartialStyle.Wrestling:       return new Color(0.96f, 0.52f, 0.22f);
                 case MartialStyle.Pankration:      return new Color(1.00f, 0.80f, 0.28f);
                 case MartialStyle.BlindMushin:     return new Color(0.76f, 0.78f, 1.00f);
                 case MartialStyle.Bartitsu:        return new Color(0.90f, 0.50f, 0.64f);
@@ -536,6 +555,24 @@ namespace KaansMartialArts
             Add("Bart_10", s, 100, "Grand Master of Bartitsu", "Bartitsu!!", "Seamless 3-art Victorian finale: Savate kick, Queensberry hook, and Jujutsu slam!", "BARTITSU!!", 18f, 0.60f, 3, 200, 2, 34, 3.0f, TechniqueEffectKind.ArmorCrack);
             // Blunt / La Canne Bonus Move
             Add("Bart_Blunt", s, 15, "Baker Street Cane Parry (Blunt)", "Cane Parry", "Hook and disarm an attacker with La Canne before snapping a heavy brass-ferrule counter!", "BAKER STREET!", 24f, 0.46f, 1, 125, 1, 16, 2.1f, TechniqueEffectKind.Disarm, reqBlunt: true);
+        }
+
+        // ==================== 10. WRESTLING / OLYMPIC & POWER SLAMS (7th BASE STYLE — 10 Moves + Blunt Bonus) ====================
+        private static void BuildWrestling()
+        {
+            var s = MartialStyle.Wrestling;
+            Add("Wres_01", s, 10, "Single-Leg Shoot", "Single-Leg", "Explosive low wrestling shot sweeping the attacker straight off their feet.", "TAKEDOWN!", 11f, 0.16f, 1, 90, 0, 11, 2.4f, TechniqueEffectKind.KnockoutStun);
+            Add("Wres_02", s, 20, "Snapmare & Arm Drag", "Snapmare", "Snap the opponent over the shoulder to wrench their footing and leg balance.", "SNAPMARE!", 13f, 0.20f, 1, 75, 0, 12, 1.7f, TechniqueEffectKind.LegCripple);
+            Add("Wres_03", s, 30, "Sprawl & Heavy Base", "Heavy Base", "Drop hips low into an immovable wrestling sprawl (+armor guard & takedown defense).", "SPRAWL!", 0f, 0f, 0, 0, 0, 18, 0f, TechniqueEffectKind.SelfBuff);
+            Add("Wres_04", s, 40, "Fireman's Carry Slam", "Fireman Slam", "Hoist the opponent across the shoulders and slam them flat into the floor!", "BODY SLAM!", 18f, 0.26f, 1, 130, 1, 15, 1.7f, TechniqueEffectKind.KnockoutStun);
+            Add("Wres_05", s, 50, "Belly-to-Belly Suplex", "Belly Suplex", "Lock both arms around the torso and launch the enemy 2 tiles overhead!", "SUPLEX!", 21f, 0.30f, 1, 125, 2, 17, 1.7f, TechniqueEffectKind.Knockback);
+            Add("Wres_06", s, 60, "Flying Lariat", "Lariat!", "Charge up to 3.2 tiles and flatten the target with a thunderous clothesline!", "LARIAT!!", 23f, 0.32f, 1, 120, 2, 19, 3.2f, TechniqueEffectKind.Knockback);
+            Add("Wres_07", s, 70, "Spinebuster Slam", "Spinebuster", "Drive forward, lift the attacker airborne, and smash their armor straight down!", "SPINEBUSTER!", 26f, 0.42f, 1, 155, 0, 21, 2.6f, TechniqueEffectKind.ArmorCrack);
+            Add("Wres_08", s, 80, "Greco-Roman High Arch", "High Arch!", "Olympic-grade high-amplitude bodylock throw flinging foes 3 tiles away!", "FIVE POINTS!", 28f, 0.44f, 1, 150, 3, 24, 1.8f, TechniqueEffectKind.Knockback);
+            Add("Wres_09", s, 90, "Thunder Powerbomb", "Powerbomb!!", "Hoist an armored foe high overhead and crater them through heavy plate!", "POWERBOMB!!", 32f, 0.54f, 1, 190, 2, 27, 1.8f, TechniqueEffectKind.ArmorCrack);
+            Add("Wres_10", s, 100, "Olympic Grand Slam", "Grand Slam!!", "Legendary 3-slam wrestling sequence: shoot, suplex, and earth-shaking powerbomb!", "GRAND SLAM!!", 18f, 0.56f, 3, 210, 3, 35, 2.8f, TechniqueEffectKind.ArmorCrack);
+            // Blunt Weapon Bonus Move
+            Add("Wres_Blunt", s, 15, "Ringside Steel Smash (Blunt)", "Steel Smash", "Heavy wrestling-style overhead blunt smash staggering foes & cracking helmets!", "STEEL SMASH!", 23f, 0.40f, 1, 135, 1, 16, 1.9f, TechniqueEffectKind.KnockoutStun, reqBlunt: true);
         }
     }
 }

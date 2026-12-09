@@ -1191,6 +1191,7 @@ namespace KaansMartialArts
 
             bool doPalmChiSao = (style == MartialStyle.BlindMushin) || (style == MartialStyle.KravMaga && exchangeIdx % 3 == 0);
             bool doGrapple    = (style == MartialStyle.BJJWrestling)
+                             || (style == MartialStyle.Wrestling)
                              || (style == MartialStyle.Pankration && exchangeIdx % 3 == 1)
                              || (style == MartialStyle.Bartitsu && exchangeIdx % 3 == 2);
 

@@ -60,6 +60,7 @@ namespace KaansMartialArts
         public static readonly Texture2D KarateTaekwondo = ContentFinder<Texture2D>.Get("UI/MartialArts/Icon_Style_KarateTaekwondo", false);
         public static readonly Texture2D KravMaga        = ContentFinder<Texture2D>.Get("UI/MartialArts/Icon_Style_KravMaga", false);
         public static readonly Texture2D Savate          = ContentFinder<Texture2D>.Get("UI/MartialArts/Icon_Style_Savate", false);
+        public static readonly Texture2D Wrestling       = ContentFinder<Texture2D>.Get("UI/MartialArts/Icon_Style_Wrestling", false);
         public static readonly Texture2D Pankration      = ContentFinder<Texture2D>.Get("UI/MartialArts/Icon_Style_Pankration", false);
         public static readonly Texture2D BlindMushin     = ContentFinder<Texture2D>.Get("UI/MartialArts/Icon_Style_BlindMushin", false);
         public static readonly Texture2D Bartitsu        = ContentFinder<Texture2D>.Get("UI/MartialArts/Icon_Style_Bartitsu", false);
@@ -76,6 +77,7 @@ namespace KaansMartialArts
                 case MartialStyle.KarateTaekwondo: tex = KarateTaekwondo; break;
                 case MartialStyle.KravMaga:        tex = KravMaga; break;
                 case MartialStyle.Savate:          tex = Savate; break;
+                case MartialStyle.Wrestling:       tex = Wrestling; break;
                 case MartialStyle.Pankration:      tex = Pankration; break;
                 case MartialStyle.BlindMushin:     tex = BlindMushin; break;
                 case MartialStyle.Bartitsu:        tex = Bartitsu; break;
@@ -234,6 +236,11 @@ namespace KaansMartialArts
                          : roll == 1 ? StrikeAnimKind.LowShinChop
                          : roll == 2 ? StrikeAnimKind.ChokeOrJointLock
                          : StrikeAnimKind.StaffBluntWhirl;
+                case MartialStyle.Wrestling:
+                    return roll == 0 ? StrikeAnimKind.DoubleLegTakedown
+                         : roll == 1 ? StrikeAnimKind.HipThrowSuplex
+                         : roll == 2 ? StrikeAnimKind.HookSweep
+                         : StrikeAnimKind.ChokeOrJointLock;
                 default:
                     return StrikeAnimKind.StraightPunch;
             }
@@ -630,7 +637,7 @@ namespace KaansMartialArts
             else if (snap.WeightClass == WeightClass.SuperHeavyweight) weightAP = 0.14f * (0.40f + 0.60f * masteryFrac);
 
             if (snap.IsEnhanced) weightAP += 0.03f;
-            if (ActiveStyle == MartialStyle.KravMaga || ActiveStyle == MartialStyle.KarateTaekwondo || ActiveStyle == MartialStyle.Savate)
+            if (ActiveStyle == MartialStyle.KravMaga || ActiveStyle == MartialStyle.KarateTaekwondo || ActiveStyle == MartialStyle.Savate || ActiveStyle == MartialStyle.Wrestling)
                 levelAP += 0.025f * masteryFrac;
 
             return Mathf.Clamp(levelAP + weightAP, 0f, 0.34f);
@@ -648,8 +655,8 @@ namespace KaansMartialArts
             float signatureBonus = 0f;
             if (eqDef == "MA_LaCanne" && (ActiveStyle == MartialStyle.Savate || ActiveStyle == MartialStyle.Bartitsu))
                 signatureBonus = 0.12f;
-            else if (eqDef == "MA_SpikedGrapplerRings" && (ActiveStyle == MartialStyle.BJJWrestling || ActiveStyle == MartialStyle.Pankration || ActiveStyle == MartialStyle.MuayThai || ActiveStyle == MartialStyle.Bartitsu))
-                signatureBonus = 0.08f;
+            else if (eqDef == "MA_SpikedGrapplerRings" && (ActiveStyle == MartialStyle.BJJWrestling || ActiveStyle == MartialStyle.Wrestling || ActiveStyle == MartialStyle.Pankration || ActiveStyle == MartialStyle.MuayThai || ActiveStyle == MartialStyle.Bartitsu))
+                signatureBonus = 0.10f;
 
             if (mode == EquippedWeaponMode.Unarmed)
             {
