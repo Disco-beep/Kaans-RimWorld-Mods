@@ -123,7 +123,7 @@
   <LT_Sum_HardenedKiller>hardened into a {0} killer</LT_Sum_HardenedKiller>
   <LT_Sum_HardenedInto>hardened into {0}</LT_Sum_HardenedInto>
 
-  <!-- ==================== 40 GROWTH TRACKS ==================== -->
+  <!-- ==================== 43 GROWTH TRACKS ==================== -->
   <LT_Track_WorkEthic_Label>Work Ethic</LT_Track_WorkEthic_Label>
   <LT_Track_WorkEthic_Desc>Built through steady crafting, building, hauling, mining, and farming.</LT_Track_WorkEthic_Desc>
   <LT_Track_WorkEthic_Hint>Slothful -&gt; Lazy -&gt; Hard Worker -&gt; Industrious</LT_Track_WorkEthic_Hint>
@@ -142,7 +142,7 @@
 
   <LT_Track_MedicalCompassion_Label>Medicine &amp; Compassion</LT_Track_MedicalCompassion_Label>
   <LT_Track_MedicalCompassion_Desc>Built by tending wounded colonists, performing surgery, and rescuing allies.</LT_Track_MedicalCompassion_Desc>
-  <LT_Track_MedicalCompassion_Hint>Overcomes Abrasive -&gt; Kind -&gt; Field Medic -&gt; Steady Hands</LT_Track_MedicalCompassion_Hint>
+  <LT_Track_MedicalCompassion_Hint>Overcomes Abrasive -&gt; Kind -&gt; Field Medic -&gt; Steady Hands -&gt; Miracle Surgeon</LT_Track_MedicalCompassion_Hint>
 
   <LT_Track_MeleeInstinct_Label>Close-Quarters Mastery</LT_Track_MeleeInstinct_Label>
   <LT_Track_MeleeInstinct_Desc>Built through active melee combat and landing close-range kills.</LT_Track_MeleeInstinct_Desc>
@@ -154,7 +154,7 @@
 
   <LT_Track_CraftMastery_Label>Workshop Mastery</LT_Track_CraftMastery_Label>
   <LT_Track_CraftMastery_Desc>Built by forging weapons, tailoring apparel, and fabricating gear at workbenches.</LT_Track_CraftMastery_Desc>
-  <LT_Track_CraftMastery_Hint>Earns Master Smith -&gt; Tinkerer</LT_Track_CraftMastery_Hint>
+  <LT_Track_CraftMastery_Hint>Earns Master Smith -&gt; Tinkerer -&gt; Scrap Savant (Craft &gt;= 11)</LT_Track_CraftMastery_Hint>
 
   <LT_Track_ConstructionMastery_Label>Master Architecture</LT_Track_ConstructionMastery_Label>
   <LT_Track_ConstructionMastery_Desc>Built by erecting walls, roofs, machinery, and repairing colony structures.</LT_Track_ConstructionMastery_Desc>
@@ -162,7 +162,7 @@
 
   <LT_Track_AgricultureMastery_Label>Botanical Craft</LT_Track_AgricultureMastery_Label>
   <LT_Track_AgricultureMastery_Desc>Built by sowing fields, tending crops, and bringing in harvests.</LT_Track_AgricultureMastery_Desc>
-  <LT_Track_AgricultureMastery_Hint>Earns Green Thumb -&gt; Herbalist (Medicine &gt;= 7)</LT_Track_AgricultureMastery_Hint>
+  <LT_Track_AgricultureMastery_Hint>Earns Green Thumb -&gt; Herbalist (Med &gt;= 7) -&gt; Master Botanist (Plants &gt;= 11)</LT_Track_AgricultureMastery_Hint>
 
   <LT_Track_MiningMastery_Label>Deep Excavation</LT_Track_MiningMastery_Label>
   <LT_Track_MiningMastery_Desc>Built by swinging a pickaxe into rock veins and operating deep drills.</LT_Track_MiningMastery_Desc>
@@ -170,15 +170,15 @@
 
   <LT_Track_CulinaryCraft_Label>Kitchen Mastery</LT_Track_CulinaryCraft_Label>
   <LT_Track_CulinaryCraft_Desc>Built by preparing hearty meals cleanly at the stove or campfire.</LT_Track_CulinaryCraft_Desc>
-  <LT_Track_CulinaryCraft_Hint>Earns Head Chef (+Cooking, reduced food poisoning)</LT_Track_CulinaryCraft_Hint>
+  <LT_Track_CulinaryCraft_Hint>Earns Head Chef -&gt; Master Butcher (Cooking &gt;= 9)</LT_Track_CulinaryCraft_Hint>
 
   <LT_Track_AnimalKinship_Label>Animal Kinship</LT_Track_AnimalKinship_Label>
   <LT_Track_AnimalKinship_Desc>Built by taming wild creatures, training companions, and tending livestock.</LT_Track_AnimalKinship_Desc>
-  <LT_Track_AnimalKinship_Hint>Earns Beast Whisperer</LT_Track_AnimalKinship_Hint>
+  <LT_Track_AnimalKinship_Hint>Earns Beast Whisperer -&gt; Rancher (Animals &gt;= 9)</LT_Track_AnimalKinship_Hint>
 
   <LT_Track_DiplomacyTrade_Label>Silver Diplomacy</LT_Track_DiplomacyTrade_Label>
   <LT_Track_DiplomacyTrade_Desc>Built through colony conversations, recruiting prisoners, and trading.</LT_Track_DiplomacyTrade_Desc>
-  <LT_Track_DiplomacyTrade_Hint>Earns Silver Tongue -&gt; Natural Leader (Social &gt;= 10)</LT_Track_DiplomacyTrade_Hint>
+  <LT_Track_DiplomacyTrade_Hint>Earns Silver Tongue -&gt; Natural Leader (Social &gt;= 10) -&gt; Iron Warden (Social &gt;= 12)</LT_Track_DiplomacyTrade_Hint>
 
   <LT_Track_HaulingLogistics_Label>Heavy Hauling</LT_Track_HaulingLogistics_Label>
   <LT_Track_HaulingLogistics_Desc>Built by carrying heavy loads, organizing stockpiles, and supply runs.</LT_Track_HaulingLogistics_Desc>
@@ -196,13 +196,25 @@
   <LT_Track_HeatEndurance_Desc>Built by working and surviving in scorching heat (34 C or hotter).</LT_Track_HeatEndurance_Desc>
   <LT_Track_HeatEndurance_Hint>Earns Desert Nomad (+15 C comfy max heat tolerance)</LT_Track_HeatEndurance_Hint>
 
+  <LT_Track_StomachAdaptation_Label>Stomach Adaptation</LT_Track_StomachAdaptation_Label>
+  <LT_Track_StomachAdaptation_Desc>Built by surviving bouts of food poisoning and enduring raw or nutrient paste rations.</LT_Track_StomachAdaptation_Desc>
+  <LT_Track_StomachAdaptation_Hint>Hardened Gut (50% Food Poison Resist) -&gt; Iron Stomach (Food Poison Immunity)</LT_Track_StomachAdaptation_Hint>
+
+  <LT_Track_DarkAdaptation_Label>Dark Adaptation</LT_Track_DarkAdaptation_Label>
+  <LT_Track_DarkAdaptation_Desc>Built by consistently living, exploring, and working in darkness.</LT_Track_DarkAdaptation_Desc>
+  <LT_Track_DarkAdaptation_Hint>Earns Dark Vision (no darkness mood, work, or move penalties)</LT_Track_DarkAdaptation_Hint>
+
+  <LT_Track_ToxinAdaptation_Label>Toxin Adaptation</LT_Track_ToxinAdaptation_Label>
+  <LT_Track_ToxinAdaptation_Desc>Built by surviving toxic buildup, toxic fallout, and polluted environments.</LT_Track_ToxinAdaptation_Desc>
+  <LT_Track_ToxinAdaptation_Hint>Toxin-Hardened (+40% Tox Resist) -&gt; Tox-Adapted (+85% Tox Resist)</LT_Track_ToxinAdaptation_Hint>
+
   <LT_Track_NightAdaptation_Label>Night Adaptation</LT_Track_NightAdaptation_Label>
   <LT_Track_NightAdaptation_Desc>Built by consistently working night shifts (22:00 - 05:00).</LT_Track_NightAdaptation_Desc>
   <LT_Track_NightAdaptation_Hint>Earns Night Owl</LT_Track_NightAdaptation_Hint>
 
   <LT_Track_ScholarlyMind_Label>Scholarly Mastery</LT_Track_ScholarlyMind_Label>
-  <LT_Track_ScholarlyMind_Desc>Built through research, intellectual study, and mastering skills.</LT_Track_ScholarlyMind_Desc>
-  <LT_Track_ScholarlyMind_Hint>Slow Learner -&gt; Fast Learner -&gt; Great Memory -&gt; Lab Rat -&gt; Polymath -&gt; Too Smart</LT_Track_ScholarlyMind_Hint>
+  <LT_Track_ScholarlyMind_Desc>Built through research, reading books, intellectual study, and mastering skills.</LT_Track_ScholarlyMind_Desc>
+  <LT_Track_ScholarlyMind_Hint>Slow Learner -&gt; Fast Learner -&gt; Great Memory -&gt; Bookworm -&gt; Lab Rat -&gt; Polymath -&gt; Too Smart</LT_Track_ScholarlyMind_Hint>
 
   <LT_Track_PositiveOutlook_Label>Positive Outlook</LT_Track_PositiveOutlook_Label>
   <LT_Track_PositiveOutlook_Desc>Built by thriving in sustained high mood (&gt;= 78%).</LT_Track_PositiveOutlook_Desc>
@@ -230,7 +242,7 @@
 
   <LT_Track_FireDiscipline_Label>Fire Control</LT_Track_FireDiscipline_Label>
   <LT_Track_FireDiscipline_Desc>Built by courageously fighting and extinguishing colony fires.</LT_Track_FireDiscipline_Desc>
-  <LT_Track_FireDiscipline_Hint>Overcomes Pyromaniac!</LT_Track_FireDiscipline_Hint>
+  <LT_Track_FireDiscipline_Hint>Overcomes Pyromaniac -&gt; Flame-Hardened (-55% Flammability, +22% Heat Armor)</LT_Track_FireDiscipline_Hint>
 
   <LT_Track_OpenMindedness_Label>Social Harmony</LT_Track_OpenMindedness_Label>
   <LT_Track_OpenMindedness_Desc>Built through positive social chats and friendships across the colony.</LT_Track_OpenMindedness_Desc>

@@ -34,6 +34,9 @@ namespace KaansLivingTraits
         DiplomacyTrade,      // Silver Tongue -> Natural Leader (chats, wardening, trade)
         ColdEndurance,       // Frostborn (enduring freezing cold below -5 C)
         HeatEndurance,       // Desert Nomad (enduring scorching heat above 34 C)
+        StomachAdaptation,   // Hardened Gut -> Iron Stomach (surviving food poisoning & rough rations)
+        DarkAdaptation,      // Dark Vision (working and living in darkness)
+        ToxinAdaptation,     // Toxin-Hardened -> Tox-Adapted (surviving toxic buildup, fallout & pollution)
         HaulingLogistics,    // Pack Mule -> Scavenger (heavy hauling & supply runs)
         SanitationDiscipline,// Neat Freak (dedicated cleaning & spotless upkeep)
         GymDedication,       // Gym Rat (Kaan's Gym Expansion automatic synergy!)
@@ -83,6 +86,9 @@ namespace KaansLivingTraits
             new GrowthTrackInfo { Id = GrowthTrackId.SanitationDiscipline, Accent = new Color(0.58f, 0.92f, 0.96f) },
             new GrowthTrackInfo { Id = GrowthTrackId.ColdEndurance, Accent = new Color(0.52f, 0.84f, 1.00f) },
             new GrowthTrackInfo { Id = GrowthTrackId.HeatEndurance, Accent = new Color(1.00f, 0.62f, 0.28f) },
+            new GrowthTrackInfo { Id = GrowthTrackId.StomachAdaptation, Accent = new Color(0.84f, 0.76f, 0.36f) },
+            new GrowthTrackInfo { Id = GrowthTrackId.DarkAdaptation, Accent = new Color(0.56f, 0.60f, 0.96f) },
+            new GrowthTrackInfo { Id = GrowthTrackId.ToxinAdaptation, Accent = new Color(0.58f, 0.92f, 0.34f) },
             new GrowthTrackInfo { Id = GrowthTrackId.NightAdaptation, Accent = new Color(0.62f, 0.54f, 0.96f) },
             new GrowthTrackInfo { Id = GrowthTrackId.ScholarlyMind, Accent = new Color(0.42f, 0.88f, 0.94f) },
             new GrowthTrackInfo { Id = GrowthTrackId.PositiveOutlook, Accent = new Color(0.98f, 0.90f, 0.42f) },

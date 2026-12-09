@@ -16,7 +16,7 @@ namespace KaansLivingTraits
             var harmony = new Harmony("kaan.livingtraits");
             ApplyHarmonyPatchesSafely(harmony);
             InjectCompAndTabToHumanlikes();
-            Log.Message($"[Kaan's Living Traits] Initialized 40 dynamic trait evolution tracks + 50 brand-new balanced traits & Incapability Overcome system (Gym Expansion synergy: {(GymSynergyBridge.IsGymExpansionActive ? "ACTIVE" : "Standalone")}).");
+            Log.Message($"[Kaan's Living Traits] Initialized 43 dynamic trait evolution tracks + 70 brand-new balanced traits & Incapability Overcome system (Gym Expansion synergy: {(GymSynergyBridge.IsGymExpansionActive ? "ACTIVE" : "Standalone")}).");
         }
 
         private static void ApplyHarmonyPatchesSafely(Harmony harmony)
@@ -164,6 +164,48 @@ namespace KaansLivingTraits
                 actor.GetComp<CompLivingTraits>()?.Notify_PositiveSocialInteraction(recipient);
             if (recipient.IsColonist)
                 recipient.GetComp<CompLivingTraits>()?.Notify_PositiveSocialInteraction(actor);
+        }
+    }
+
+    // 9. Food Poisoning resistance (Hardened Gut 50% / Iron Stomach 100% immune) + Stomach Adaptation growth!
+    [HarmonyPatch(typeof(FoodUtility), nameof(FoodUtility.AddFoodPoisoningHediff))]
+    public static class Patch_LT_FoodPoisoning
+    {
+        public static bool Prefix(Pawn pawn)
+        {
+            if (pawn == null || !pawn.RaceProps.Humanlike) return true;
+            if (pawn.IsColonist)
+                pawn.GetComp<CompLivingTraits>()?.Notify_FoodPoisoned();
+
+            var ts = pawn.story?.traits;
+            if (ts == null) return true;
+            if (CompLivingTraits.HasTraitByName(ts, "LT_IronStomach")) return false;
+            if (CompLivingTraits.HasTraitByName(ts, "LT_HardenedGut") && Rand.Chance(0.50f)) return false;
+            return true;
+        }
+    }
+
+    // 10. Dark Vision trait removes "In darkness" mood penalty (works with or without Biotech!)
+    [HarmonyPatch(typeof(ThoughtWorker_Dark), "CurrentStateInternal")]
+    public static class Patch_LT_ThoughtWorker_Dark
+    {
+        public static void Postfix(Pawn p, ref ThoughtState __result)
+        {
+            if (!__result.Active || p?.story?.traits == null) return;
+            if (CompLivingTraits.HasTraitByName(p.story.traits, "LT_DarkVision"))
+                __result = ThoughtState.Inactive;
+        }
+    }
+
+    // 11. Dark Vision trait removes darkness movement & global work speed penalties
+    [HarmonyPatch(typeof(StatPart_Glow), "ActiveFor")]
+    public static class Patch_LT_StatPart_Glow
+    {
+        public static void Postfix(Thing t, ref bool __result)
+        {
+            if (!__result) return;
+            if (t is Pawn p && p.story?.traits != null && CompLivingTraits.HasTraitByName(p.story.traits, "LT_DarkVision"))
+                __result = false;
         }
     }
 }
