@@ -424,7 +424,7 @@ namespace KaansLivingTraits
             if (tag == WorkTags.None || activeChallengeTagMask == (int)tag) return;
             activeChallengeTagMask = (int)tag;
             activeChallengeProgress = 0f;
-            Messages.Message($"{Pawn.LabelShortCap} began working to overcome their {FormatWorkTagLabel(tag)} limitation!", Pawn, MessageTypeDefOf.NeutralEvent, historical: false);
+            Messages.Message("LT_Msg_StartOvercoming".Translate(Pawn.LabelShortCap, FormatWorkTagLabel(tag)), Pawn, MessageTypeDefOf.NeutralEvent, historical: false);
         }
 
         public void CancelActiveChallenge()
@@ -452,19 +452,19 @@ namespace KaansLivingTraits
 
             Pawn.Notify_DisabledWorkTypesChanged();
             string tagLabel = FormatWorkTagLabel(tag);
-            AddChronicle($"Overcame incapability: {tagLabel}");
+            AddChronicle("LT_Chronicle_OvercameIncap".Translate(tagLabel));
 
             if (LivingTraitsDefOf.LT_OvercameLimit != null)
                 Pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(LivingTraitsDefOf.LT_OvercameLimit);
 
             if (Pawn.Map != null)
-                MoteMaker.ThrowText(Pawn.DrawPos, Pawn.Map, $"OVERCOME: {tagLabel.ToUpper()}!", new Color(0.42f, 0.96f, 0.62f), 4.5f);
+                MoteMaker.ThrowText(Pawn.DrawPos, Pawn.Map, "LT_Mote_Overcome".Translate(tagLabel.ToUpper()), new Color(0.42f, 0.96f, 0.62f), 4.5f);
 
             if (LivingTraitsMod.Settings?.showBreakthroughLetters ?? true)
             {
                 Find.LetterStack.ReceiveLetter(
-                    $"Limitation Overcome: {Pawn.LabelShortCap}",
-                    $"Through steady discipline and colony life, {Pawn.LabelShortCap} has permanently overcome their refusal to perform {tagLabel}!",
+                    "LT_Letter_LimitOvercomeTitle".Translate(Pawn.LabelShortCap),
+                    "LT_Letter_LimitOvercomeBody".Translate(Pawn.LabelShortCap, tagLabel),
                     LetterDefOf.PositiveEvent,
                     Pawn);
             }
@@ -474,18 +474,39 @@ namespace KaansLivingTraits
         {
             switch (tag)
             {
-                case WorkTags.ManualDumb:    return "Dumb Labor (Hauling & Cleaning)";
-                case WorkTags.ManualSkilled: return "Skilled Labor";
-                case WorkTags.PlantWork:     return "Plant Work";
+                case WorkTags.ManualDumb:    return "LT_WorkTag_ManualDumb".Translate();
+                case WorkTags.ManualSkilled: return "LT_WorkTag_ManualSkilled".Translate();
+                case WorkTags.PlantWork:     return "LT_WorkTag_PlantWork".Translate();
                 default:                     return tag.LabelTranslated().CapitalizeFirst();
             }
+        }
+
+        private static string GetTraitLabel(Pawn p, string defName, int degree = 0)
+        {
+            TraitDef td = DefDatabase<TraitDef>.GetNamedSilentFail(defName);
+            if (td != null)
+            {
+                TraitDegreeData data = td.DataAtDegree(degree);
+                if (data != null)
+                {
+                    if (p != null) return data.GetLabelCapFor(p);
+                    if (!string.IsNullOrEmpty(data.label)) return data.label.CapitalizeFirst();
+                }
+                if (td.degreeDatas != null && td.degreeDatas.Count > 0)
+                {
+                    var first = td.degreeDatas[0];
+                    if (p != null) return first.GetLabelCapFor(p);
+                    if (!string.IsNullOrEmpty(first.label)) return first.label.CapitalizeFirst();
+                }
+            }
+            return defName;
         }
 
         // ==================== ALL 40 TRAIT EVOLUTION PATHS ====================
 
         public bool CanAdvanceTrack(GrowthTrackId id, out string nextMilestoneLabel)
         {
-            nextMilestoneLabel = "Mastered";
+            nextMilestoneLabel = "LT_Mile_Mastered".Translate();
             Pawn p = Pawn;
             var ts = p?.story?.traits;
             if (ts == null) return false;
@@ -500,73 +521,115 @@ namespace KaansLivingTraits
             {
                 case GrowthTrackId.WorkEthic:
                     return CheckSpectrum(ts, "Industriousness", new[] { -2, -1, 0, 1, 2 },
-                        new[] { "Shed Slothful", "Shed Lazy", "Earn Hard Worker", "Upgrade to Industrious" },
+                        new string[]
+                        {
+                            "LT_Mile_Shed".Translate(GetTraitLabel(p, "Industriousness", -2)),
+                            "LT_Mile_Shed".Translate(GetTraitLabel(p, "Industriousness", -1)),
+                            "LT_Mile_Earn".Translate(GetTraitLabel(p, "Industriousness", 1)),
+                            "LT_Mile_Upgrade".Translate(GetTraitLabel(p, "Industriousness", 2))
+                        },
                         canShed, hasRoom, out nextMilestoneLabel);
 
                 case GrowthTrackId.MentalResolve:
                     if (HasTraitByName(ts, "Neurotic") && canShed)
                     {
                         Trait nt = GetTraitByName(ts, "Neurotic");
-                        if (nt != null && nt.Degree >= 2) { nextMilestoneLabel = "Calm Very Neurotic -> Neurotic"; return true; }
+                        if (nt != null && nt.Degree >= 2)
+                        {
+                            nextMilestoneLabel = "LT_Mile_Calm".Translate(GetTraitLabel(p, "Neurotic", 2), GetTraitLabel(p, "Neurotic", 1));
+                            return true;
+                        }
                     }
                     if (CheckSpectrum(ts, "Nerves", new[] { -2, -1, 0, 1, 2 },
-                        new[] { "Shed Volatile", "Shed Nervous", "Earn Steadfast", "Upgrade to Iron-Willed" },
+                        new string[]
+                        {
+                            "LT_Mile_Shed".Translate(GetTraitLabel(p, "Nerves", -2)),
+                            "LT_Mile_Shed".Translate(GetTraitLabel(p, "Nerves", -1)),
+                            "LT_Mile_Earn".Translate(GetTraitLabel(p, "Nerves", 1)),
+                            "LT_Mile_Upgrade".Translate(GetTraitLabel(p, "Nerves", 2))
+                        },
                         canShed, hasRoom, out nextMilestoneLabel)) return true;
-                    if (CanGrantTrait(ts, "LT_Stoic", hasRoom)) { nextMilestoneLabel = "Earn Stoic"; return true; }
+                    if (CanGrantTrait(ts, "LT_Stoic", hasRoom)) { nextMilestoneLabel = "LT_Mile_Earn".Translate(GetTraitLabel(p, "LT_Stoic")); return true; }
                     return false;
 
                 case GrowthTrackId.RunningEndurance:
-                    if (HasTraitByName(ts, "LT_Clumsy") && canShed) { nextMilestoneLabel = "Overcome Clumsy"; return true; }
+                    if (HasTraitByName(ts, "LT_Clumsy") && canShed) { nextMilestoneLabel = "LT_Mile_Overcome".Translate(GetTraitLabel(p, "LT_Clumsy")); return true; }
                     if (CheckSpectrum(ts, "SpeedOffset", new[] { -1, 0, 1, 2 },
-                        new[] { "Shed Slowpoke", "Earn Fast Walker", "Upgrade to Jogger" },
+                        new string[]
+                        {
+                            "LT_Mile_Shed".Translate(GetTraitLabel(p, "SpeedOffset", -1)),
+                            "LT_Mile_Earn".Translate(GetTraitLabel(p, "SpeedOffset", 1)),
+                            "LT_Mile_Upgrade".Translate(GetTraitLabel(p, "SpeedOffset", 2))
+                        },
                         canShed, hasRoom, out nextMilestoneLabel)) return true;
-                    if (CanGrantTrait(ts, "LT_LightFooted", hasRoom)) { nextMilestoneLabel = "Earn Light-Footed"; return true; }
+                    if (CanGrantTrait(ts, "LT_LightFooted", hasRoom)) { nextMilestoneLabel = "LT_Mile_Earn".Translate(GetTraitLabel(p, "LT_LightFooted")); return true; }
                     return false;
 
                 case GrowthTrackId.PositiveOutlook:
                     return CheckSpectrum(ts, "NaturalMood", new[] { -2, -1, 0, 1, 2 },
-                        new[] { "Shed Depressive", "Shed Pessimist", "Earn Optimist", "Upgrade to Sanguine" },
+                        new string[]
+                        {
+                            "LT_Mile_Shed".Translate(GetTraitLabel(p, "NaturalMood", -2)),
+                            "LT_Mile_Shed".Translate(GetTraitLabel(p, "NaturalMood", -1)),
+                            "LT_Mile_Earn".Translate(GetTraitLabel(p, "NaturalMood", 1)),
+                            "LT_Mile_Upgrade".Translate(GetTraitLabel(p, "NaturalMood", 2))
+                        },
                         canShed, hasRoom, out nextMilestoneLabel);
 
                 case GrowthTrackId.IronImmunity:
                     if (CheckSpectrum(ts, "Immunity", new[] { -1, 0, 1 },
-                        new[] { "Overcome Sickly", "Earn Super-Immune" },
+                        new string[]
+                        {
+                            "LT_Mile_Overcome".Translate(GetTraitLabel(p, "Immunity", -1)),
+                            "LT_Mile_Earn".Translate(GetTraitLabel(p, "Immunity", 1))
+                        },
                         canShed, hasRoom, out nextMilestoneLabel)) return true;
-                    if (CanGrantTrait(ts, "LT_FastHealer", hasRoom)) { nextMilestoneLabel = "Earn Fast Healer"; return true; }
+                    if (CanGrantTrait(ts, "LT_FastHealer", hasRoom)) { nextMilestoneLabel = "LT_Mile_Earn".Translate(GetTraitLabel(p, "LT_FastHealer")); return true; }
                     return false;
 
                 case GrowthTrackId.SobrietyPath:
                     return CheckSpectrum(ts, "DrugDesire", new[] { 2, 1, 0, -1 },
-                        new[] { "Curb Chemical Fascination", "Overcome Chemical Interest", "Earn Teetotaler" },
+                        new string[]
+                        {
+                            "LT_Mile_Curb".Translate(GetTraitLabel(p, "DrugDesire", 2)),
+                            "LT_Mile_Overcome".Translate(GetTraitLabel(p, "DrugDesire", 1)),
+                            "LT_Mile_Earn".Translate(GetTraitLabel(p, "DrugDesire", -1))
+                        },
                         canShed, hasRoom, out nextMilestoneLabel);
 
                 case GrowthTrackId.PsychicAttunement:
                     return CheckSpectrum(ts, "PsychicSensitivity", new[] { -2, -1, 0, 1, 2 },
-                        new[] { "Awaken from Psychically Deaf", "Overcome Psychically Dull", "Earn Psychically Sensitive", "Ascend to Hypersensitive" },
+                        new string[]
+                        {
+                            "LT_Mile_AwakenFrom".Translate(GetTraitLabel(p, "PsychicSensitivity", -2)),
+                            "LT_Mile_Overcome".Translate(GetTraitLabel(p, "PsychicSensitivity", -1)),
+                            "LT_Mile_Earn".Translate(GetTraitLabel(p, "PsychicSensitivity", 1)),
+                            "LT_Mile_Ascend".Translate(GetTraitLabel(p, "PsychicSensitivity", 2))
+                        },
                         canShed, hasRoom, out nextMilestoneLabel);
 
                 case GrowthTrackId.CombatGrit:
-                    if (HasTraitByName(ts, "Wimp")) { if (!canShed) return false; nextMilestoneLabel = "Overcome Wimp"; return true; }
-                    if (CanGrantTrait(ts, "Tough", hasRoom)) { nextMilestoneLabel = "Earn Tough"; return true; }
-                    if (CanGrantTrait(ts, "LT_Unbreakable", hasRoom)) { nextMilestoneLabel = "Earn Unbreakable"; return true; }
+                    if (HasTraitByName(ts, "Wimp")) { if (!canShed) return false; nextMilestoneLabel = "LT_Mile_Overcome".Translate(GetTraitLabel(p, "Wimp")); return true; }
+                    if (CanGrantTrait(ts, "Tough", hasRoom)) { nextMilestoneLabel = "LT_Mile_Earn".Translate(GetTraitLabel(p, "Tough")); return true; }
+                    if (CanGrantTrait(ts, "LT_Unbreakable", hasRoom)) { nextMilestoneLabel = "LT_Mile_Earn".Translate(GetTraitLabel(p, "LT_Unbreakable")); return true; }
                     return false;
 
                 case GrowthTrackId.MedicalCompassion:
-                    if (HasTraitByName(ts, "Abrasive")) { if (!canShed) return false; nextMilestoneLabel = "Overcome Abrasive"; return true; }
-                    if (!HasTraitByName(ts, "Psychopath") && CanGrantTrait(ts, "Kind", hasRoom)) { nextMilestoneLabel = "Earn Kind"; return true; }
+                    if (HasTraitByName(ts, "Abrasive")) { if (!canShed) return false; nextMilestoneLabel = "LT_Mile_Overcome".Translate(GetTraitLabel(p, "Abrasive")); return true; }
+                    if (!HasTraitByName(ts, "Psychopath") && CanGrantTrait(ts, "Kind", hasRoom)) { nextMilestoneLabel = "LT_Mile_Earn".Translate(GetTraitLabel(p, "Kind")); return true; }
                     int med = p.skills?.GetSkill(SkillDefOf.Medicine)?.Level ?? 0;
-                    if (med >= 7 && CanGrantTrait(ts, "LT_FieldMedic", hasRoom)) { nextMilestoneLabel = "Earn Field Medic"; return true; }
-                    if (med >= 11 && CanGrantTrait(ts, "LT_SteadyHands", hasRoom)) { nextMilestoneLabel = "Earn Steady Hands"; return true; }
+                    if (med >= 7 && CanGrantTrait(ts, "LT_FieldMedic", hasRoom)) { nextMilestoneLabel = "LT_Mile_Earn".Translate(GetTraitLabel(p, "LT_FieldMedic")); return true; }
+                    if (med >= 11 && CanGrantTrait(ts, "LT_SteadyHands", hasRoom)) { nextMilestoneLabel = "LT_Mile_Earn".Translate(GetTraitLabel(p, "LT_SteadyHands")); return true; }
                     return false;
 
                 case GrowthTrackId.MeleeInstinct:
-                    if (CanGrantTrait(ts, "Nimble", hasRoom)) { nextMilestoneLabel = "Earn Nimble"; return true; }
+                    if (CanGrantTrait(ts, "Nimble", hasRoom)) { nextMilestoneLabel = "LT_Mile_Earn".Translate(GetTraitLabel(p, "Nimble")); return true; }
                     int melee = p.skills?.GetSkill(SkillDefOf.Melee)?.Level ?? 0;
                     int shootLvl = p.skills?.GetSkill(SkillDefOf.Shooting)?.Level ?? 0;
-                    if (melee >= 7 && CanGrantTrait(ts, "LT_Duelist", hasRoom)) { nextMilestoneLabel = "Earn Duelist"; return true; }
+                    if (melee >= 7 && CanGrantTrait(ts, "LT_Duelist", hasRoom)) { nextMilestoneLabel = "LT_Mile_Earn".Translate(GetTraitLabel(p, "LT_Duelist")); return true; }
                     if (GetTraitByName(ts, "ShootingAccuracy") == null && melee >= 10 && shootLvl <= 5 && CanGrantTrait(ts, "Brawler", hasRoom))
                     {
-                        nextMilestoneLabel = "Earn Brawler";
+                        nextMilestoneLabel = "LT_Mile_Earn".Translate(GetTraitLabel(p, "Brawler"));
                         return true;
                     }
                     return false;
@@ -575,158 +638,167 @@ namespace KaansLivingTraits
                     int shoot = p.skills?.GetSkill(SkillDefOf.Shooting)?.Level ?? 5;
                     if (GetTraitByName(ts, "ShootingAccuracy") == null && !HasTraitByName(ts, "Brawler") && hasRoom)
                     {
-                        nextMilestoneLabel = shoot >= 9 ? "Earn Careful Shooter" : "Earn Trigger-Happy";
+                        nextMilestoneLabel = "LT_Mile_Earn".Translate(GetTraitLabel(p, "ShootingAccuracy", shoot >= 9 ? 1 : -1));
                         return true;
                     }
-                    if (shoot >= 10 && CanGrantTrait(ts, "LT_Deadeye", hasRoom)) { nextMilestoneLabel = "Earn Deadeye"; return true; }
+                    if (shoot >= 10 && CanGrantTrait(ts, "LT_Deadeye", hasRoom)) { nextMilestoneLabel = "LT_Mile_Earn".Translate(GetTraitLabel(p, "LT_Deadeye")); return true; }
                     return false;
 
                 case GrowthTrackId.CraftMastery:
-                    if (CanGrantTrait(ts, "LT_MasterSmith", hasRoom)) { nextMilestoneLabel = "Earn Master Smith"; return true; }
-                    if (CanGrantTrait(ts, "LT_Tinkerer", hasRoom)) { nextMilestoneLabel = "Earn Tinkerer"; return true; }
+                    if (CanGrantTrait(ts, "LT_MasterSmith", hasRoom)) { nextMilestoneLabel = "LT_Mile_Earn".Translate(GetTraitLabel(p, "LT_MasterSmith")); return true; }
+                    if (CanGrantTrait(ts, "LT_Tinkerer", hasRoom)) { nextMilestoneLabel = "LT_Mile_Earn".Translate(GetTraitLabel(p, "LT_Tinkerer")); return true; }
                     return false;
 
                 case GrowthTrackId.ConstructionMastery:
-                    if (HasTraitByName(ts, "LT_Clumsy") && canShed) { nextMilestoneLabel = "Overcome Clumsy"; return true; }
-                    if (CanGrantTrait(ts, "LT_MasterBuilder", hasRoom)) { nextMilestoneLabel = "Earn Master Builder"; return true; }
+                    if (HasTraitByName(ts, "LT_Clumsy") && canShed) { nextMilestoneLabel = "LT_Mile_Overcome".Translate(GetTraitLabel(p, "LT_Clumsy")); return true; }
+                    if (CanGrantTrait(ts, "LT_MasterBuilder", hasRoom)) { nextMilestoneLabel = "LT_Mile_Earn".Translate(GetTraitLabel(p, "LT_MasterBuilder")); return true; }
                     return false;
 
                 case GrowthTrackId.AgricultureMastery:
-                    if (CanGrantTrait(ts, "LT_GreenThumb", hasRoom)) { nextMilestoneLabel = "Earn Green Thumb"; return true; }
+                    if (CanGrantTrait(ts, "LT_GreenThumb", hasRoom)) { nextMilestoneLabel = "LT_Mile_Earn".Translate(GetTraitLabel(p, "LT_GreenThumb")); return true; }
                     int medHerb = p.skills?.GetSkill(SkillDefOf.Medicine)?.Level ?? 0;
-                    if (medHerb >= 7 && CanGrantTrait(ts, "LT_Herbalist", hasRoom)) { nextMilestoneLabel = "Earn Herbalist"; return true; }
+                    if (medHerb >= 7 && CanGrantTrait(ts, "LT_Herbalist", hasRoom)) { nextMilestoneLabel = "LT_Mile_Earn".Translate(GetTraitLabel(p, "LT_Herbalist")); return true; }
                     return false;
 
                 case GrowthTrackId.MiningMastery:
-                    if (CanGrantTrait(ts, "LT_DeepMiner", hasRoom)) { nextMilestoneLabel = "Earn Deep Miner"; return true; }
-                    if (CanGrantTrait(ts, "LT_Demolitionist", hasRoom)) { nextMilestoneLabel = "Earn Sapper"; return true; }
+                    if (CanGrantTrait(ts, "LT_DeepMiner", hasRoom)) { nextMilestoneLabel = "LT_Mile_Earn".Translate(GetTraitLabel(p, "LT_DeepMiner")); return true; }
+                    if (CanGrantTrait(ts, "LT_Demolitionist", hasRoom)) { nextMilestoneLabel = "LT_Mile_Earn".Translate(GetTraitLabel(p, "LT_Demolitionist")); return true; }
                     return false;
 
                 case GrowthTrackId.CulinaryCraft:
-                    if (CanGrantTrait(ts, "LT_HeadChef", hasRoom)) { nextMilestoneLabel = "Earn Head Chef"; return true; }
+                    if (CanGrantTrait(ts, "LT_HeadChef", hasRoom)) { nextMilestoneLabel = "LT_Mile_Earn".Translate(GetTraitLabel(p, "LT_HeadChef")); return true; }
                     return false;
 
                 case GrowthTrackId.AnimalKinship:
-                    if (CanGrantTrait(ts, "LT_BeastWhisperer", hasRoom)) { nextMilestoneLabel = "Earn Beast Whisperer"; return true; }
+                    if (CanGrantTrait(ts, "LT_BeastWhisperer", hasRoom)) { nextMilestoneLabel = "LT_Mile_Earn".Translate(GetTraitLabel(p, "LT_BeastWhisperer")); return true; }
                     return false;
 
                 case GrowthTrackId.DiplomacyTrade:
-                    if (CanGrantTrait(ts, "LT_SilverTongue", hasRoom)) { nextMilestoneLabel = "Earn Silver Tongue"; return true; }
+                    if (CanGrantTrait(ts, "LT_SilverTongue", hasRoom)) { nextMilestoneLabel = "LT_Mile_Earn".Translate(GetTraitLabel(p, "LT_SilverTongue")); return true; }
                     int soc = p.skills?.GetSkill(SkillDefOf.Social)?.Level ?? 0;
-                    if (soc >= 10 && CanGrantTrait(ts, "LT_NaturalLeader", hasRoom)) { nextMilestoneLabel = "Earn Natural Leader"; return true; }
+                    if (soc >= 10 && CanGrantTrait(ts, "LT_NaturalLeader", hasRoom)) { nextMilestoneLabel = "LT_Mile_Earn".Translate(GetTraitLabel(p, "LT_NaturalLeader")); return true; }
                     return false;
 
                 case GrowthTrackId.HaulingLogistics:
-                    if (CanGrantTrait(ts, "LT_PackMule", hasRoom)) { nextMilestoneLabel = "Earn Pack Mule"; return true; }
-                    if (CanGrantTrait(ts, "LT_Scavenger", hasRoom)) { nextMilestoneLabel = "Earn Scavenger"; return true; }
+                    if (CanGrantTrait(ts, "LT_PackMule", hasRoom)) { nextMilestoneLabel = "LT_Mile_Earn".Translate(GetTraitLabel(p, "LT_PackMule")); return true; }
+                    if (CanGrantTrait(ts, "LT_Scavenger", hasRoom)) { nextMilestoneLabel = "LT_Mile_Earn".Translate(GetTraitLabel(p, "LT_Scavenger")); return true; }
                     return false;
 
                 case GrowthTrackId.SanitationDiscipline:
-                    if (CanGrantTrait(ts, "LT_NeatFreak", hasRoom)) { nextMilestoneLabel = "Earn Neat Freak"; return true; }
+                    if (CanGrantTrait(ts, "LT_NeatFreak", hasRoom)) { nextMilestoneLabel = "LT_Mile_Earn".Translate(GetTraitLabel(p, "LT_NeatFreak")); return true; }
                     return false;
 
                 case GrowthTrackId.ColdEndurance:
-                    if (CanGrantTrait(ts, "LT_Frostborn", hasRoom)) { nextMilestoneLabel = "Earn Frostborn"; return true; }
+                    if (CanGrantTrait(ts, "LT_Frostborn", hasRoom)) { nextMilestoneLabel = "LT_Mile_Earn".Translate(GetTraitLabel(p, "LT_Frostborn")); return true; }
                     return false;
 
                 case GrowthTrackId.HeatEndurance:
-                    if (CanGrantTrait(ts, "LT_DesertNomad", hasRoom)) { nextMilestoneLabel = "Earn Desert Nomad"; return true; }
+                    if (CanGrantTrait(ts, "LT_DesertNomad", hasRoom)) { nextMilestoneLabel = "LT_Mile_Earn".Translate(GetTraitLabel(p, "LT_DesertNomad")); return true; }
                     return false;
 
                 case GrowthTrackId.NightAdaptation:
-                    if (CanGrantTrait(ts, "NightOwl", hasRoom)) { nextMilestoneLabel = "Earn Night Owl"; return true; }
+                    if (CanGrantTrait(ts, "NightOwl", hasRoom)) { nextMilestoneLabel = "LT_Mile_Earn".Translate(GetTraitLabel(p, "NightOwl")); return true; }
                     return false;
 
                 case GrowthTrackId.ScholarlyMind:
-                    if (HasTraitByName(ts, "SlowLearner")) { if (!canShed) return false; nextMilestoneLabel = "Overcome Slow Learner"; return true; }
-                    if (CanGrantTrait(ts, "FastLearner", hasRoom)) { nextMilestoneLabel = "Earn Fast Learner"; return true; }
-                    if (CanGrantTrait(ts, "GreatMemory", hasRoom)) { nextMilestoneLabel = "Earn Great Memory"; return true; }
+                    if (HasTraitByName(ts, "SlowLearner")) { if (!canShed) return false; nextMilestoneLabel = "LT_Mile_Overcome".Translate(GetTraitLabel(p, "SlowLearner")); return true; }
+                    if (CanGrantTrait(ts, "FastLearner", hasRoom)) { nextMilestoneLabel = "LT_Mile_Earn".Translate(GetTraitLabel(p, "FastLearner")); return true; }
+                    if (CanGrantTrait(ts, "GreatMemory", hasRoom)) { nextMilestoneLabel = "LT_Mile_Earn".Translate(GetTraitLabel(p, "GreatMemory")); return true; }
                     int intel = p.skills?.GetSkill(SkillDefOf.Intellectual)?.Level ?? 0;
-                    if (intel >= 10 && CanGrantTrait(ts, "LT_LabRat", hasRoom)) { nextMilestoneLabel = "Earn Lab Rat"; return true; }
-                    if (intel >= 13 && CanGrantTrait(ts, "LT_Polymath", hasRoom)) { nextMilestoneLabel = "Earn Polymath"; return true; }
-                    if (intel >= 15 && CanGrantTrait(ts, "TooSmart", hasRoom)) { nextMilestoneLabel = "Earn Too Smart"; return true; }
+                    if (intel >= 10 && CanGrantTrait(ts, "LT_LabRat", hasRoom)) { nextMilestoneLabel = "LT_Mile_Earn".Translate(GetTraitLabel(p, "LT_LabRat")); return true; }
+                    if (intel >= 13 && CanGrantTrait(ts, "LT_Polymath", hasRoom)) { nextMilestoneLabel = "LT_Mile_Earn".Translate(GetTraitLabel(p, "LT_Polymath")); return true; }
+                    if (intel >= 15 && CanGrantTrait(ts, "TooSmart", hasRoom)) { nextMilestoneLabel = "LT_Mile_Earn".Translate(GetTraitLabel(p, "TooSmart")); return true; }
                     return false;
 
                 case GrowthTrackId.HumilityAscetic:
-                    if (HasTraitByName(ts, "Greedy")) { if (!canShed) return false; nextMilestoneLabel = "Overcome Greedy"; return true; }
-                    if (HasTraitByName(ts, "Jealous")) { if (!canShed) return false; nextMilestoneLabel = "Overcome Jealous"; return true; }
-                    if (HasTraitByName(ts, "LT_BigAppetite")) { if (!canShed) return false; nextMilestoneLabel = "Overcome Big Appetite"; return true; }
-                    if (CanGrantTrait(ts, "LT_Frugal", hasRoom)) { nextMilestoneLabel = "Earn Frugal"; return true; }
-                    if (CanGrantTrait(ts, "Ascetic", hasRoom)) { nextMilestoneLabel = "Earn Ascetic"; return true; }
+                    if (HasTraitByName(ts, "Greedy")) { if (!canShed) return false; nextMilestoneLabel = "LT_Mile_Overcome".Translate(GetTraitLabel(p, "Greedy")); return true; }
+                    if (HasTraitByName(ts, "Jealous")) { if (!canShed) return false; nextMilestoneLabel = "LT_Mile_Overcome".Translate(GetTraitLabel(p, "Jealous")); return true; }
+                    if (HasTraitByName(ts, "LT_BigAppetite")) { if (!canShed) return false; nextMilestoneLabel = "LT_Mile_Overcome".Translate(GetTraitLabel(p, "LT_BigAppetite")); return true; }
+                    if (CanGrantTrait(ts, "LT_Frugal", hasRoom)) { nextMilestoneLabel = "LT_Mile_Earn".Translate(GetTraitLabel(p, "LT_Frugal")); return true; }
+                    if (CanGrantTrait(ts, "Ascetic", hasRoom)) { nextMilestoneLabel = "LT_Mile_Earn".Translate(GetTraitLabel(p, "Ascetic")); return true; }
                     return false;
 
                 case GrowthTrackId.SubterraneanLife:
-                    if (CanGrantTrait(ts, "Undergrounder", hasRoom)) { nextMilestoneLabel = "Earn Undergrounder"; return true; }
+                    if (CanGrantTrait(ts, "Undergrounder", hasRoom)) { nextMilestoneLabel = "LT_Mile_Earn".Translate(GetTraitLabel(p, "Undergrounder")); return true; }
                     return false;
 
                 case GrowthTrackId.BionicEmbrace:
-                    if (HasTraitByName(ts, "BodyPurist")) { if (!canShed) return false; nextMilestoneLabel = "Overcome Body Purist"; return true; }
-                    if (CanGrantTrait(ts, "Transhumanist", hasRoom)) { nextMilestoneLabel = "Earn Body Modder"; return true; }
+                    if (HasTraitByName(ts, "BodyPurist")) { if (!canShed) return false; nextMilestoneLabel = "LT_Mile_Overcome".Translate(GetTraitLabel(p, "BodyPurist")); return true; }
+                    if (CanGrantTrait(ts, "Transhumanist", hasRoom)) { nextMilestoneLabel = "LT_Mile_Earn".Translate(GetTraitLabel(p, "Transhumanist")); return true; }
                     return false;
 
                 case GrowthTrackId.SleepDiscipline:
-                    if (HasTraitByName(ts, "LT_HeavySleeper") && canShed) { nextMilestoneLabel = "Overcome Heavy Sleeper"; return true; }
-                    if (CanGrantTrait(ts, "QuickSleeper", hasRoom)) { nextMilestoneLabel = "Earn Quick Sleeper"; return true; }
-                    if (CanGrantTrait(ts, "LT_EarlyBird", hasRoom)) { nextMilestoneLabel = "Earn Early Bird"; return true; }
+                    if (HasTraitByName(ts, "LT_HeavySleeper") && canShed) { nextMilestoneLabel = "LT_Mile_Overcome".Translate(GetTraitLabel(p, "LT_HeavySleeper")); return true; }
+                    if (CanGrantTrait(ts, "QuickSleeper", hasRoom)) { nextMilestoneLabel = "LT_Mile_Earn".Translate(GetTraitLabel(p, "QuickSleeper")); return true; }
+                    if (CanGrantTrait(ts, "LT_EarlyBird", hasRoom)) { nextMilestoneLabel = "LT_Mile_Earn".Translate(GetTraitLabel(p, "LT_EarlyBird")); return true; }
                     return false;
 
                 case GrowthTrackId.FireDiscipline:
-                    if (HasTraitByName(ts, "Pyromaniac") && canShed) { nextMilestoneLabel = "Overcome Pyromaniac!"; return true; }
+                    if (HasTraitByName(ts, "Pyromaniac") && canShed) { nextMilestoneLabel = "LT_Mile_OvercomeExcl".Translate(GetTraitLabel(p, "Pyromaniac")); return true; }
                     return false;
 
                 case GrowthTrackId.OpenMindedness:
-                    if (HasTraitByName(ts, "DislikesMen") && canShed) { nextMilestoneLabel = "Overcome Misandrist"; return true; }
-                    if (HasTraitByName(ts, "DislikesWomen") && canShed) { nextMilestoneLabel = "Overcome Misogynist"; return true; }
-                    if (HasTraitByName(ts, "Abrasive") && canShed) { nextMilestoneLabel = "Overcome Abrasive"; return true; }
-                    if (CanGrantTrait(ts, "LT_Charming", hasRoom)) { nextMilestoneLabel = "Earn Charming"; return true; }
+                    if (HasTraitByName(ts, "DislikesMen") && canShed) { nextMilestoneLabel = "LT_Mile_Overcome".Translate(GetTraitLabel(p, "DislikesMen")); return true; }
+                    if (HasTraitByName(ts, "DislikesWomen") && canShed) { nextMilestoneLabel = "LT_Mile_Overcome".Translate(GetTraitLabel(p, "DislikesWomen")); return true; }
+                    if (HasTraitByName(ts, "Abrasive") && canShed) { nextMilestoneLabel = "LT_Mile_Overcome".Translate(GetTraitLabel(p, "Abrasive")); return true; }
+                    if (CanGrantTrait(ts, "LT_Charming", hasRoom)) { nextMilestoneLabel = "LT_Mile_Earn".Translate(GetTraitLabel(p, "LT_Charming")); return true; }
                     return false;
 
                 case GrowthTrackId.GymDedication:
                     if (!GymSynergyBridge.IsGymExpansionActive || DefDatabase<TraitDef>.GetNamedSilentFail("GymExp_GymRat") == null) return false;
-                    if (CanGrantTrait(ts, "GymExp_GymRat", hasRoom)) { nextMilestoneLabel = "Earn Gym Rat"; return true; }
+                    if (CanGrantTrait(ts, "GymExp_GymRat", hasRoom)) { nextMilestoneLabel = "LT_Mile_Earn".Translate(GetTraitLabel(p, "GymExp_GymRat")); return true; }
                     return false;
 
                 // === QUIRK / GRIMDARK TRACKS ===
                 case GrowthTrackId.CulinaryDevotion:
-                    if (allowDark && !HasTraitByName(ts, "Ascetic") && CanGrantTrait(ts, "Gourmand", hasRoom)) { nextMilestoneLabel = "Develop Gourmand"; return true; }
+                    if (allowDark && !HasTraitByName(ts, "Ascetic") && CanGrantTrait(ts, "Gourmand", hasRoom)) { nextMilestoneLabel = "LT_Mile_Develop".Translate(GetTraitLabel(p, "Gourmand")); return true; }
                     return false;
 
                 case GrowthTrackId.ArtisticSoul:
-                    if (allowDark && CanGrantTrait(ts, "TorturedArtist", hasRoom)) { nextMilestoneLabel = "Develop Tortured Artist"; return true; }
+                    if (allowDark && CanGrantTrait(ts, "TorturedArtist", hasRoom)) { nextMilestoneLabel = "LT_Mile_Develop".Translate(GetTraitLabel(p, "TorturedArtist")); return true; }
                     return false;
 
                 case GrowthTrackId.NudistFreedom:
-                    if (allowDark && CanGrantTrait(ts, "Nudist", hasRoom)) { nextMilestoneLabel = "Embrace Nudist"; return true; }
+                    if (allowDark && CanGrantTrait(ts, "Nudist", hasRoom)) { nextMilestoneLabel = "LT_Mile_Embrace".Translate(GetTraitLabel(p, "Nudist")); return true; }
                     return false;
 
                 case GrowthTrackId.ChemicalCraving:
                     if (!allowDark) return false;
                     return CheckSpectrum(ts, "DrugDesire", new[] { -1, 0, 1, 2 },
-                        new[] { "Abandon Teetotaler", "Develop Chemical Interest", "Spiral to Chemical Fascination" },
+                        new string[]
+                        {
+                            "LT_Mile_Abandon".Translate(GetTraitLabel(p, "DrugDesire", -1)),
+                            "LT_Mile_Develop".Translate(GetTraitLabel(p, "DrugDesire", 1)),
+                            "LT_Mile_Spiral".Translate(GetTraitLabel(p, "DrugDesire", 2))
+                        },
                         true, hasRoom, out nextMilestoneLabel);
 
                 case GrowthTrackId.PerfectionistStress:
                     if (!allowDark) return false;
                     return CheckSpectrum(ts, "Neurotic", new[] { 0, 1, 2 },
-                        new[] { "Develop Neurotic", "Escalate to Very Neurotic" },
+                        new string[]
+                        {
+                            "LT_Mile_Develop".Translate(GetTraitLabel(p, "Neurotic", 1)),
+                            "LT_Mile_Escalate".Translate(GetTraitLabel(p, "Neurotic", 2))
+                        },
                         true, hasRoom, out nextMilestoneLabel);
 
                 case GrowthTrackId.PainTolerance:
-                    if (allowDark && !HasTraitByName(ts, "Wimp") && CanGrantTrait(ts, "Masochist", hasRoom)) { nextMilestoneLabel = "Awaken Masochist"; return true; }
+                    if (allowDark && !HasTraitByName(ts, "Wimp") && CanGrantTrait(ts, "Masochist", hasRoom)) { nextMilestoneLabel = "LT_Mile_Awaken".Translate(GetTraitLabel(p, "Masochist")); return true; }
                     return false;
 
                 case GrowthTrackId.BloodTemper:
-                    if (allowDark && !HasTraitByName(ts, "Kind") && CanGrantTrait(ts, "Bloodlust", hasRoom)) { nextMilestoneLabel = "Awaken Bloodlust"; return true; }
+                    if (allowDark && !HasTraitByName(ts, "Kind") && CanGrantTrait(ts, "Bloodlust", hasRoom)) { nextMilestoneLabel = "LT_Mile_Awaken".Translate(GetTraitLabel(p, "Bloodlust")); return true; }
                     return false;
 
                 case GrowthTrackId.ColdDetachment:
                     if (!allowDark || HasTraitByName(ts, "Kind")) return false;
-                    if (CanGrantTrait(ts, "LT_ColdBlooded", hasRoom)) { nextMilestoneLabel = "Harden into Cold-Blooded"; return true; }
-                    if (CanGrantTrait(ts, "Psychopath", hasRoom)) { nextMilestoneLabel = "Awaken Psychopath"; return true; }
+                    if (CanGrantTrait(ts, "LT_ColdBlooded", hasRoom)) { nextMilestoneLabel = "LT_Mile_Harden".Translate(GetTraitLabel(p, "LT_ColdBlooded")); return true; }
+                    if (CanGrantTrait(ts, "Psychopath", hasRoom)) { nextMilestoneLabel = "LT_Mile_Awaken".Translate(GetTraitLabel(p, "Psychopath")); return true; }
                     return false;
 
                 case GrowthTrackId.DarkHunger:
-                    if (allowDark && CanGrantTrait(ts, "Cannibal", hasRoom)) { nextMilestoneLabel = "Awaken Cannibal"; return true; }
+                    if (allowDark && CanGrantTrait(ts, "Cannibal", hasRoom)) { nextMilestoneLabel = "LT_Mile_Awaken".Translate(GetTraitLabel(p, "Cannibal")); return true; }
                     return false;
             }
             return false;
@@ -759,23 +831,23 @@ namespace KaansLivingTraits
                         ts.RemoveTrait(nt);
                         TraitDef nd = DefDatabase<TraitDef>.GetNamedSilentFail("Neurotic");
                         if (nd != null) ts.GainTrait(new Trait(nd, 1));
-                        summary = "calmed down from Very Neurotic to Neurotic";
+                        summary = "LT_Sum_Calmed".Translate(GetTraitLabel(p, "Neurotic", 2), GetTraitLabel(p, "Neurotic", 1));
                     }
                     else
                     {
                         summary = StepSpectrumUp(ts, "Nerves", new[] { -2, -1, 0, 1, 2 }, canShed, hasRoom);
                         if (summary == null && GrantTraitIfRoom(ts, "LT_Stoic", 0, hasRoom))
-                            summary = "earned the Stoic trait";
+                            summary = "LT_Sum_Earned".Translate(GetTraitLabel(p, "LT_Stoic"));
                     }
                     break;
                 }
                 case GrowthTrackId.RunningEndurance:
-                    if (RemoveTraitIfPresent(ts, "LT_Clumsy", canShed)) summary = "overcame Clumsy through agile footwork";
+                    if (RemoveTraitIfPresent(ts, "LT_Clumsy", canShed)) summary = "LT_Sum_OvercameAgile".Translate(GetTraitLabel(p, "LT_Clumsy"));
                     else
                     {
                         summary = StepSpectrumUp(ts, "SpeedOffset", new[] { -1, 0, 1, 2 }, canShed, hasRoom);
                         if (summary == null && GrantTraitIfRoom(ts, "LT_LightFooted", 0, hasRoom))
-                            summary = "earned the Light-Footed trait";
+                            summary = "LT_Sum_Earned".Translate(GetTraitLabel(p, "LT_LightFooted"));
                     }
                     break;
                 case GrowthTrackId.PositiveOutlook:
@@ -784,7 +856,7 @@ namespace KaansLivingTraits
                 case GrowthTrackId.IronImmunity:
                     summary = StepSpectrumUp(ts, "Immunity", new[] { -1, 0, 1 }, canShed, hasRoom);
                     if (summary == null && GrantTraitIfRoom(ts, "LT_FastHealer", 0, hasRoom))
-                        summary = "earned the Fast Healer trait";
+                        summary = "LT_Sum_Earned".Translate(GetTraitLabel(p, "LT_FastHealer"));
                     break;
                 case GrowthTrackId.SobrietyPath:
                     summary = StepSpectrumUp(ts, "DrugDesire", new[] { 2, 1, 0, -1 }, canShed, hasRoom);
@@ -793,20 +865,20 @@ namespace KaansLivingTraits
                     summary = StepSpectrumUp(ts, "PsychicSensitivity", new[] { -2, -1, 0, 1, 2 }, canShed, hasRoom);
                     break;
                 case GrowthTrackId.CombatGrit:
-                    if (RemoveTraitIfPresent(ts, "Wimp", canShed)) summary = "overcame Wimp through battle grit";
-                    else if (GrantTraitIfRoom(ts, "Tough", 0, hasRoom)) summary = "earned the Tough trait";
-                    else if (GrantTraitIfRoom(ts, "LT_Unbreakable", 0, hasRoom)) summary = "earned the Unbreakable trait";
+                    if (RemoveTraitIfPresent(ts, "Wimp", canShed)) summary = "LT_Sum_OvercameBattle".Translate(GetTraitLabel(p, "Wimp"));
+                    else if (GrantTraitIfRoom(ts, "Tough", 0, hasRoom)) summary = "LT_Sum_Earned".Translate(GetTraitLabel(p, "Tough"));
+                    else if (GrantTraitIfRoom(ts, "LT_Unbreakable", 0, hasRoom)) summary = "LT_Sum_Earned".Translate(GetTraitLabel(p, "LT_Unbreakable"));
                     break;
                 case GrowthTrackId.MedicalCompassion:
-                    if (RemoveTraitIfPresent(ts, "Abrasive", canShed)) summary = "overcame Abrasive through caring for others";
-                    else if (!HasTraitByName(ts, "Psychopath") && GrantTraitIfRoom(ts, "Kind", 0, hasRoom)) summary = "earned the Kind trait";
-                    else if (GrantTraitIfRoom(ts, "LT_FieldMedic", 0, hasRoom)) summary = "earned the Field Medic trait";
-                    else if (GrantTraitIfRoom(ts, "LT_SteadyHands", 0, hasRoom)) summary = "earned the Steady Hands trait";
+                    if (RemoveTraitIfPresent(ts, "Abrasive", canShed)) summary = "LT_Sum_OvercameCaring".Translate(GetTraitLabel(p, "Abrasive"));
+                    else if (!HasTraitByName(ts, "Psychopath") && GrantTraitIfRoom(ts, "Kind", 0, hasRoom)) summary = "LT_Sum_Earned".Translate(GetTraitLabel(p, "Kind"));
+                    else if (GrantTraitIfRoom(ts, "LT_FieldMedic", 0, hasRoom)) summary = "LT_Sum_Earned".Translate(GetTraitLabel(p, "LT_FieldMedic"));
+                    else if (GrantTraitIfRoom(ts, "LT_SteadyHands", 0, hasRoom)) summary = "LT_Sum_Earned".Translate(GetTraitLabel(p, "LT_SteadyHands"));
                     break;
                 case GrowthTrackId.MeleeInstinct:
-                    if (GrantTraitIfRoom(ts, "Nimble", 0, hasRoom)) summary = "earned the Nimble trait";
-                    else if (GrantTraitIfRoom(ts, "LT_Duelist", 0, hasRoom)) summary = "earned the Duelist trait";
-                    else if (GetTraitByName(ts, "ShootingAccuracy") == null && GrantTraitIfRoom(ts, "Brawler", 0, hasRoom)) summary = "earned the Brawler trait";
+                    if (GrantTraitIfRoom(ts, "Nimble", 0, hasRoom)) summary = "LT_Sum_Earned".Translate(GetTraitLabel(p, "Nimble"));
+                    else if (GrantTraitIfRoom(ts, "LT_Duelist", 0, hasRoom)) summary = "LT_Sum_Earned".Translate(GetTraitLabel(p, "LT_Duelist"));
+                    else if (GetTraitByName(ts, "ShootingAccuracy") == null && GrantTraitIfRoom(ts, "Brawler", 0, hasRoom)) summary = "LT_Sum_Earned".Translate(GetTraitLabel(p, "Brawler"));
                     break;
                 case GrowthTrackId.Marksmanship:
                     if (GetTraitByName(ts, "ShootingAccuracy") == null && !HasTraitByName(ts, "Brawler"))
@@ -814,104 +886,104 @@ namespace KaansLivingTraits
                         int shoot = p.skills?.GetSkill(SkillDefOf.Shooting)?.Level ?? 5;
                         int deg = shoot >= 9 ? 1 : -1;
                         if (GrantTraitIfRoom(ts, "ShootingAccuracy", deg, hasRoom))
-                            summary = deg > 0 ? "earned the Careful Shooter trait" : "earned the Trigger-Happy trait";
+                            summary = "LT_Sum_Earned".Translate(GetTraitLabel(p, "ShootingAccuracy", deg));
                     }
                     else if (GrantTraitIfRoom(ts, "LT_Deadeye", 0, hasRoom))
                     {
-                        summary = "earned the Deadeye trait";
+                        summary = "LT_Sum_Earned".Translate(GetTraitLabel(p, "LT_Deadeye"));
                     }
                     break;
                 case GrowthTrackId.CraftMastery:
-                    if (GrantTraitIfRoom(ts, "LT_MasterSmith", 0, hasRoom)) summary = "earned the Master Smith trait";
-                    else if (GrantTraitIfRoom(ts, "LT_Tinkerer", 0, hasRoom)) summary = "earned the Tinkerer trait";
+                    if (GrantTraitIfRoom(ts, "LT_MasterSmith", 0, hasRoom)) summary = "LT_Sum_Earned".Translate(GetTraitLabel(p, "LT_MasterSmith"));
+                    else if (GrantTraitIfRoom(ts, "LT_Tinkerer", 0, hasRoom)) summary = "LT_Sum_Earned".Translate(GetTraitLabel(p, "LT_Tinkerer"));
                     break;
                 case GrowthTrackId.ConstructionMastery:
-                    if (RemoveTraitIfPresent(ts, "LT_Clumsy", canShed)) summary = "overcame Clumsy through careful craftsmanship";
-                    else if (GrantTraitIfRoom(ts, "LT_MasterBuilder", 0, hasRoom)) summary = "earned the Master Builder trait";
+                    if (RemoveTraitIfPresent(ts, "LT_Clumsy", canShed)) summary = "LT_Sum_OvercameCraft".Translate(GetTraitLabel(p, "LT_Clumsy"));
+                    else if (GrantTraitIfRoom(ts, "LT_MasterBuilder", 0, hasRoom)) summary = "LT_Sum_Earned".Translate(GetTraitLabel(p, "LT_MasterBuilder"));
                     break;
                 case GrowthTrackId.AgricultureMastery:
-                    if (GrantTraitIfRoom(ts, "LT_GreenThumb", 0, hasRoom)) summary = "earned the Green Thumb trait";
-                    else if (GrantTraitIfRoom(ts, "LT_Herbalist", 0, hasRoom)) summary = "earned the Herbalist trait";
+                    if (GrantTraitIfRoom(ts, "LT_GreenThumb", 0, hasRoom)) summary = "LT_Sum_Earned".Translate(GetTraitLabel(p, "LT_GreenThumb"));
+                    else if (GrantTraitIfRoom(ts, "LT_Herbalist", 0, hasRoom)) summary = "LT_Sum_Earned".Translate(GetTraitLabel(p, "LT_Herbalist"));
                     break;
                 case GrowthTrackId.MiningMastery:
-                    if (GrantTraitIfRoom(ts, "LT_DeepMiner", 0, hasRoom)) summary = "earned the Deep Miner trait";
-                    else if (GrantTraitIfRoom(ts, "LT_Demolitionist", 0, hasRoom)) summary = "earned the Sapper trait";
+                    if (GrantTraitIfRoom(ts, "LT_DeepMiner", 0, hasRoom)) summary = "LT_Sum_Earned".Translate(GetTraitLabel(p, "LT_DeepMiner"));
+                    else if (GrantTraitIfRoom(ts, "LT_Demolitionist", 0, hasRoom)) summary = "LT_Sum_Earned".Translate(GetTraitLabel(p, "LT_Demolitionist"));
                     break;
                 case GrowthTrackId.CulinaryCraft:
-                    if (GrantTraitIfRoom(ts, "LT_HeadChef", 0, hasRoom)) summary = "earned the Head Chef trait";
+                    if (GrantTraitIfRoom(ts, "LT_HeadChef", 0, hasRoom)) summary = "LT_Sum_Earned".Translate(GetTraitLabel(p, "LT_HeadChef"));
                     break;
                 case GrowthTrackId.AnimalKinship:
-                    if (GrantTraitIfRoom(ts, "LT_BeastWhisperer", 0, hasRoom)) summary = "earned the Beast Whisperer trait";
+                    if (GrantTraitIfRoom(ts, "LT_BeastWhisperer", 0, hasRoom)) summary = "LT_Sum_Earned".Translate(GetTraitLabel(p, "LT_BeastWhisperer"));
                     break;
                 case GrowthTrackId.DiplomacyTrade:
-                    if (GrantTraitIfRoom(ts, "LT_SilverTongue", 0, hasRoom)) summary = "earned the Silver Tongue trait";
-                    else if (GrantTraitIfRoom(ts, "LT_NaturalLeader", 0, hasRoom)) summary = "earned the Natural Leader trait";
+                    if (GrantTraitIfRoom(ts, "LT_SilverTongue", 0, hasRoom)) summary = "LT_Sum_Earned".Translate(GetTraitLabel(p, "LT_SilverTongue"));
+                    else if (GrantTraitIfRoom(ts, "LT_NaturalLeader", 0, hasRoom)) summary = "LT_Sum_Earned".Translate(GetTraitLabel(p, "LT_NaturalLeader"));
                     break;
                 case GrowthTrackId.HaulingLogistics:
-                    if (GrantTraitIfRoom(ts, "LT_PackMule", 0, hasRoom)) summary = "earned the Pack Mule trait";
-                    else if (GrantTraitIfRoom(ts, "LT_Scavenger", 0, hasRoom)) summary = "earned the Scavenger trait";
+                    if (GrantTraitIfRoom(ts, "LT_PackMule", 0, hasRoom)) summary = "LT_Sum_Earned".Translate(GetTraitLabel(p, "LT_PackMule"));
+                    else if (GrantTraitIfRoom(ts, "LT_Scavenger", 0, hasRoom)) summary = "LT_Sum_Earned".Translate(GetTraitLabel(p, "LT_Scavenger"));
                     break;
                 case GrowthTrackId.SanitationDiscipline:
-                    if (GrantTraitIfRoom(ts, "LT_NeatFreak", 0, hasRoom)) summary = "earned the Neat Freak trait";
+                    if (GrantTraitIfRoom(ts, "LT_NeatFreak", 0, hasRoom)) summary = "LT_Sum_Earned".Translate(GetTraitLabel(p, "LT_NeatFreak"));
                     break;
                 case GrowthTrackId.ColdEndurance:
-                    if (GrantTraitIfRoom(ts, "LT_Frostborn", 0, hasRoom)) summary = "adapted into Frostborn";
+                    if (GrantTraitIfRoom(ts, "LT_Frostborn", 0, hasRoom)) summary = "LT_Sum_AdaptedInto".Translate(GetTraitLabel(p, "LT_Frostborn"));
                     break;
                 case GrowthTrackId.HeatEndurance:
-                    if (GrantTraitIfRoom(ts, "LT_DesertNomad", 0, hasRoom)) summary = "adapted into a Desert Nomad";
+                    if (GrantTraitIfRoom(ts, "LT_DesertNomad", 0, hasRoom)) summary = "LT_Sum_AdaptedInto".Translate(GetTraitLabel(p, "LT_DesertNomad"));
                     break;
                 case GrowthTrackId.NightAdaptation:
-                    if (GrantTraitIfRoom(ts, "NightOwl", 0, hasRoom)) summary = "adapted into a Night Owl";
+                    if (GrantTraitIfRoom(ts, "NightOwl", 0, hasRoom)) summary = "LT_Sum_AdaptedInto".Translate(GetTraitLabel(p, "NightOwl"));
                     break;
                 case GrowthTrackId.ScholarlyMind:
-                    if (RemoveTraitIfPresent(ts, "SlowLearner", canShed)) summary = "overcame Slow Learner through dedicated study";
-                    else if (GrantTraitIfRoom(ts, "FastLearner", 0, hasRoom)) summary = "earned the Fast Learner trait";
-                    else if (GrantTraitIfRoom(ts, "GreatMemory", 0, hasRoom)) summary = "earned the Great Memory trait";
-                    else if (GrantTraitIfRoom(ts, "LT_LabRat", 0, hasRoom)) summary = "earned the Lab Rat trait";
-                    else if (GrantTraitIfRoom(ts, "LT_Polymath", 0, hasRoom)) summary = "earned the Polymath trait";
-                    else if (GrantTraitIfRoom(ts, "TooSmart", 0, hasRoom)) summary = "earned the Too Smart trait";
+                    if (RemoveTraitIfPresent(ts, "SlowLearner", canShed)) summary = "LT_Sum_OvercameStudy".Translate(GetTraitLabel(p, "SlowLearner"));
+                    else if (GrantTraitIfRoom(ts, "FastLearner", 0, hasRoom)) summary = "LT_Sum_Earned".Translate(GetTraitLabel(p, "FastLearner"));
+                    else if (GrantTraitIfRoom(ts, "GreatMemory", 0, hasRoom)) summary = "LT_Sum_Earned".Translate(GetTraitLabel(p, "GreatMemory"));
+                    else if (GrantTraitIfRoom(ts, "LT_LabRat", 0, hasRoom)) summary = "LT_Sum_Earned".Translate(GetTraitLabel(p, "LT_LabRat"));
+                    else if (GrantTraitIfRoom(ts, "LT_Polymath", 0, hasRoom)) summary = "LT_Sum_Earned".Translate(GetTraitLabel(p, "LT_Polymath"));
+                    else if (GrantTraitIfRoom(ts, "TooSmart", 0, hasRoom)) summary = "LT_Sum_Earned".Translate(GetTraitLabel(p, "TooSmart"));
                     break;
                 case GrowthTrackId.HumilityAscetic:
-                    if (RemoveTraitIfPresent(ts, "Greedy", canShed)) summary = "overcame Greedy through simple living";
-                    else if (RemoveTraitIfPresent(ts, "Jealous", canShed)) summary = "overcame Jealous through simple living";
-                    else if (RemoveTraitIfPresent(ts, "LT_BigAppetite", canShed)) summary = "overcame Big Appetite through disciplined rations";
-                    else if (GrantTraitIfRoom(ts, "LT_Frugal", 0, hasRoom)) summary = "earned the Frugal trait";
-                    else if (GrantTraitIfRoom(ts, "Ascetic", 0, hasRoom)) summary = "earned the Ascetic trait";
+                    if (RemoveTraitIfPresent(ts, "Greedy", canShed)) summary = "LT_Sum_OvercameSimple".Translate(GetTraitLabel(p, "Greedy"));
+                    else if (RemoveTraitIfPresent(ts, "Jealous", canShed)) summary = "LT_Sum_OvercameSimple".Translate(GetTraitLabel(p, "Jealous"));
+                    else if (RemoveTraitIfPresent(ts, "LT_BigAppetite", canShed)) summary = "LT_Sum_OvercameRations".Translate(GetTraitLabel(p, "LT_BigAppetite"));
+                    else if (GrantTraitIfRoom(ts, "LT_Frugal", 0, hasRoom)) summary = "LT_Sum_Earned".Translate(GetTraitLabel(p, "LT_Frugal"));
+                    else if (GrantTraitIfRoom(ts, "Ascetic", 0, hasRoom)) summary = "LT_Sum_Earned".Translate(GetTraitLabel(p, "Ascetic"));
                     break;
                 case GrowthTrackId.SubterraneanLife:
-                    if (GrantTraitIfRoom(ts, "Undergrounder", 0, hasRoom)) summary = "adapted into an Undergrounder";
+                    if (GrantTraitIfRoom(ts, "Undergrounder", 0, hasRoom)) summary = "LT_Sum_AdaptedInto".Translate(GetTraitLabel(p, "Undergrounder"));
                     break;
                 case GrowthTrackId.BionicEmbrace:
-                    if (RemoveTraitIfPresent(ts, "BodyPurist", canShed)) summary = "overcame Body Purist after embracing implants";
-                    else if (GrantTraitIfRoom(ts, "Transhumanist", 0, hasRoom)) summary = "became a Body Modder";
+                    if (RemoveTraitIfPresent(ts, "BodyPurist", canShed)) summary = "LT_Sum_OvercameImplants".Translate(GetTraitLabel(p, "BodyPurist"));
+                    else if (GrantTraitIfRoom(ts, "Transhumanist", 0, hasRoom)) summary = "LT_Sum_Became".Translate(GetTraitLabel(p, "Transhumanist"));
                     break;
                 case GrowthTrackId.SleepDiscipline:
-                    if (RemoveTraitIfPresent(ts, "LT_HeavySleeper", canShed)) summary = "overcame Heavy Sleeper through disciplined rest";
-                    else if (GrantTraitIfRoom(ts, "QuickSleeper", 0, hasRoom)) summary = "earned the Quick Sleeper trait";
-                    else if (GrantTraitIfRoom(ts, "LT_EarlyBird", 0, hasRoom)) summary = "earned the Early Bird trait";
+                    if (RemoveTraitIfPresent(ts, "LT_HeavySleeper", canShed)) summary = "LT_Sum_OvercameRest".Translate(GetTraitLabel(p, "LT_HeavySleeper"));
+                    else if (GrantTraitIfRoom(ts, "QuickSleeper", 0, hasRoom)) summary = "LT_Sum_Earned".Translate(GetTraitLabel(p, "QuickSleeper"));
+                    else if (GrantTraitIfRoom(ts, "LT_EarlyBird", 0, hasRoom)) summary = "LT_Sum_Earned".Translate(GetTraitLabel(p, "LT_EarlyBird"));
                     break;
                 case GrowthTrackId.FireDiscipline:
-                    if (RemoveTraitIfPresent(ts, "Pyromaniac", canShed)) summary = "overcame Pyromaniac by fighting fires";
+                    if (RemoveTraitIfPresent(ts, "Pyromaniac", canShed)) summary = "LT_Sum_OvercameFire".Translate(GetTraitLabel(p, "Pyromaniac"));
                     break;
                 case GrowthTrackId.OpenMindedness:
-                    if (RemoveTraitIfPresent(ts, "DislikesMen", canShed)) summary = "overcame Misandrist through colony friendships";
-                    else if (RemoveTraitIfPresent(ts, "DislikesWomen", canShed)) summary = "overcame Misogynist through colony friendships";
-                    else if (RemoveTraitIfPresent(ts, "Abrasive", canShed)) summary = "overcame Abrasive through positive social bonds";
-                    else if (GrantTraitIfRoom(ts, "LT_Charming", 0, hasRoom)) summary = "earned the Charming trait";
+                    if (RemoveTraitIfPresent(ts, "DislikesMen", canShed)) summary = "LT_Sum_OvercameFriendships".Translate(GetTraitLabel(p, "DislikesMen"));
+                    else if (RemoveTraitIfPresent(ts, "DislikesWomen", canShed)) summary = "LT_Sum_OvercameFriendships".Translate(GetTraitLabel(p, "DislikesWomen"));
+                    else if (RemoveTraitIfPresent(ts, "Abrasive", canShed)) summary = "LT_Sum_OvercameSocial".Translate(GetTraitLabel(p, "Abrasive"));
+                    else if (GrantTraitIfRoom(ts, "LT_Charming", 0, hasRoom)) summary = "LT_Sum_Earned".Translate(GetTraitLabel(p, "LT_Charming"));
                     break;
                 case GrowthTrackId.GymDedication:
-                    if (GrantTraitIfRoom(ts, "GymExp_GymRat", 0, hasRoom)) summary = "earned the Gym Rat trait from relentless training";
+                    if (GrantTraitIfRoom(ts, "GymExp_GymRat", 0, hasRoom)) summary = "LT_Sum_EarnedGym".Translate(GetTraitLabel(p, "GymExp_GymRat"));
                     break;
 
                 // Quirks & Grimdark
                 case GrowthTrackId.CulinaryDevotion:
-                    if (allowDark && !HasTraitByName(ts, "Ascetic") && GrantTraitIfRoom(ts, "Gourmand", 0, hasRoom)) summary = "developed the Gourmand trait";
+                    if (allowDark && !HasTraitByName(ts, "Ascetic") && GrantTraitIfRoom(ts, "Gourmand", 0, hasRoom)) summary = "LT_Sum_Developed".Translate(GetTraitLabel(p, "Gourmand"));
                     break;
                 case GrowthTrackId.ArtisticSoul:
-                    if (allowDark && GrantTraitIfRoom(ts, "TorturedArtist", 0, hasRoom)) summary = "developed the Tortured Artist trait";
+                    if (allowDark && GrantTraitIfRoom(ts, "TorturedArtist", 0, hasRoom)) summary = "LT_Sum_Developed".Translate(GetTraitLabel(p, "TorturedArtist"));
                     break;
                 case GrowthTrackId.NudistFreedom:
-                    if (allowDark && GrantTraitIfRoom(ts, "Nudist", 0, hasRoom)) summary = "embraced the Nudist lifestyle";
+                    if (allowDark && GrantTraitIfRoom(ts, "Nudist", 0, hasRoom)) summary = "LT_Sum_EmbracedLifestyle".Translate(GetTraitLabel(p, "Nudist"));
                     break;
                 case GrowthTrackId.ChemicalCraving:
                     if (allowDark) summary = StepSpectrumUp(ts, "DrugDesire", new[] { -1, 0, 1, 2 }, true, hasRoom);
@@ -920,20 +992,20 @@ namespace KaansLivingTraits
                     if (allowDark) summary = StepSpectrumUp(ts, "Neurotic", new[] { 0, 1, 2 }, true, hasRoom);
                     break;
                 case GrowthTrackId.PainTolerance:
-                    if (allowDark && !HasTraitByName(ts, "Wimp") && GrantTraitIfRoom(ts, "Masochist", 0, hasRoom)) summary = "awakened Masochist from enduring pain";
+                    if (allowDark && !HasTraitByName(ts, "Wimp") && GrantTraitIfRoom(ts, "Masochist", 0, hasRoom)) summary = "LT_Sum_AwakenedPain".Translate(GetTraitLabel(p, "Masochist"));
                     break;
                 case GrowthTrackId.BloodTemper:
-                    if (allowDark && !HasTraitByName(ts, "Kind") && GrantTraitIfRoom(ts, "Bloodlust", 0, hasRoom)) summary = "awakened Bloodlust from relentless combat";
+                    if (allowDark && !HasTraitByName(ts, "Kind") && GrantTraitIfRoom(ts, "Bloodlust", 0, hasRoom)) summary = "LT_Sum_AwakenedCombat".Translate(GetTraitLabel(p, "Bloodlust"));
                     break;
                 case GrowthTrackId.ColdDetachment:
                     if (allowDark && !HasTraitByName(ts, "Kind"))
                     {
-                        if (GrantTraitIfRoom(ts, "LT_ColdBlooded", 0, hasRoom)) summary = "hardened into a Cold-Blooded killer";
-                        else if (GrantTraitIfRoom(ts, "Psychopath", 0, hasRoom)) summary = "hardened into a Psychopath";
+                        if (GrantTraitIfRoom(ts, "LT_ColdBlooded", 0, hasRoom)) summary = "LT_Sum_HardenedKiller".Translate(GetTraitLabel(p, "LT_ColdBlooded"));
+                        else if (GrantTraitIfRoom(ts, "Psychopath", 0, hasRoom)) summary = "LT_Sum_HardenedInto".Translate(GetTraitLabel(p, "Psychopath"));
                     }
                     break;
                 case GrowthTrackId.DarkHunger:
-                    if (allowDark && GrantTraitIfRoom(ts, "Cannibal", 0, hasRoom)) summary = "developed the Cannibal trait";
+                    if (allowDark && GrantTraitIfRoom(ts, "Cannibal", 0, hasRoom)) summary = "LT_Sum_Developed".Translate(GetTraitLabel(p, "Cannibal"));
                     break;
             }
 
@@ -947,13 +1019,13 @@ namespace KaansLivingTraits
                 p.needs?.mood?.thoughts?.memories?.TryGainMemory(LivingTraitsDefOf.LT_TraitBreakthrough);
 
             if (p.Map != null)
-                MoteMaker.ThrowText(p.DrawPos, p.Map, "TRAIT EVOLVED!", GrowthTrackCatalog.GetInfo(id).Accent, 4.2f);
+                MoteMaker.ThrowText(p.DrawPos, p.Map, "LT_Mote_TraitEvolved".Translate(), GrowthTrackCatalog.GetInfo(id).Accent, 4.2f);
 
             if (LivingTraitsMod.Settings?.showBreakthroughLetters ?? true)
             {
                 Find.LetterStack.ReceiveLetter(
-                    $"Trait Growth: {p.LabelShortCap}",
-                    $"Through lived experience on the Rim, {p.LabelShortCap} has {summary}!",
+                    "LT_Letter_TraitGrowthTitle".Translate(p.LabelShortCap),
+                    "LT_Letter_TraitGrowthBody".Translate(p.LabelShortCap, summary),
                     LetterDefOf.PositiveEvent,
                     p);
             }
@@ -963,13 +1035,13 @@ namespace KaansLivingTraits
         {
             if (chronicleEntries == null) chronicleEntries = new List<string>();
             int day = GenDate.DaysPassed + 1;
-            chronicleEntries.Insert(0, $"Day {day}: {entry}");
+            chronicleEntries.Insert(0, "LT_ChronicleDay".Translate(day, entry));
             if (chronicleEntries.Count > 35) chronicleEntries.RemoveAt(chronicleEntries.Count - 1);
         }
 
         private static bool CheckSpectrum(TraitSet ts, string defName, int[] steps, string[] labels, bool canShed, bool hasRoom, out string nextLabel)
         {
-            nextLabel = "Mastered";
+            nextLabel = "LT_Mile_Mastered".Translate();
             Trait cur = GetTraitByName(ts, defName);
             int curDeg = cur?.Degree ?? 0;
 
@@ -981,7 +1053,7 @@ namespace KaansLivingTraits
             if (curDeg == 0 && nextDeg != 0 && !hasRoom) return false;
             if (curDeg == 0 && nextDeg != 0 && ConflictsWithExisting(ts, defName)) return false;
 
-            nextLabel = idx < labels.Length ? labels[idx] : "Advance Trait";
+            nextLabel = idx < labels.Length ? labels[idx] : (string)"LT_Mile_Advance".Translate();
             return true;
         }
 
@@ -1003,13 +1075,13 @@ namespace KaansLivingTraits
             if (cur != null) ts.RemoveTrait(cur);
 
             if (nextDeg == 0)
-                return $"overcame {oldLabel}";
+                return "LT_Sum_Overcame".Translate(oldLabel);
 
             Trait newT = new Trait(td, nextDeg);
             ts.GainTrait(newT);
             return oldLabel != null
-                ? $"evolved from {oldLabel} into {newT.LabelCap}"
-                : $"earned the {newT.LabelCap} trait";
+                ? (string)"LT_Sum_Evolved".Translate(oldLabel, newT.LabelCap)
+                : (string)"LT_Sum_Earned".Translate(newT.LabelCap);
         }
 
         private static bool RemoveTraitIfPresent(TraitSet ts, string defName, bool canShed)

@@ -36,10 +36,12 @@ namespace KaansLivingTraits
             int maxTraits = LivingTraitsMod.Settings?.maxTotalTraits ?? 5;
             Text.Font = GameFont.Medium;
             GUI.color = new Color(0.45f, 0.92f, 0.68f);
-            Widgets.Label(new Rect(outer.x, y, outer.width - 155f, 28f), "Living Traits & Growth");
+            Widgets.Label(new Rect(outer.x, y, outer.width - 155f, 28f), "LT_TabHeader".Translate());
             Text.Anchor = TextAnchor.UpperRight;
             GUI.color = (!unlimited && curTraits >= maxTraits) ? new Color(0.98f, 0.72f, 0.34f) : Color.white;
-            string capLabel = unlimited ? $"Traits: {curTraits} / Unlim." : $"Traits: {curTraits} / {maxTraits}";
+            string capLabel = unlimited
+                ? "LT_TraitsCapUnlimited".Translate(curTraits)
+                : "LT_TraitsCapLimited".Translate(curTraits, maxTraits);
             Widgets.Label(new Rect(outer.xMax - 155f, y + 3f, 155f, 24f), capLabel);
             Text.Anchor = TextAnchor.UpperLeft;
             GUI.color = Color.white;
@@ -48,7 +50,7 @@ namespace KaansLivingTraits
 
             GUI.color = new Color(0.76f, 0.82f, 0.88f);
             Widgets.Label(new Rect(outer.x, y, outer.width, 16f),
-                $"Traits Evolved: {comp.TraitsEvolvedCount}   |   Limitations Overcome: {comp.IncapabilitiesOvercomeCount}   |   Click [Lock] on any path to pause it");
+                "LT_TabStatsLine".Translate(comp.TraitsEvolvedCount, comp.IncapabilitiesOvercomeCount));
             GUI.color = Color.white;
             y += 20f;
 
@@ -67,7 +69,7 @@ namespace KaansLivingTraits
 
                     float iy = incBox.y + 4f;
                     GUI.color = new Color(0.48f, 0.95f, 0.65f);
-                    Widgets.Label(new Rect(incBox.x + 8f, iy, incBox.width - 16f, 16f), "Overcoming Limitations (Incapabilities)");
+                    Widgets.Label(new Rect(incBox.x + 8f, iy, incBox.width - 16f, 16f), "LT_OvercomingSectionTitle".Translate());
                     GUI.color = Color.white;
                     iy += 18f;
 
@@ -84,9 +86,9 @@ namespace KaansLivingTraits
                         Widgets.Label(bar, $"{lbl}: {comp.ActiveChallengeProgress:F0}%");
                         Text.Anchor = TextAnchor.UpperLeft;
 
-                        if (Prefs.DevMode && Widgets.ButtonText(new Rect(incBox.xMax - 124f, iy + 1f, 58f, 20f), "Finish"))
+                        if (Prefs.DevMode && Widgets.ButtonText(new Rect(incBox.xMax - 124f, iy + 1f, 58f, 20f), "LT_BtnFinish".Translate()))
                             comp.CompleteActiveChallenge();
-                        if (Widgets.ButtonText(new Rect(incBox.xMax - 62f, iy + 1f, 54f, 20f), "Cancel"))
+                        if (Widgets.ButtonText(new Rect(incBox.xMax - 62f, iy + 1f, 54f, 20f), "LT_BtnCancel".Translate()))
                             comp.CancelActiveChallenge();
                     }
                     else
@@ -96,8 +98,8 @@ namespace KaansLivingTraits
                         {
                             WorkTags tag = disabledTags[i];
                             string lbl = CompLivingTraits.FormatWorkTagLabel(tag);
-                            Widgets.Label(new Rect(incBox.x + 8f, iy + 2f, incBox.width - 125f, 18f), $"Incapable of: {lbl}");
-                            if (Widgets.ButtonText(new Rect(incBox.xMax - 114f, iy, 106f, 20f), "Start Overcoming"))
+                            Widgets.Label(new Rect(incBox.x + 8f, iy + 2f, incBox.width - 125f, 18f), "LT_IncapableOf".Translate(lbl));
+                            if (Widgets.ButtonText(new Rect(incBox.xMax - 114f, iy, 106f, 20f), "LT_BtnStartOvercoming".Translate()))
                                 comp.StartOvercomingTag(tag);
                             iy += 23f;
                         }
@@ -106,11 +108,11 @@ namespace KaansLivingTraits
                 }
             }
 
-            // SECTION 2: FILTER PILLS + ALL 29 TRAIT GROWTH PATHS
+            // SECTION 2: FILTER PILLS + ALL 40 TRAIT GROWTH PATHS
             float fw = (outer.width - 8f) / 3f;
-            DrawFilterBtn(new Rect(outer.x, y, fw, 20f), "All Available", 0);
-            DrawFilterBtn(new Rect(outer.x + fw + 4f, y, fw, 20f), "In Progress (>0%)", 1);
-            DrawFilterBtn(new Rect(outer.x + (fw + 4f) * 2f, y, fw, 20f), "Quirks & Grimdark", 2);
+            DrawFilterBtn(new Rect(outer.x, y, fw, 20f), "LT_FilterAllAvailable".Translate(), 0);
+            DrawFilterBtn(new Rect(outer.x + fw + 4f, y, fw, 20f), "LT_FilterInProgress".Translate(), 1);
+            DrawFilterBtn(new Rect(outer.x + (fw + 4f) * 2f, y, fw, 20f), "LT_FilterQuirksGrimdark".Translate(), 2);
             y += 24f;
 
             float chronicleH = 108f;
@@ -130,7 +132,7 @@ namespace KaansLivingTraits
                 if (!comp.CanAdvanceTrack(info.Id, out string nextLbl))
                 {
                     if (filterMode == 2 && info.IsQuirkOrGrimdark && !(LivingTraitsMod.Settings?.allowNegativeTraitEvolution ?? false))
-                        visibleTracks.Add((info, "Enable in Mod Settings", 0f, true));
+                        visibleTracks.Add((info, "LT_EnableInModSettings".Translate(), 0f, true));
                     continue;
                 }
 
@@ -161,7 +163,7 @@ namespace KaansLivingTraits
                 Widgets.Label(new Rect(r.x + 6f, r.y + 2f, 165f, 16f), item.info.Label);
                 GUI.color = item.paused ? Color.gray : new Color(0.86f, 0.88f, 0.92f);
                 Text.Anchor = TextAnchor.UpperRight;
-                Widgets.Label(new Rect(r.x + 170f, r.y + 2f, r.width - 176f - rightCtrlW, 16f), $"Next: {item.milestone}");
+                Widgets.Label(new Rect(r.x + 170f, r.y + 2f, r.width - 176f - rightCtrlW, 16f), "LT_NextMilestone".Translate(item.milestone));
                 Text.Anchor = TextAnchor.UpperLeft;
                 GUI.color = Color.white;
 
@@ -181,7 +183,7 @@ namespace KaansLivingTraits
                 {
                     Rect lockBtn = new Rect(r.xMax - (Prefs.DevMode ? 100f : 50f), r.y + 7f, 46f, 20f);
                     GUI.color = item.paused ? new Color(0.95f, 0.56f, 0.34f) : new Color(0.82f, 0.86f, 0.90f);
-                    if (Widgets.ButtonText(lockBtn, item.paused ? "Locked" : "Lock"))
+                    if (Widgets.ButtonText(lockBtn, item.paused ? "LT_BtnLocked".Translate() : "LT_BtnLock".Translate()))
                         comp.ToggleTrackPaused(item.info.Id);
                     GUI.color = Color.white;
 
@@ -198,8 +200,8 @@ namespace KaansLivingTraits
             {
                 Widgets.Label(new Rect(8f, 8f, tracksView.width - 16f, 36f),
                     filterMode == 1
-                        ? "No traits have gained progress yet — play normally and watch them grow!"
-                        : "No available paths under this filter (check Max Traits or Quirks/Grimdark in Mod Settings).");
+                        ? "LT_EmptyInProgress".Translate()
+                        : "LT_EmptyFilter".Translate());
             }
             Widgets.EndScrollView();
 
@@ -207,7 +209,7 @@ namespace KaansLivingTraits
 
             // SECTION 3: PERSONAL LIFE CHRONICLE
             GUI.color = new Color(0.95f, 0.85f, 0.48f);
-            Widgets.Label(new Rect(outer.x, y, outer.width, 16f), "Personal Growth Chronicle:");
+            Widgets.Label(new Rect(outer.x, y, outer.width, 16f), "LT_ChronicleHeader".Translate());
             GUI.color = Color.white;
             y += 16f;
 
@@ -220,7 +222,7 @@ namespace KaansLivingTraits
             if (entries.Count == 0)
             {
                 GUI.color = Color.gray;
-                Widgets.Label(new Rect(4f, 4f, cView.width - 8f, 22f), "No breakthroughs recorded yet. Life on the Rim will shape them over time.");
+                Widgets.Label(new Rect(4f, 4f, cView.width - 8f, 22f), "LT_ChronicleEmpty".Translate());
                 GUI.color = Color.white;
             }
             else

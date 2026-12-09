@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
+
+  <!-- ==================== MOD SETTINGS ==================== -->
   <LT_TabLabel>Growth</LT_TabLabel>
   <LT_SettingsTitle>Kaan's Living Traits</LT_SettingsTitle>
   <LT_GrowthSpeed>Trait Growth Speed Multiplier</LT_GrowthSpeed>
@@ -10,4 +12,276 @@
   <LT_AllowShedBad>Allow Overcoming &amp; Removing Negative Traits (Lazy, Wimp, Abrasive...)</LT_AllowShedBad>
   <LT_ShowLetters>Show Letter Notifications on Trait Breakthroughs</LT_ShowLetters>
   <LT_OvercomeDays>Days Required to Overcome an Incapability</LT_OvercomeDays>
+  <LT_UnlimitedValue>Unlimited</LT_UnlimitedValue>
+  <LT_DaysUnit>{0} days</LT_DaysUnit>
+  <LT_ResetDefaults>Reset to Defaults</LT_ResetDefaults>
+
+  <!-- ==================== PAWN INSPECTOR TAB (GROWTH) ==================== -->
+  <LT_TabHeader>Living Traits &amp; Growth</LT_TabHeader>
+  <LT_TraitsCapUnlimited>Traits: {0} / Unlim.</LT_TraitsCapUnlimited>
+  <LT_TraitsCapLimited>Traits: {0} / {1}</LT_TraitsCapLimited>
+  <LT_TabStatsLine>Traits Evolved: {0}   |   Limitations Overcome: {1}   |   Click [Lock] on any path to pause it</LT_TabStatsLine>
+  <LT_OvercomingSectionTitle>Overcoming Limitations (Incapabilities)</LT_OvercomingSectionTitle>
+  <LT_BtnFinish>Finish</LT_BtnFinish>
+  <LT_BtnCancel>Cancel</LT_BtnCancel>
+  <LT_IncapableOf>Incapable of: {0}</LT_IncapableOf>
+  <LT_BtnStartOvercoming>Start Overcoming</LT_BtnStartOvercoming>
+  <LT_FilterAllAvailable>All Available</LT_FilterAllAvailable>
+  <LT_FilterInProgress>In Progress (&gt;0%)</LT_FilterInProgress>
+  <LT_FilterQuirksGrimdark>Quirks &amp; Grimdark</LT_FilterQuirksGrimdark>
+  <LT_EnableInModSettings>Enable in Mod Settings</LT_EnableInModSettings>
+  <LT_NextMilestone>Next: {0}</LT_NextMilestone>
+  <LT_BtnLock>Lock</LT_BtnLock>
+  <LT_BtnLocked>Locked</LT_BtnLocked>
+  <LT_EmptyInProgress>No traits have gained progress yet — play normally and watch them grow!</LT_EmptyInProgress>
+  <LT_EmptyFilter>No available paths under this filter (check Max Traits or Quirks/Grimdark in Mod Settings).</LT_EmptyFilter>
+  <LT_ChronicleHeader>Personal Growth Chronicle:</LT_ChronicleHeader>
+  <LT_ChronicleEmpty>No breakthroughs recorded yet. Life on the Rim will shape them over time.</LT_ChronicleEmpty>
+
+  <!-- ==================== COLONY DASHBOARD (MAIN TAB) ==================== -->
+  <LT_DashboardTitle>KAAN'S LIVING TRAITS — Colony Character Growth Dashboard</LT_DashboardTitle>
+  <LT_CardColonistsTracked>Colonists Tracked</LT_CardColonistsTracked>
+  <LT_CardColonistsActive>{0} Active</LT_CardColonistsActive>
+  <LT_CardTraitsEvolved>Traits Evolved</LT_CardTraitsEvolved>
+  <LT_CardBreakthroughs>{0} Breakthroughs</LT_CardBreakthroughs>
+  <LT_CardLimitationsOvercome>Limitations Overcome</LT_CardLimitationsOvercome>
+  <LT_CardClearedActive>{0} Cleared ({1} Active)</LT_CardClearedActive>
+  <LT_CardGymSynergy>Gym Expansion Synergy</LT_CardGymSynergy>
+  <LT_CardGymLinked>LINKED (Gym Rat Active)</LT_CardGymLinked>
+  <LT_CardGymStandalone>Standalone Mode</LT_CardGymStandalone>
+  <LT_ColColonist>Colonist</LT_ColColonist>
+  <LT_ColCurrentTraits>Current Traits</LT_ColCurrentTraits>
+  <LT_ColClosestBreakthrough>Closest Breakthrough</LT_ColClosestBreakthrough>
+  <LT_ColLimitationChallenge>Limitation Challenge</LT_ColLimitationChallenge>
+  <LT_ColInspect>Inspect</LT_ColInspect>
+  <LT_None>None</LT_None>
+  <LT_TraitCapReached>Trait Cap Reached</LT_TraitCapReached>
+  <LT_BtnOvercomeTag>Overcome {0}</LT_BtnOvercomeTag>
+  <LT_NoIncapabilities>No Incapabilities</LT_NoIncapabilities>
+  <LT_BtnFocus>Focus</LT_BtnFocus>
+
+  <!-- ==================== WORK TAG LABELS ==================== -->
+  <LT_WorkTag_ManualDumb>Dumb Labor (Hauling &amp; Cleaning)</LT_WorkTag_ManualDumb>
+  <LT_WorkTag_ManualSkilled>Skilled Labor</LT_WorkTag_ManualSkilled>
+  <LT_WorkTag_PlantWork>Plant Work</LT_WorkTag_PlantWork>
+
+  <!-- ==================== MESSAGES, LETTERS, MOTES & CHRONICLE ==================== -->
+  <LT_Msg_StartOvercoming>{0} began working to overcome their {1} limitation!</LT_Msg_StartOvercoming>
+  <LT_Chronicle_OvercameIncap>Overcame incapability: {0}</LT_Chronicle_OvercameIncap>
+  <LT_Mote_Overcome>OVERCOME: {0}!</LT_Mote_Overcome>
+  <LT_Letter_LimitOvercomeTitle>Limitation Overcome: {0}</LT_Letter_LimitOvercomeTitle>
+  <LT_Letter_LimitOvercomeBody>Through steady discipline and colony life, {0} has permanently overcome their refusal to perform {1}!</LT_Letter_LimitOvercomeBody>
+  <LT_Mote_TraitEvolved>TRAIT EVOLVED!</LT_Mote_TraitEvolved>
+  <LT_Letter_TraitGrowthTitle>Trait Growth: {0}</LT_Letter_TraitGrowthTitle>
+  <LT_Letter_TraitGrowthBody>Through lived experience on the Rim, {0} has {1}!</LT_Letter_TraitGrowthBody>
+  <LT_ChronicleDay>Day {0}: {1}</LT_ChronicleDay>
+
+  <!-- ==================== MILESTONE TEMPLATES ({0} / {1} = Localized Trait Names) ==================== -->
+  <LT_Mile_Mastered>Mastered</LT_Mile_Mastered>
+  <LT_Mile_Advance>Advance Trait</LT_Mile_Advance>
+  <LT_Mile_Shed>Shed {0}</LT_Mile_Shed>
+  <LT_Mile_Overcome>Overcome {0}</LT_Mile_Overcome>
+  <LT_Mile_OvercomeExcl>Overcome {0}!</LT_Mile_OvercomeExcl>
+  <LT_Mile_Earn>Earn {0}</LT_Mile_Earn>
+  <LT_Mile_Upgrade>Upgrade to {0}</LT_Mile_Upgrade>
+  <LT_Mile_Calm>Calm {0} -&gt; {1}</LT_Mile_Calm>
+  <LT_Mile_Curb>Curb {0}</LT_Mile_Curb>
+  <LT_Mile_AwakenFrom>Awaken from {0}</LT_Mile_AwakenFrom>
+  <LT_Mile_Ascend>Ascend to {0}</LT_Mile_Ascend>
+  <LT_Mile_Develop>Develop {0}</LT_Mile_Develop>
+  <LT_Mile_Embrace>Embrace {0}</LT_Mile_Embrace>
+  <LT_Mile_Abandon>Abandon {0}</LT_Mile_Abandon>
+  <LT_Mile_Spiral>Spiral to {0}</LT_Mile_Spiral>
+  <LT_Mile_Escalate>Escalate to {0}</LT_Mile_Escalate>
+  <LT_Mile_Awaken>Awaken {0}</LT_Mile_Awaken>
+  <LT_Mile_Harden>Harden into {0}</LT_Mile_Harden>
+
+  <!-- ==================== BREAKTHROUGH SUMMARY TEMPLATES ({0} / {1} = Localized Trait Names) ==================== -->
+  <LT_Sum_Earned>earned the {0} trait</LT_Sum_Earned>
+  <LT_Sum_Overcame>overcame {0}</LT_Sum_Overcame>
+  <LT_Sum_Evolved>evolved from {0} into {1}</LT_Sum_Evolved>
+  <LT_Sum_Calmed>calmed down from {0} to {1}</LT_Sum_Calmed>
+  <LT_Sum_OvercameAgile>overcame {0} through agile footwork</LT_Sum_OvercameAgile>
+  <LT_Sum_OvercameBattle>overcame {0} through battle grit</LT_Sum_OvercameBattle>
+  <LT_Sum_OvercameCaring>overcame {0} through caring for others</LT_Sum_OvercameCaring>
+  <LT_Sum_OvercameCraft>overcame {0} through careful craftsmanship</LT_Sum_OvercameCraft>
+  <LT_Sum_OvercameStudy>overcame {0} through dedicated study</LT_Sum_OvercameStudy>
+  <LT_Sum_OvercameSimple>overcame {0} through simple living</LT_Sum_OvercameSimple>
+  <LT_Sum_OvercameRations>overcame {0} through disciplined rations</LT_Sum_OvercameRations>
+  <LT_Sum_OvercameImplants>overcame {0} after embracing implants</LT_Sum_OvercameImplants>
+  <LT_Sum_OvercameRest>overcame {0} through disciplined rest</LT_Sum_OvercameRest>
+  <LT_Sum_OvercameFire>overcame {0} by fighting fires</LT_Sum_OvercameFire>
+  <LT_Sum_OvercameFriendships>overcame {0} through colony friendships</LT_Sum_OvercameFriendships>
+  <LT_Sum_OvercameSocial>overcame {0} through positive social bonds</LT_Sum_OvercameSocial>
+  <LT_Sum_AdaptedInto>adapted into {0}</LT_Sum_AdaptedInto>
+  <LT_Sum_Became>became {0}</LT_Sum_Became>
+  <LT_Sum_EarnedGym>earned the {0} trait from relentless training</LT_Sum_EarnedGym>
+  <LT_Sum_Developed>developed the {0} trait</LT_Sum_Developed>
+  <LT_Sum_EmbracedLifestyle>embraced the {0} lifestyle</LT_Sum_EmbracedLifestyle>
+  <LT_Sum_AwakenedPain>awakened {0} from enduring pain</LT_Sum_AwakenedPain>
+  <LT_Sum_AwakenedCombat>awakened {0} from relentless combat</LT_Sum_AwakenedCombat>
+  <LT_Sum_HardenedKiller>hardened into a {0} killer</LT_Sum_HardenedKiller>
+  <LT_Sum_HardenedInto>hardened into {0}</LT_Sum_HardenedInto>
+
+  <!-- ==================== 40 GROWTH TRACKS ==================== -->
+  <LT_Track_WorkEthic_Label>Work Ethic</LT_Track_WorkEthic_Label>
+  <LT_Track_WorkEthic_Desc>Built through steady crafting, building, hauling, mining, and farming.</LT_Track_WorkEthic_Desc>
+  <LT_Track_WorkEthic_Hint>Slothful -&gt; Lazy -&gt; Hard Worker -&gt; Industrious</LT_Track_WorkEthic_Hint>
+
+  <LT_Track_CombatGrit_Label>Combat Grit</LT_Track_CombatGrit_Label>
+  <LT_Track_CombatGrit_Desc>Built by taking hits in combat and surviving real raids.</LT_Track_CombatGrit_Desc>
+  <LT_Track_CombatGrit_Hint>Overcomes Wimp -&gt; Tough -&gt; Unbreakable</LT_Track_CombatGrit_Hint>
+
+  <LT_Track_MentalResolve_Label>Mental Resolve</LT_Track_MentalResolve_Label>
+  <LT_Track_MentalResolve_Desc>Built by staying composed under low mood, raids, and colony hardship.</LT_Track_MentalResolve_Desc>
+  <LT_Track_MentalResolve_Hint>Volatile -&gt; Nervous -&gt; Steadfast -&gt; Iron-Willed -&gt; Stoic</LT_Track_MentalResolve_Hint>
+
+  <LT_Track_RunningEndurance_Label>Running Endurance</LT_Track_RunningEndurance_Label>
+  <LT_Track_RunningEndurance_Desc>Built by covering long distances hauling, hunting, and patrolling.</LT_Track_RunningEndurance_Desc>
+  <LT_Track_RunningEndurance_Hint>Slowpoke / Clumsy -&gt; Fast Walker -&gt; Jogger -&gt; Light-Footed</LT_Track_RunningEndurance_Hint>
+
+  <LT_Track_MedicalCompassion_Label>Medicine &amp; Compassion</LT_Track_MedicalCompassion_Label>
+  <LT_Track_MedicalCompassion_Desc>Built by tending wounded colonists, performing surgery, and rescuing allies.</LT_Track_MedicalCompassion_Desc>
+  <LT_Track_MedicalCompassion_Hint>Overcomes Abrasive -&gt; Kind -&gt; Field Medic -&gt; Steady Hands</LT_Track_MedicalCompassion_Hint>
+
+  <LT_Track_MeleeInstinct_Label>Close-Quarters Mastery</LT_Track_MeleeInstinct_Label>
+  <LT_Track_MeleeInstinct_Desc>Built through active melee combat and landing close-range kills.</LT_Track_MeleeInstinct_Desc>
+  <LT_Track_MeleeInstinct_Hint>Nimble -&gt; Duelist -&gt; Brawler (for pure melee fighters)</LT_Track_MeleeInstinct_Hint>
+
+  <LT_Track_Marksmanship_Label>Marksmanship</LT_Track_Marksmanship_Label>
+  <LT_Track_Marksmanship_Desc>Built by firing ranged weapons and landing ranged kills in defense.</LT_Track_Marksmanship_Desc>
+  <LT_Track_Marksmanship_Hint>Careful Shooter / Trigger-Happy -&gt; Deadeye (Shoot &gt;= 10)</LT_Track_Marksmanship_Hint>
+
+  <LT_Track_CraftMastery_Label>Workshop Mastery</LT_Track_CraftMastery_Label>
+  <LT_Track_CraftMastery_Desc>Built by forging weapons, tailoring apparel, and fabricating gear at workbenches.</LT_Track_CraftMastery_Desc>
+  <LT_Track_CraftMastery_Hint>Earns Master Smith -&gt; Tinkerer</LT_Track_CraftMastery_Hint>
+
+  <LT_Track_ConstructionMastery_Label>Master Architecture</LT_Track_ConstructionMastery_Label>
+  <LT_Track_ConstructionMastery_Desc>Built by erecting walls, roofs, machinery, and repairing colony structures.</LT_Track_ConstructionMastery_Desc>
+  <LT_Track_ConstructionMastery_Hint>Overcomes Clumsy -&gt; Master Builder</LT_Track_ConstructionMastery_Hint>
+
+  <LT_Track_AgricultureMastery_Label>Botanical Craft</LT_Track_AgricultureMastery_Label>
+  <LT_Track_AgricultureMastery_Desc>Built by sowing fields, tending crops, and bringing in harvests.</LT_Track_AgricultureMastery_Desc>
+  <LT_Track_AgricultureMastery_Hint>Earns Green Thumb -&gt; Herbalist (Medicine &gt;= 7)</LT_Track_AgricultureMastery_Hint>
+
+  <LT_Track_MiningMastery_Label>Deep Excavation</LT_Track_MiningMastery_Label>
+  <LT_Track_MiningMastery_Desc>Built by swinging a pickaxe into rock veins and operating deep drills.</LT_Track_MiningMastery_Desc>
+  <LT_Track_MiningMastery_Hint>Earns Deep Miner -&gt; Sapper</LT_Track_MiningMastery_Hint>
+
+  <LT_Track_CulinaryCraft_Label>Kitchen Mastery</LT_Track_CulinaryCraft_Label>
+  <LT_Track_CulinaryCraft_Desc>Built by preparing hearty meals cleanly at the stove or campfire.</LT_Track_CulinaryCraft_Desc>
+  <LT_Track_CulinaryCraft_Hint>Earns Head Chef (+Cooking, reduced food poisoning)</LT_Track_CulinaryCraft_Hint>
+
+  <LT_Track_AnimalKinship_Label>Animal Kinship</LT_Track_AnimalKinship_Label>
+  <LT_Track_AnimalKinship_Desc>Built by taming wild creatures, training companions, and tending livestock.</LT_Track_AnimalKinship_Desc>
+  <LT_Track_AnimalKinship_Hint>Earns Beast Whisperer</LT_Track_AnimalKinship_Hint>
+
+  <LT_Track_DiplomacyTrade_Label>Silver Diplomacy</LT_Track_DiplomacyTrade_Label>
+  <LT_Track_DiplomacyTrade_Desc>Built through colony conversations, recruiting prisoners, and trading.</LT_Track_DiplomacyTrade_Desc>
+  <LT_Track_DiplomacyTrade_Hint>Earns Silver Tongue -&gt; Natural Leader (Social &gt;= 10)</LT_Track_DiplomacyTrade_Hint>
+
+  <LT_Track_HaulingLogistics_Label>Heavy Hauling</LT_Track_HaulingLogistics_Label>
+  <LT_Track_HaulingLogistics_Desc>Built by carrying heavy loads, organizing stockpiles, and supply runs.</LT_Track_HaulingLogistics_Desc>
+  <LT_Track_HaulingLogistics_Hint>Earns Pack Mule -&gt; Scavenger</LT_Track_HaulingLogistics_Hint>
+
+  <LT_Track_SanitationDiscipline_Label>Spotless Order</LT_Track_SanitationDiscipline_Label>
+  <LT_Track_SanitationDiscipline_Desc>Built by diligently scrubbing floors and keeping colony rooms clean.</LT_Track_SanitationDiscipline_Desc>
+  <LT_Track_SanitationDiscipline_Hint>Earns Neat Freak (+38% Cleaning Speed)</LT_Track_SanitationDiscipline_Hint>
+
+  <LT_Track_ColdEndurance_Label>Frost Adaptation</LT_Track_ColdEndurance_Label>
+  <LT_Track_ColdEndurance_Desc>Built by working and surviving outdoors in freezing cold (-5 C or colder).</LT_Track_ColdEndurance_Desc>
+  <LT_Track_ColdEndurance_Hint>Earns Frostborn (-15 C comfy min cold tolerance)</LT_Track_ColdEndurance_Hint>
+
+  <LT_Track_HeatEndurance_Label>Desert Adaptation</LT_Track_HeatEndurance_Label>
+  <LT_Track_HeatEndurance_Desc>Built by working and surviving in scorching heat (34 C or hotter).</LT_Track_HeatEndurance_Desc>
+  <LT_Track_HeatEndurance_Hint>Earns Desert Nomad (+15 C comfy max heat tolerance)</LT_Track_HeatEndurance_Hint>
+
+  <LT_Track_NightAdaptation_Label>Night Adaptation</LT_Track_NightAdaptation_Label>
+  <LT_Track_NightAdaptation_Desc>Built by consistently working night shifts (22:00 - 05:00).</LT_Track_NightAdaptation_Desc>
+  <LT_Track_NightAdaptation_Hint>Earns Night Owl</LT_Track_NightAdaptation_Hint>
+
+  <LT_Track_ScholarlyMind_Label>Scholarly Mastery</LT_Track_ScholarlyMind_Label>
+  <LT_Track_ScholarlyMind_Desc>Built through research, intellectual study, and mastering skills.</LT_Track_ScholarlyMind_Desc>
+  <LT_Track_ScholarlyMind_Hint>Slow Learner -&gt; Fast Learner -&gt; Great Memory -&gt; Lab Rat -&gt; Polymath -&gt; Too Smart</LT_Track_ScholarlyMind_Hint>
+
+  <LT_Track_PositiveOutlook_Label>Positive Outlook</LT_Track_PositiveOutlook_Label>
+  <LT_Track_PositiveOutlook_Desc>Built by thriving in sustained high mood (&gt;= 78%).</LT_Track_PositiveOutlook_Desc>
+  <LT_Track_PositiveOutlook_Hint>Depressive -&gt; Pessimist -&gt; Optimist -&gt; Sanguine</LT_Track_PositiveOutlook_Hint>
+
+  <LT_Track_HumilityAscetic_Label>Simple Living</LT_Track_HumilityAscetic_Label>
+  <LT_Track_HumilityAscetic_Desc>Built by living contentedly in modest quarters without luxury demands.</LT_Track_HumilityAscetic_Desc>
+  <LT_Track_HumilityAscetic_Hint>Overcomes Greedy / Jealous / Big Appetite -&gt; Frugal -&gt; Ascetic</LT_Track_HumilityAscetic_Hint>
+
+  <LT_Track_SubterraneanLife_Label>Mountain Adaptation</LT_Track_SubterraneanLife_Label>
+  <LT_Track_SubterraneanLife_Desc>Built by spending long stretches living, working, and mining under rock roofs.</LT_Track_SubterraneanLife_Desc>
+  <LT_Track_SubterraneanLife_Hint>Earns Undergrounder</LT_Track_SubterraneanLife_Hint>
+
+  <LT_Track_BionicEmbrace_Label>Cybernetic Embrace</LT_Track_BionicEmbrace_Label>
+  <LT_Track_BionicEmbrace_Desc>Built by living and working with 2+ artificial or bionic implants installed.</LT_Track_BionicEmbrace_Desc>
+  <LT_Track_BionicEmbrace_Hint>Overcomes Body Purist -&gt; Body Modder (Transhumanist)</LT_Track_BionicEmbrace_Hint>
+
+  <LT_Track_IronImmunity_Label>Hardened Immunity</LT_Track_IronImmunity_Label>
+  <LT_Track_IronImmunity_Desc>Built by fighting off diseases, flu, malaria, and infections.</LT_Track_IronImmunity_Desc>
+  <LT_Track_IronImmunity_Hint>Overcomes Sickly -&gt; Super-Immune -&gt; Fast Healer</LT_Track_IronImmunity_Hint>
+
+  <LT_Track_SleepDiscipline_Label>Sleep Discipline</LT_Track_SleepDiscipline_Label>
+  <LT_Track_SleepDiscipline_Desc>Built by maintaining regular restful sleep in a proper bed &amp; rising early.</LT_Track_SleepDiscipline_Desc>
+  <LT_Track_SleepDiscipline_Hint>Overcomes Heavy Sleeper -&gt; Quick Sleeper -&gt; Early Bird</LT_Track_SleepDiscipline_Hint>
+
+  <LT_Track_FireDiscipline_Label>Fire Control</LT_Track_FireDiscipline_Label>
+  <LT_Track_FireDiscipline_Desc>Built by courageously fighting and extinguishing colony fires.</LT_Track_FireDiscipline_Desc>
+  <LT_Track_FireDiscipline_Hint>Overcomes Pyromaniac!</LT_Track_FireDiscipline_Hint>
+
+  <LT_Track_OpenMindedness_Label>Social Harmony</LT_Track_OpenMindedness_Label>
+  <LT_Track_OpenMindedness_Desc>Built through positive social chats and friendships across the colony.</LT_Track_OpenMindedness_Desc>
+  <LT_Track_OpenMindedness_Hint>Overcomes Misandrist, Misogynist &amp; Abrasive -&gt; Charming!</LT_Track_OpenMindedness_Hint>
+
+  <LT_Track_SobrietyPath_Label>Clean Living &amp; Sobriety</LT_Track_SobrietyPath_Label>
+  <LT_Track_SobrietyPath_Desc>Built by living cleanly and avoiding recreational drugs over long stretches.</LT_Track_SobrietyPath_Desc>
+  <LT_Track_SobrietyPath_Hint>Chemical Fascination -&gt; Interest -&gt; Teetotaler</LT_Track_SobrietyPath_Hint>
+
+  <LT_Track_PsychicAttunement_Label>Psychic Attunement</LT_Track_PsychicAttunement_Label>
+  <LT_Track_PsychicAttunement_Desc>Built through meditation, anima rituals, and psychic focus.</LT_Track_PsychicAttunement_Desc>
+  <LT_Track_PsychicAttunement_Hint>Deaf -&gt; Dull -&gt; Sensitive -&gt; Hypersensitive</LT_Track_PsychicAttunement_Hint>
+
+  <LT_Track_GymDedication_Label>Gym Dedication</LT_Track_GymDedication_Label>
+  <LT_Track_GymDedication_Desc>Built through dedicated workouts in Kaan's Gym Expansion.</LT_Track_GymDedication_Desc>
+  <LT_Track_GymDedication_Hint>Earns Gym Rat</LT_Track_GymDedication_Hint>
+
+  <LT_Track_CulinaryDevotion_Label>Culinary Obsession (Quirk)</LT_Track_CulinaryDevotion_Label>
+  <LT_Track_CulinaryDevotion_Desc>Built by cooking countless meals and indulging in fine/lavish feasts.</LT_Track_CulinaryDevotion_Desc>
+  <LT_Track_CulinaryDevotion_Hint>Earns Gourmand (+4 Cooking, food binge quirk)</LT_Track_CulinaryDevotion_Hint>
+
+  <LT_Track_ArtisticSoul_Label>Tormented Muse (Quirk)</LT_Track_ArtisticSoul_Label>
+  <LT_Track_ArtisticSoul_Desc>Built by sculpting &amp; crafting art while battling low mood and stress.</LT_Track_ArtisticSoul_Desc>
+  <LT_Track_ArtisticSoul_Hint>Earns Tortured Artist</LT_Track_ArtisticSoul_Hint>
+
+  <LT_Track_NudistFreedom_Label>Natural Freedom (Quirk)</LT_Track_NudistFreedom_Label>
+  <LT_Track_NudistFreedom_Desc>Built by spending long comfortable stretches unclothed.</LT_Track_NudistFreedom_Desc>
+  <LT_Track_NudistFreedom_Hint>Earns Nudist</LT_Track_NudistFreedom_Hint>
+
+  <LT_Track_ChemicalCraving_Label>Chemical Craving (Grimdark)</LT_Track_ChemicalCraving_Label>
+  <LT_Track_ChemicalCraving_Desc>Built by repeatedly consuming recreational drugs and stimulants.</LT_Track_ChemicalCraving_Desc>
+  <LT_Track_ChemicalCraving_Hint>Teetotaler -&gt; Chemical Interest -&gt; Chemical Fascination</LT_Track_ChemicalCraving_Hint>
+
+  <LT_Track_PerfectionistStress_Label>Obsessive Perfectionism (Grimdark)</LT_Track_PerfectionistStress_Label>
+  <LT_Track_PerfectionistStress_Desc>Built by grinding long shifts while under heavy mental stress.</LT_Track_PerfectionistStress_Desc>
+  <LT_Track_PerfectionistStress_Hint>Neurotic -&gt; Very Neurotic (+Work Speed, higher break threshold)</LT_Track_PerfectionistStress_Hint>
+
+  <LT_Track_PainTolerance_Label>Pain Conditioning (Grimdark)</LT_Track_PainTolerance_Label>
+  <LT_Track_PainTolerance_Desc>Built by surviving prolonged severe physical pain in battle.</LT_Track_PainTolerance_Desc>
+  <LT_Track_PainTolerance_Hint>Awakens Masochist</LT_Track_PainTolerance_Hint>
+
+  <LT_Track_BloodTemper_Label>Battle Frenzy (Grimdark)</LT_Track_BloodTemper_Label>
+  <LT_Track_BloodTemper_Desc>Built by racking up relentless humanlike kills in battle.</LT_Track_BloodTemper_Desc>
+  <LT_Track_BloodTemper_Hint>Awakens Bloodlust</LT_Track_BloodTemper_Hint>
+
+  <LT_Track_ColdDetachment_Label>Cold Detachment (Grimdark)</LT_Track_ColdDetachment_Label>
+  <LT_Track_ColdDetachment_Desc>Built by enduring relentless violence and killing with low social bonds.</LT_Track_ColdDetachment_Desc>
+  <LT_Track_ColdDetachment_Hint>Cold-Blooded -&gt; Psychopath</LT_Track_ColdDetachment_Hint>
+
+  <LT_Track_DarkHunger_Label>Forbidden Taste (Grimdark)</LT_Track_DarkHunger_Label>
+  <LT_Track_DarkHunger_Desc>Built by consuming human meat during desperate survival.</LT_Track_DarkHunger_Desc>
+  <LT_Track_DarkHunger_Hint>Awakens Cannibal</LT_Track_DarkHunger_Hint>
+
 </LanguageData>

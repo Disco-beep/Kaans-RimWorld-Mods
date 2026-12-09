@@ -51,7 +51,7 @@ namespace KaansLivingTraits
             list.CheckboxLabeled("LT_UnlimitedTraits".Translate(), ref Settings.unlimitedTraits);
             if (Settings.unlimitedTraits)
             {
-                list.Label($"{"LT_MaxTraits".Translate()}: Unlimited");
+                list.Label($"{"LT_MaxTraits".Translate()}: {"LT_UnlimitedValue".Translate()}");
             }
             else
             {
@@ -60,7 +60,7 @@ namespace KaansLivingTraits
             }
             list.Gap(8f);
 
-            list.Label($"{"LT_OvercomeDays".Translate()}: {Settings.daysToOvercomeIncapability:F0} days");
+            list.Label($"{"LT_OvercomeDays".Translate()}: {"LT_DaysUnit".Translate(Settings.daysToOvercomeIncapability.ToString("F0"))}");
             Settings.daysToOvercomeIncapability = Mathf.Round(list.Slider(Settings.daysToOvercomeIncapability, 3f, 30f));
             list.Gap(10f);
 
@@ -70,7 +70,7 @@ namespace KaansLivingTraits
             list.CheckboxLabeled("LT_ShowLetters".Translate(), ref Settings.showBreakthroughLetters);
 
             list.Gap(12f);
-            if (list.ButtonText("Reset to Defaults"))
+            if (list.ButtonText("LT_ResetDefaults".Translate()))
             {
                 Settings.growthSpeedMultiplier = 1.0f;
                 Settings.maxTotalTraits = 5;

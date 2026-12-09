@@ -21,7 +21,7 @@ namespace KaansLivingTraits
             // Title
             Text.Font = GameFont.Medium;
             GUI.color = new Color(0.45f, 0.92f, 0.68f);
-            Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width, 32f), "KAAN'S LIVING TRAITS — Colony Character Growth Dashboard");
+            Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width, 32f), "LT_DashboardTitle".Translate());
             GUI.color = Color.white;
             Text.Font = GameFont.Small;
 
@@ -33,11 +33,11 @@ namespace KaansLivingTraits
             int activeChallenges = colonists.Count(p => p.GetComp<CompLivingTraits>().ActiveChallengeTag != WorkTags.None);
 
             float cw = (inRect.width - 24f) / 4f;
-            DrawCard(new Rect(inRect.x, y, cw, 56f), "Colonists Tracked", $"{colonists.Count} Active", new Color(0.45f, 0.85f, 0.98f));
-            DrawCard(new Rect(inRect.x + (cw + 8f), y, cw, 56f), "Traits Evolved", $"{totalEvolved} Breakthroughs", new Color(0.98f, 0.82f, 0.34f));
-            DrawCard(new Rect(inRect.x + (cw + 8f) * 2f, y, cw, 56f), "Limitations Overcome", $"{totalOvercome} Cleared ({activeChallenges} Active)", new Color(0.42f, 0.94f, 0.62f));
-            DrawCard(new Rect(inRect.x + (cw + 8f) * 3f, y, cw, 56f), "Gym Expansion Synergy",
-                GymSynergyBridge.IsGymExpansionActive ? "LINKED (Gym Rat Active)" : "Standalone Mode",
+            DrawCard(new Rect(inRect.x, y, cw, 56f), "LT_CardColonistsTracked".Translate(), "LT_CardColonistsActive".Translate(colonists.Count), new Color(0.45f, 0.85f, 0.98f));
+            DrawCard(new Rect(inRect.x + (cw + 8f), y, cw, 56f), "LT_CardTraitsEvolved".Translate(), "LT_CardBreakthroughs".Translate(totalEvolved), new Color(0.98f, 0.82f, 0.34f));
+            DrawCard(new Rect(inRect.x + (cw + 8f) * 2f, y, cw, 56f), "LT_CardLimitationsOvercome".Translate(), "LT_CardClearedActive".Translate(totalOvercome, activeChallenges), new Color(0.42f, 0.94f, 0.62f));
+            DrawCard(new Rect(inRect.x + (cw + 8f) * 3f, y, cw, 56f), "LT_CardGymSynergy".Translate(),
+                GymSynergyBridge.IsGymExpansionActive ? "LT_CardGymLinked".Translate() : "LT_CardGymStandalone".Translate(),
                 GymSynergyBridge.IsGymExpansionActive ? new Color(1.00f, 0.72f, 0.26f) : Color.gray);
             y += 66f;
 
@@ -45,11 +45,11 @@ namespace KaansLivingTraits
             Rect hdr = new Rect(inRect.x, y, inRect.width, 24f);
             Widgets.DrawBoxSolid(hdr, new Color(0.18f, 0.20f, 0.24f));
             float cx = hdr.x + 8f;
-            Widgets.Label(new Rect(cx, hdr.y + 3f, 140f, 20f), "Colonist"); cx += 145f;
-            Widgets.Label(new Rect(cx, hdr.y + 3f, 250f, 20f), "Current Traits"); cx += 255f;
-            Widgets.Label(new Rect(cx, hdr.y + 3f, 230f, 20f), "Closest Breakthrough"); cx += 235f;
-            Widgets.Label(new Rect(cx, hdr.y + 3f, 195f, 20f), "Limitation Challenge"); cx += 200f;
-            Widgets.Label(new Rect(cx, hdr.y + 3f, 80f, 20f), "Inspect");
+            Widgets.Label(new Rect(cx, hdr.y + 3f, 140f, 20f), "LT_ColColonist".Translate()); cx += 145f;
+            Widgets.Label(new Rect(cx, hdr.y + 3f, 250f, 20f), "LT_ColCurrentTraits".Translate()); cx += 255f;
+            Widgets.Label(new Rect(cx, hdr.y + 3f, 230f, 20f), "LT_ColClosestBreakthrough".Translate()); cx += 235f;
+            Widgets.Label(new Rect(cx, hdr.y + 3f, 195f, 20f), "LT_ColLimitationChallenge".Translate()); cx += 200f;
+            Widgets.Label(new Rect(cx, hdr.y + 3f, 80f, 20f), "LT_ColInspect".Translate());
             y += 28f;
 
             Rect listOut = new Rect(inRect.x, y, inRect.width, inRect.yMax - y);
@@ -69,9 +69,9 @@ namespace KaansLivingTraits
                 Widgets.ThingIcon(new Rect(x, row.y + 4f, 26f, 26f), p);
                 Widgets.Label(new Rect(x + 30f, row.y + 9f, 112f, 20f), p.LabelShortCap); x += 145f;
 
-                string traitsStr = p.story?.traits?.allTraits != null
+                string traitsStr = p.story?.traits?.allTraits != null && p.story.traits.allTraits.Count > 0
                     ? string.Join(", ", p.story.traits.allTraits.Select(t => t.LabelCap))
-                    : "None";
+                    : (string)"LT_None".Translate();
                 Widgets.Label(new Rect(x, row.y + 5f, 248f, 26f), traitsStr); x += 255f;
 
                 // Find highest-progress active track
@@ -97,7 +97,7 @@ namespace KaansLivingTraits
                 else
                 {
                     GUI.color = Color.gray;
-                    Widgets.Label(new Rect(x, row.y + 9f, 220f, 18f), "Trait Cap Reached");
+                    Widgets.Label(new Rect(x, row.y + 9f, 220f, 18f), "LT_TraitCapReached".Translate());
                     GUI.color = Color.white;
                 }
                 x += 235f;
@@ -115,19 +115,20 @@ namespace KaansLivingTraits
                     var disabled = comp.GetCurrentlyDisabledTags();
                     if (disabled.Count > 0)
                     {
-                        if (Widgets.ButtonText(new Rect(x, row.y + 6f, 180f, 22f), $"Overcome {disabled[0]}"))
+                        string tagLbl = CompLivingTraits.FormatWorkTagLabel(disabled[0]);
+                        if (Widgets.ButtonText(new Rect(x, row.y + 6f, 180f, 22f), "LT_BtnOvercomeTag".Translate(tagLbl)))
                             comp.StartOvercomingTag(disabled[0]);
                     }
                     else
                     {
                         GUI.color = Color.gray;
-                        Widgets.Label(new Rect(x, row.y + 9f, 180f, 18f), "No Incapabilities");
+                        Widgets.Label(new Rect(x, row.y + 9f, 180f, 18f), "LT_NoIncapabilities".Translate());
                         GUI.color = Color.white;
                     }
                 }
                 x += 200f;
 
-                if (Widgets.ButtonText(new Rect(x, row.y + 6f, 70f, 22f), "Focus"))
+                if (Widgets.ButtonText(new Rect(x, row.y + 6f, 70f, 22f), "LT_BtnFocus".Translate()))
                 {
                     CameraJumper.TryJumpAndSelect(p);
                     Close();
