@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Fair &amp; Living Trade (Balanced Economy &amp; Market)</name>
+  <author>Kaan</author>
+  <packageId>kaan.fairlivingtrade</packageId>
+  <supportedVersions>
+    <li>1.6</li>
+    <li>1.7</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+      <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>Ludeon.RimWorld</li>
+    <li>Ludeon.RimWorld.Royalty</li>
+    <li>Ludeon.RimWorld.Ideology</li>
+    <li>Ludeon.RimWorld.Biotech</li>
+    <li>Ludeon.RimWorld.Anomaly</li>
+    <li>Ludeon.RimWorld.Odyssey</li>
+  </loadAfter>
+  <description>Mathematically balanced RimWorld trade pricing with Colony-Crafted vs. Looted weapon separation, Faction Goodwill &amp; Tech-Level markets, and an optional Living Supply &amp; Demand economy!
+
+- Fair Buy &amp; Sell Spread: Replaces vanilla's harsh 140% buy / 60% sell wall with a grounded 122% buy / 72% sell baseline (plus 4 one-click presets and full custom sliders).
+- Colony-Crafted vs. Raider Loot Weapons: Fresh weapons forged by your own colonists sell at a fair 65%-76% craftsman rate (making gunsmithing and blacksmithing genuinely profitable at Good+ quality!), while looted raider guns remain low (25% / 15% damaged) to prevent raid-loot silver exploits.
+- Faction Goodwill &amp; Tech-Level Markets: Allied factions reward your friendship with up to +10% better prices. Tribal settlements pay premiums for medicine, steel, and guns while selling pelts and food cheaper; Spacer/Empire cities pay premiums for fine art and luxury goods while selling industrial tech cheaper — creating real caravan trade routes!
+- Toggleable Living Supply &amp; Demand: Dumping massive stacks of one product saturates that faction's local market (down to -35%, recovering naturally over time), rewarding diverse exports and multi-faction trading. Includes optional gentle Rimwide Market Events.
+- 100% Exploit-Proof &amp; Transparent: Enforces a strict Sell &lt; Buy mathematical invariant (zero infinite silver loops), appends a clear breakdown directly to RimWorld's native trade price tooltips, and is 100% safe to add or remove mid-save.</description>
+</ModMetaData>

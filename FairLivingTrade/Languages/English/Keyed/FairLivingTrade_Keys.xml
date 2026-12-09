@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <FLT_SettingsTitle>Fair &amp; Living Trade</FLT_SettingsTitle>
+  <FLT_PresetsHeader>Quick Economy Presets:</FLT_PresetsHeader>
+  <FLT_PresetBalanced>Vanilla+ Fair</FLT_PresetBalanced>
+  <FLT_PresetCraftsman>Craftsman's Economy</FLT_PresetCraftsman>
+  <FLT_PresetHardcore>Hardcore Rim</FLT_PresetHardcore>
+  <FLT_PresetVanillaMarket>Vanilla Prices + Living Market</FLT_PresetVanillaMarket>
+
+  <FLT_BaseSpreadHeader>Base Buy &amp; Sell Multipliers (Vanilla: Buy 1.40x / Sell 0.60x)</FLT_BaseSpreadHeader>
+  <FLT_BuyFactor>Global Buy Price Multiplier: {0}x</FLT_BuyFactor>
+  <FLT_SellFactor>Global Sell Price Multiplier: {0}x</FLT_SellFactor>
+
+  <FLT_WeaponSectionHeader>Colony-Crafted vs. Looted Weapons (Vanilla: 0.20x for all weapons)</FLT_WeaponSectionHeader>
+  <FLT_EnableCraftedWeapons>Separate Colony-Crafted Weapons from Raider Loot</FLT_EnableCraftedWeapons>
+  <FLT_EnableCraftedWeaponsDesc>Fresh weapons crafted by your own colonists sell at a fair craftsman multiplier, while looted battlefield weapons stay cheap to prevent raid-loot silver exploits.</FLT_EnableCraftedWeaponsDesc>
+  <FLT_CraftedWeaponFactor>Colony-Crafted Weapon Sell Factor: {0}x</FLT_CraftedWeaponFactor>
+  <FLT_LootedWeaponFactor>Looted / Raider Weapon Sell Factor: {0}x</FLT_LootedWeaponFactor>
+
+  <FLT_LivingSectionHeader>Faction &amp; Living Market Systems</FLT_LivingSectionHeader>
+  <FLT_EnableGoodwill>Faction Goodwill Trade Bonus (up to +10% when Allied)</FLT_EnableGoodwill>
+  <FLT_EnableGoodwillDesc>Friendly and Allied factions grant better buy and sell prices based on your diplomatic goodwill.</FLT_EnableGoodwillDesc>
+  <FLT_EnableTechMarket>Faction Tech-Level Market Pricing (Caravan Trade Routes)</FLT_EnableTechMarket>
+  <FLT_EnableTechMarketDesc>Tribals pay premiums for medicine/steel/guns and sell pelts/food cheaper; Industrial and Spacer factions pay premiums for art/luxury and sell tech cheaper.</FLT_EnableTechMarketDesc>
+  <FLT_EnableSupplyDemand>Dynamic Supply &amp; Demand (Market Saturation)</FLT_EnableSupplyDemand>
+  <FLT_EnableSupplyDemandDesc>Dumping large volumes of one category to a faction gradually lowers its local price (down to -35%), while buying increases scarcity (+25%). Markets recover naturally every day.</FLT_EnableSupplyDemandDesc>
+  <FLT_EnableWorldEvents>Periodic Rimwide Market Events</FLT_EnableWorldEvents>
+  <FLT_EnableWorldEventsDesc>Occasional world-wide market shifts (e.g. Medicine Shortage, Bumper Harvest, Art Collectors' Fair) lasting several days.</FLT_EnableWorldEventsDesc>
+  <FLT_ShowTooltip>Show Detailed Price Breakdown in Trade Tooltips</FLT_ShowTooltip>
+  <FLT_ShowTooltipDesc>Appends Fair &amp; Living Trade modifiers directly onto RimWorld's native hover tooltip in the Trade window.</FLT_ShowTooltipDesc>
+  <FLT_ResetDefaults>Reset Defaults</FLT_ResetDefaults>
+
+  <FLT_EventLetterLabel>Rimwide Market Shift: {0}</FLT_EventLetterLabel>
+  <FLT_EventLetterText>Traders across the region report a new market trend:\n\n{0}\n\nAffected category: {1} ({2})\nEstimated duration: {3} days.\n\nPrices will adjust across caravans and settlements until supply stabilizes.</FLT_EventLetterText>
+</LanguageData>
