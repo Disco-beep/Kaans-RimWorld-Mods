@@ -10,8 +10,10 @@ namespace KaansMartialArts
         BJJWrestling,
         KarateTaekwondo,
         KravMaga,
+        Savate,
         Pankration,
-        BlindMushin
+        BlindMushin,
+        Bartitsu
     }
 
     public enum BeltRank
@@ -70,7 +72,8 @@ namespace KaansMartialArts
             MartialStyle.MuayThai,
             MartialStyle.BJJWrestling,
             MartialStyle.KarateTaekwondo,
-            MartialStyle.KravMaga
+            MartialStyle.KravMaga,
+            MartialStyle.Savate
         };
 
         public static readonly MartialStyle[] AllStyles = new[]
@@ -80,12 +83,14 @@ namespace KaansMartialArts
             MartialStyle.BJJWrestling,
             MartialStyle.KarateTaekwondo,
             MartialStyle.KravMaga,
+            MartialStyle.Savate,
             MartialStyle.Pankration,
-            MartialStyle.BlindMushin
+            MartialStyle.BlindMushin,
+            MartialStyle.Bartitsu
         };
 
         public static bool IsLegendaryStyle(MartialStyle style) =>
-            style == MartialStyle.Pankration || style == MartialStyle.BlindMushin;
+            style == MartialStyle.Pankration || style == MartialStyle.BlindMushin || style == MartialStyle.Bartitsu;
 
         public static StrikeAnimKind GetAnimKindForTechnique(MartialTechniqueDef tech)
         {
@@ -183,6 +188,32 @@ namespace KaansMartialArts
                 case "BM_10": return StrikeAnimKind.OpenPalmShock;      // Mushin: Zero-Mind Flurry
                 case "BM_Blunt": return StrikeAnimKind.StaffBluntWhirl; // Blind Monk's Staff Whirl
 
+                // 8. SAVATE (FRENCH KICKBOXING & LA CANNE)
+                case "Sav_01": return StrikeAnimKind.LowShinChop;       // Coup de Pied Bas
+                case "Sav_02": return StrikeAnimKind.FrontPushKick;     // Chasse Frontal
+                case "Sav_03": return StrikeAnimKind.StanceWeaveBuff;   // En Garde Footwork
+                case "Sav_04": return StrikeAnimKind.RoundhouseKick;    // Fouette Whip Kick
+                case "Sav_05": return StrikeAnimKind.FrontPushKick;     // Chasse Lateral
+                case "Sav_06": return StrikeAnimKind.FallingAxeKick;    // Revers Frontal
+                case "Sav_07": return StrikeAnimKind.SpinningKick360;   // Coup de Pied Tournant
+                case "Sav_08": return StrikeAnimKind.SpinningKick360;   // Fouette Saute
+                case "Sav_09": return StrikeAnimKind.EightLimbsCombo;   // Enchainement de Paris
+                case "Sav_10": return StrikeAnimKind.SpinningKick360;   // Grand Maitre Savateur
+                case "Sav_Blunt": return StrikeAnimKind.StaffBluntWhirl;// La Canne Moulinet
+
+                // 9. VICTORIAN BARTITSU (SECRET HYBRID)
+                case "Bart_01": return StrikeAnimKind.LowShinChop;      // Savate Shin Check
+                case "Bart_02": return StrikeAnimKind.JabCrossCombo;    // Queensberry Cross
+                case "Bart_03": return StrikeAnimKind.StanceAuraBuff;   // Victorian Gentleman's Guard
+                case "Bart_04": return StrikeAnimKind.ChokeOrJointLock; // Coat-Collar Drag
+                case "Bart_05": return StrikeAnimKind.OpenPalmShock;    // London Cane Disarm
+                case "Bart_06": return StrikeAnimKind.HipThrowSuplex;   // Jujutsu Hip Throw
+                case "Bart_07": return StrikeAnimKind.UppercutRise;     // Savate Boot & Uppercut
+                case "Bart_08": return StrikeAnimKind.ChokeOrJointLock; // Overcoat Strangle
+                case "Bart_09": return StrikeAnimKind.HipThrowSuplex;   // Reichenbach Falls Throw
+                case "Bart_10": return StrikeAnimKind.EightLimbsCombo;  // Grand Master of Bartitsu
+                case "Bart_Blunt": return StrikeAnimKind.StaffBluntWhirl;// Baker Street Cane Strike
+
                 default: return StrikeAnimKind.StraightPunch;
             }
         }
@@ -212,8 +243,10 @@ namespace KaansMartialArts
             BuildBJJ();
             BuildKarate();
             BuildKravMaga();
+            BuildSavate();
             BuildPankration();
             BuildBlindMushin();
+            BuildBartitsu();
 
             foreach (var t in allTechniques)
                 byId[t.Id] = t;
@@ -245,8 +278,10 @@ namespace KaansMartialArts
                 case MartialStyle.BJJWrestling:    return "BJJ & Wrestling";
                 case MartialStyle.KarateTaekwondo: return "Karate & Taekwondo";
                 case MartialStyle.KravMaga:        return "Krav Maga";
+                case MartialStyle.Savate:          return "Savate (French)";
                 case MartialStyle.Pankration:      return "Pankration (Ancient)";
                 case MartialStyle.BlindMushin:     return "Mushin (Blindfolded)";
+                case MartialStyle.Bartitsu:        return "Bartitsu (Victorian)";
                 default:                           return style.ToString();
             }
         }
@@ -260,8 +295,10 @@ namespace KaansMartialArts
                 case MartialStyle.BJJWrestling:    return new Color(0.40f, 0.72f, 0.98f);
                 case MartialStyle.KarateTaekwondo: return new Color(0.92f, 0.92f, 0.96f);
                 case MartialStyle.KravMaga:        return new Color(0.55f, 0.88f, 0.50f);
+                case MartialStyle.Savate:          return new Color(0.32f, 0.82f, 0.94f);
                 case MartialStyle.Pankration:      return new Color(1.00f, 0.80f, 0.28f);
                 case MartialStyle.BlindMushin:     return new Color(0.76f, 0.78f, 1.00f);
+                case MartialStyle.Bartitsu:        return new Color(0.90f, 0.50f, 0.64f);
                 default:                           return Color.white;
             }
         }
@@ -463,6 +500,42 @@ namespace KaansMartialArts
             Add("BM_10", s, 100, "Mushin: Zero-Mind Flurry", "Zero-Mind!!", "Grandmaster 4-hit blindfolded tactile storm that shatters armor & stuns!", "ZERO-MIND!!", 14f, 0.58f, 4, 175, 1, 32, 2.2f, TechniqueEffectKind.ArmorCrack);
             // Blunt Weapon Bonus Move (iconic Blind Monk Bo Staff / Baton mastery!)
             Add("BM_Blunt", s, 15, "Blind Monk's Staff Whirl (Blunt)", "Staff Whirl", "Sweeping tactile staff or baton counter-whirl launching foes back & cracking armor!", "BLIND WHIRL!", 23f, 0.42f, 1, 115, 2, 16, 2.2f, TechniqueEffectKind.Knockback, reqBlunt: true);
+        }
+
+        // ==================== 8. SAVATE / FRENCH KICKBOXING (6th BASE STYLE — 10 Moves + La Canne Blunt Bonus) ====================
+        private static void BuildSavate()
+        {
+            var s = MartialStyle.Savate;
+            Add("Sav_01", s, 10, "Coup de Pied Bas", "Low Boot", "Snap a razor-sharp Savate boot tip into the opponent's shin to cripple mobility.", "BAS!", 11f, 0.16f, 1, 45, 0, 10, 1.9f, TechniqueEffectKind.LegCripple);
+            Add("Sav_02", s, 20, "Chasse Frontal", "Chasse", "Fencing-distance piston front kick shoving incoming foes 2 tiles back!", "CHASSE!", 14f, 0.20f, 1, 55, 2, 12, 2.1f, TechniqueEffectKind.Knockback);
+            Add("Sav_03", s, 30, "En Garde Footwork", "En Garde", "Light Parisian fencing-distance guard dramatically boosting dodge & counter-tempo.", "EN GARDE!", 0f, 0f, 0, 0, 0, 18, 0f, TechniqueEffectKind.SelfBuff);
+            Add("Sav_04", s, 40, "Fouette (Whip Kick)", "Fouette", "Snapping boot-tip whip kick lashing around guards in twin rapid strikes.", "FOUETTE!", 12f, 0.24f, 2, 65, 0, 14, 2.1f, TechniqueEffectKind.Strike);
+            Add("Sav_05", s, 50, "Chasse Lateral", "Side Chasse", "Explosive sideways hip-piston kick rocketing targets 2 tiles across the floor!", "LATERAL!", 20f, 0.28f, 1, 90, 2, 16, 2.2f, TechniqueEffectKind.Knockback);
+            Add("Sav_06", s, 60, "Revers Frontal", "Revers!", "High hooking heel-arc sweep that strips the opponent's weapon clean onto the ground!", "REVERS!!", 15f, 0.30f, 1, 85, 0, 19, 2.0f, TechniqueEffectKind.Disarm);
+            Add("Sav_07", s, 70, "Coup de Pied Tournant", "Spin Boot", "360-degree spinning back-boot thrust launching armored foes 3 tiles away!", "TOURNANT!", 24f, 0.34f, 1, 110, 3, 21, 2.2f, TechniqueEffectKind.Knockback);
+            Add("Sav_08", s, 80, "Fouette Saute", "Leap Whip", "Spring forward up to 3.4 tiles into an airborne whip-kick ambush to the jaw!", "SAUTE!", 26f, 0.36f, 1, 140, 1, 23, 3.4f, TechniqueEffectKind.KnockoutStun);
+            Add("Sav_09", s, 90, "Enchainement de Paris", "Paris 3x", "Seamless 3-hit Savate barrage: low boot, sharp cross, and armor-cracking high fouette!", "ENCHAINEMENT!", 14f, 0.42f, 3, 105, 1, 26, 2.2f, TechniqueEffectKind.ArmorCrack);
+            Add("Sav_10", s, 100, "Grand Maitre Savateur", "Savateur!!", "Master-tier Parisian whip-kick storm shattering heavy armor & hurling foes 2 tiles!", "SAVATEUR!!", 35f, 0.50f, 2, 185, 2, 34, 3.2f, TechniqueEffectKind.ArmorCrack);
+            // Blunt / La Canne Bonus Move
+            Add("Sav_Blunt", s, 15, "La Canne Moulinet (Blunt)", "Moulinet", "Classical French walking-cane figure-8 whirl cracking armor and disorienting attackers!", "MOULINET!", 22f, 0.38f, 2, 95, 1, 16, 2.1f, TechniqueEffectKind.ArmorCrack, reqBlunt: true);
+        }
+
+        // ==================== 9. VICTORIAN BARTITSU (SECRET 3rd LEGENDARY HYBRID — 10 Moves + Cane Bonus) ====================
+        private static void BuildBartitsu()
+        {
+            var s = MartialStyle.Bartitsu;
+            Add("Bart_01", s, 10, "Savate Shin Check", "Shin Check", "Open with a crisp Victorian Savate boot tap to ruin the assailant's footing.", "SHIN CHECK!", 12f, 0.18f, 1, 60, 0, 11, 1.9f, TechniqueEffectKind.LegCripple);
+            Add("Bart_02", s, 20, "Queensberry Cross", "Cross 2x", "Classic 1898 London bare-knuckle boxing 1-2 snapping cleanly into the chin.", "QUEENSBERRY!", 11f, 0.22f, 2, 85, 0, 13, 1.7f, TechniqueEffectKind.KnockoutStun);
+            Add("Bart_03", s, 30, "Victorian Gentleman's Guard", "Iron Guard", "Poised cane-and-shoulder counter stance boosting melee armor & parry defense!", "STEADY ON!", 0f, 0f, 0, 0, 0, 20, 0f, TechniqueEffectKind.SelfBuff);
+            Add("Bart_04", s, 40, "Coat-Collar Drag", "Collar Lock", "Twist the foe's jacket lapel into a punishing Jujutsu wrist-and-shoulder lock!", "COLLAR LOCK!", 16f, 0.30f, 1, 95, 0, 16, 1.7f, TechniqueEffectKind.ArmCripple);
+            Add("Bart_05", s, 50, "London Street Disarm", "Disarm!", "Hook the attacker's weapon wrist and rip their gun or blade straight to the cobblestones!", "DISARMED!", 13f, 0.30f, 1, 90, 0, 19, 1.8f, TechniqueEffectKind.Disarm);
+            Add("Bart_06", s, 60, "Jujutsu Hip Throw", "Jujutsu!", "Classic Barton-Wright Jujutsu hip throw flinging an assailant 2 tiles backward!", "JUJUTSU THROW!", 21f, 0.36f, 1, 130, 2, 18, 1.7f, TechniqueEffectKind.Knockback);
+            Add("Bart_07", s, 70, "Boot & Uppercut Ambush", "Uppercut", "Close 3.2 tiles with a Savate feint into a devastating Queensberry jaw uppercut!", "ELEMENTARY!", 25f, 0.40f, 1, 150, 0, 22, 3.2f, TechniqueEffectKind.KnockoutStun);
+            Add("Bart_08", s, 80, "Overcoat Strangle", "Lapel Choke", "Non-lethal Victorian Jujutsu collar choke putting troublemakers neatly to sleep!", "GOODNIGHT!", 6f, 0.70f, 1, 150, 0, 24, 1.6f, TechniqueEffectKind.NonLethalChoke);
+            Add("Bart_09", s, 90, "Reichenbach Falls Throw", "Reichenbach!", "Legendary Sherlock Holmes counter-throw hurling foes 3 tiles & shattering heavy plate!", "REICHENBACH!!", 30f, 0.52f, 1, 175, 3, 26, 2.0f, TechniqueEffectKind.ArmorCrack);
+            Add("Bart_10", s, 100, "Grand Master of Bartitsu", "Bartitsu!!", "Seamless 3-art Victorian finale: Savate kick, Queensberry hook, and Jujutsu slam!", "BARTITSU!!", 18f, 0.60f, 3, 200, 2, 34, 3.0f, TechniqueEffectKind.ArmorCrack);
+            // Blunt / La Canne Bonus Move
+            Add("Bart_Blunt", s, 15, "Baker Street Cane Parry (Blunt)", "Cane Parry", "Hook and disarm an attacker with La Canne before snapping a heavy brass-ferrule counter!", "BAKER STREET!", 24f, 0.46f, 1, 125, 1, 16, 2.1f, TechniqueEffectKind.Disarm, reqBlunt: true);
         }
     }
 }

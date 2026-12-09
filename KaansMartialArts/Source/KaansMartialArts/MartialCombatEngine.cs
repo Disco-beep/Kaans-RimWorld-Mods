@@ -21,10 +21,10 @@ namespace KaansMartialArts
                 comp.StartGlobalCooldown(270); // 4.5s shared combat rhythm cooldown prevents permastun spam
             }
 
-            // 1. Self-Buff Stances (Bob & Weave, Philly Shell, Shin Check, Crane Guard, CQC Focus, Echo-Step)
+            // 1. Self-Buff Stances (Bob & Weave, Philly Shell, Shin Check, Crane Guard, CQC Focus, Echo-Step, En Garde, Victorian Guard)
             if (tech.Effect == TechniqueEffectKind.SelfBuff)
             {
-                HediffDef buffDef = (tech.Id == "Box_06" || tech.Id == "BJJ_04" || tech.Id == "MT_05")
+                HediffDef buffDef = (tech.Id == "Box_06" || tech.Id == "BJJ_04" || tech.Id == "MT_05" || tech.Id == "Bart_03")
                     ? MartialArtsDefOf.MA_DefensiveGuard
                     : MartialArtsDefOf.MA_CombatFocus;
                 AddOrRefreshHediff(caster, buffDef, 1.0f);
@@ -83,16 +83,31 @@ namespace KaansMartialArts
             if (snap.IsEnhanced) weightPowerMult += 0.04f;
 
             EquippedWeaponMode mode = comp.GetEquippedWeaponMode(out ThingWithComps primary);
+            string eqDefName = primary?.def?.defName ?? "";
+            bool isGrappleMove = animKind == StrikeAnimKind.ChokeOrJointLock
+                              || animKind == StrikeAnimKind.DoubleLegTakedown
+                              || animKind == StrikeAnimKind.HipThrowSuplex
+                              || animKind == StrikeAnimKind.ClinchKnee
+                              || tech.Effect == TechniqueEffectKind.ArmCripple
+                              || tech.Effect == TechniqueEffectKind.NonLethalChoke;
+            bool spikedGrapplerBonus = eqDefName == "MA_SpikedGrapplerRings" && isGrappleMove;
+            bool laCanneBonus = eqDefName == "MA_LaCanne" && (tech.Style == MartialStyle.Savate || tech.Style == MartialStyle.Bartitsu);
+
             float bluntWeaponBonus = (mode == EquippedWeaponMode.Blunt && primary != null) ? 1.08f : 1.0f;
+            if (spikedGrapplerBonus) bluntWeaponBonus += 0.14f;
+            else if (laCanneBonus) bluntWeaponBonus += 0.12f;
 
             float maxAp = tech.Effect == TechniqueEffectKind.ArmorCrack ? 0.65f : 0.55f;
-            float totalAP = Mathf.Clamp(tech.BaseArmorPen * 0.85f + comp.GetArmorPenetrationBonus(), 0.05f, maxAp);
+            float ringAp = spikedGrapplerBonus ? 0.06f : 0f;
+            float totalAP = Mathf.Clamp(tech.BaseArmorPen * 0.85f + comp.GetArmorPenetrationBonus() + ringAp, 0.05f, maxAp);
             int hits = Math.Max(1, tech.HitCount);
-            float combinedMult = Mathf.Clamp(masteryMult * meleeSkillMult * weightPowerMult * bluntWeaponBonus, 0.70f, 1.55f);
+            float combinedMult = Mathf.Clamp(masteryMult * meleeSkillMult * weightPowerMult * bluntWeaponBonus, 0.70f, 1.62f);
             float multiHitBalance = hits >= 2 ? 0.80f : 1.0f;
             float dmgPerHit = tech.BaseDamage * 0.74f * combinedMult * multiHitBalance;
 
-            DamageDef dmgDef = (tech.Effect == TechniqueEffectKind.BleedCut || (mode == EquippedWeaponMode.Sharp && tech.Effect == TechniqueEffectKind.Strike))
+            DamageDef dmgDef = (tech.Effect == TechniqueEffectKind.BleedCut
+                             || (spikedGrapplerBonus && tech.Effect != TechniqueEffectKind.NonLethalChoke)
+                             || (mode == EquippedWeaponMode.Sharp && tech.Effect == TechniqueEffectKind.Strike))
                 ? DamageDefOf.Cut
                 : DamageDefOf.Blunt;
 

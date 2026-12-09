@@ -78,4 +78,19 @@
     <researchViewY>2.60</researchViewY>
   </ResearchProjectDef>
 
+  <!-- Secret Victorian Branch (Industrial): Bartitsu Gentleman's Self-Defense -->
+  <ResearchProjectDef>
+    <defName>MA_Res_VictorianBartitsu</defName>
+    <label>Victorian Bartitsu manuals</label>
+    <description>Study the eclectic 1898 London self-defense system combining Boxing, French Savate, Jujutsu throws, and La Canne walking-cane fencing. Unlocks the secret Bartitsu discipline for any fighter who has reached Lv.50+ in at least two base styles (or Lv.70+ in Boxing, Savate, or BJJ &amp; Wrestling).</description>
+    <baseCost>1200</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>MA_ResearchTab</tab>
+    <prerequisites>
+      <li>MA_Res_CombatSports</li>
+    </prerequisites>
+    <researchViewX>4.00</researchViewX>
+    <researchViewY>2.60</researchViewY>
+  </ResearchProjectDef>
+
 </Defs>

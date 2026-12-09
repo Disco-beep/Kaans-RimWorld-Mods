@@ -98,17 +98,20 @@ namespace KaansMartialArts
 
             // SECTION 2: Instant Weapon Equip (test RimWorld weapon textures + Blunt/Sharp synergy!)
             DrawSectionHeader(ref y, inRect, "2. Equip Weapon (Inspect Sprite + Blunt/Sharp Synergy)");
-            float bw3 = (inRect.width - 8f) / 3f;
-            DrawWeaponBtn(new Rect(inRect.x, y, bw3, 24f), fighter, "Unarmed", null);
-            DrawWeaponBtn(new Rect(inRect.x + bw3 + 4f, y, bw3, 24f), fighter, "Brass Knuckles", "MA_BrassKnuckles");
-            DrawWeaponBtn(new Rect(inRect.x + (bw3 + 4f) * 2f, y, bw3, 24f), fighter, "Spartan Dory", "MA_SpartanDory");
+            float bw4 = (inRect.width - 12f) / 4f;
+            DrawWeaponBtn(new Rect(inRect.x, y, bw4, 24f), fighter, "Unarmed", null);
+            DrawWeaponBtn(new Rect(inRect.x + (bw4 + 4f), y, bw4, 24f), fighter, "Brass Knuckles", "MA_BrassKnuckles");
+            DrawWeaponBtn(new Rect(inRect.x + (bw4 + 4f) * 2f, y, bw4, 24f), fighter, "Spiked Rings", "MA_SpikedGrapplerRings");
+            DrawWeaponBtn(new Rect(inRect.x + (bw4 + 4f) * 3f, y, bw4, 24f), fighter, "La Canne", "MA_LaCanne");
             y += 28f;
-            DrawWeaponBtn(new Rect(inRect.x, y, bw3, 24f), fighter, "Bo Staff", "MA_BoStaff");
-            DrawWeaponBtn(new Rect(inRect.x + bw3 + 4f, y, bw3, 24f), fighter, "Iron Tonfa", "MA_IronTonfa");
-            DrawWeaponBtn(new Rect(inRect.x + (bw3 + 4f) * 2f, y, bw3, 24f), fighter, "Combat Tanto", "MA_CombatTanto");
+            DrawWeaponBtn(new Rect(inRect.x, y, bw4, 24f), fighter, "Bo Staff", "MA_BoStaff");
+            DrawWeaponBtn(new Rect(inRect.x + (bw4 + 4f), y, bw4, 24f), fighter, "Iron Tonfa", "MA_IronTonfa");
+            DrawWeaponBtn(new Rect(inRect.x + (bw4 + 4f) * 2f, y, bw4, 24f), fighter, "Spartan Dory", "MA_SpartanDory");
+            DrawWeaponBtn(new Rect(inRect.x + (bw4 + 4f) * 3f, y, bw4, 24f), fighter, "Combat Tanto", "MA_CombatTanto");
             y += 30f;
 
             // SECTION 3: Test Any of the 8 Dojo Station / Sparring Animations Instantly!
+            float bw3 = (inRect.width - 8f) / 3f;
             DrawSectionHeader(ref y, inRect, "3. Station & Live Sparring Animations (Teleport & Start Job)");
             string[] soloDefs   = { "MA_SpeedBag", "MA_WoodenDummy", "MA_MakiwaraPost", "MA_GrapplingDummy", "MA_HeavyTire" };
             string[] soloLabels = { "Speed Bag", "Wooden Dummy", "Makiwara", "Grapple Dummy", "Heavy Tire" };
@@ -128,15 +131,14 @@ namespace KaansMartialArts
             }
             y += 30f;
 
-            // SECTION 4: Switch Active Style (All 7 incl. Ancient Pankration & Blindfolded Mushin)
-            DrawSectionHeader(ref y, inRect, "4. Active Fighting Style (All 7 Disciplines)");
+            // SECTION 4: Switch Active Style (All 9 incl. Savate, Pankration, Blindfolded Mushin & Bartitsu)
+            DrawSectionHeader(ref y, inRect, "4. Active Fighting Style (All 9 Disciplines)");
             for (int i = 0; i < MartialTechniqueCatalog.AllStyles.Length; i++)
             {
                 MartialStyle st = MartialTechniqueCatalog.AllStyles[i];
                 int row = i / 3;
                 int col = i % 3;
-                float w = (i == 6) ? inRect.width : bw3;
-                Rect r = new Rect(inRect.x + col * (bw3 + 4f), y + row * 27f, w, 24f);
+                Rect r = new Rect(inRect.x + col * (bw3 + 4f), y + row * 27f, bw3, 24f);
                 bool active = ma.ActiveStyle == st;
                 GUI.color = active ? MartialTechniqueCatalog.GetStyleColor(st) : Color.white;
                 if (Widgets.ButtonText(r, MartialTechniqueCatalog.GetStyleLabel(st)))
@@ -189,7 +191,7 @@ namespace KaansMartialArts
 
         private static void UnlockAllResearchAndMastery(CompMartialArts ma)
         {
-            foreach (string rDef in new[] { "MA_Res_TraditionalDojo", "MA_Res_CombatSports", "MA_Res_ModernMMA", "MA_Res_AncientPankration", "MA_Res_BlindMushin" })
+            foreach (string rDef in new[] { "MA_Res_TraditionalDojo", "MA_Res_CombatSports", "MA_Res_ModernMMA", "MA_Res_AncientPankration", "MA_Res_BlindMushin", "MA_Res_VictorianBartitsu" })
             {
                 ResearchProjectDef proj = DefDatabase<ResearchProjectDef>.GetNamedSilentFail(rDef);
                 if (proj != null && !proj.IsFinished) Find.ResearchManager.FinishProject(proj, doCompletionDialog: false);

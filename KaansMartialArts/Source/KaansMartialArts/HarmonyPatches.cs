@@ -96,7 +96,7 @@ namespace KaansMartialArts
             InjectCompAndTabToHumanlikes();
             InjectStatParts();
             LongEventHandler.ExecuteWhenFinished(MergeGymAndDojoTabsIfBothInstalled);
-            Log.Message($"[Kaan's Martial Arts] Initialized 7 styles (77 techniques, incl. secret Ancient Pankration & Blindfolded Mushin), multi-limb choreography, live 2-pawn sparring, Blunt/Sharp synergy & balanced auto-cast (Gym Expansion: {(GymExpansionBridge.IsGymExpansionActive ? "ACTIVE" : "Standalone")}, Combat Motion & Parry: {(IsCombatMotionActive ? "COMPAT ACTIVE" : "Standalone")}).");
+            Log.Message($"[Kaan's Martial Arts] Initialized 9 styles (99 techniques, incl. French Savate, secret Ancient Pankration, Blindfolded Mushin & Victorian Bartitsu), multi-limb choreography, live 2-pawn sparring, Blunt/Sharp/Grappler synergy & balanced auto-cast (Gym Expansion: {(GymExpansionBridge.IsGymExpansionActive ? "ACTIVE" : "Standalone")}, Combat Motion & Parry: {(IsCombatMotionActive ? "COMPAT ACTIVE" : "Standalone")}).");
         }
 
         private static void MergeGymAndDojoTabsIfBothInstalled()
@@ -229,13 +229,14 @@ namespace KaansMartialArts
         }
     }
 
-    // 2C. Hide detached floating sideways Brass Knuckles sprite while held (rendered cleanly on animated punching fists instead!)
+    // 2C. Hide detached floating sideways Brass Knuckles / Spiked Grappler Rings sprite while held (rendered cleanly on animated fists instead!)
     [HarmonyPatch(typeof(PawnRenderUtility), nameof(PawnRenderUtility.DrawEquipmentAiming))]
     public static class Patch_MA_HideFloatingKnuckles
     {
         public static bool Prefix(Thing eq)
         {
-            if (eq?.def?.defName == "MA_BrassKnuckles") return false;
+            string dn = eq?.def?.defName;
+            if (dn == "MA_BrassKnuckles" || dn == "MA_SpikedGrapplerRings") return false;
             return true;
         }
     }

@@ -59,8 +59,10 @@ namespace KaansMartialArts
         public static readonly Texture2D BJJWrestling    = ContentFinder<Texture2D>.Get("UI/MartialArts/Icon_Style_BJJWrestling", false);
         public static readonly Texture2D KarateTaekwondo = ContentFinder<Texture2D>.Get("UI/MartialArts/Icon_Style_KarateTaekwondo", false);
         public static readonly Texture2D KravMaga        = ContentFinder<Texture2D>.Get("UI/MartialArts/Icon_Style_KravMaga", false);
+        public static readonly Texture2D Savate          = ContentFinder<Texture2D>.Get("UI/MartialArts/Icon_Style_Savate", false);
         public static readonly Texture2D Pankration      = ContentFinder<Texture2D>.Get("UI/MartialArts/Icon_Style_Pankration", false);
         public static readonly Texture2D BlindMushin     = ContentFinder<Texture2D>.Get("UI/MartialArts/Icon_Style_BlindMushin", false);
+        public static readonly Texture2D Bartitsu        = ContentFinder<Texture2D>.Get("UI/MartialArts/Icon_Style_Bartitsu", false);
         public static readonly Texture2D AutoTech        = ContentFinder<Texture2D>.Get("UI/MartialArts/Icon_AutoTech", false);
 
         public static Texture2D GetForStyle(MartialStyle style)
@@ -73,8 +75,10 @@ namespace KaansMartialArts
                 case MartialStyle.BJJWrestling:    tex = BJJWrestling; break;
                 case MartialStyle.KarateTaekwondo: tex = KarateTaekwondo; break;
                 case MartialStyle.KravMaga:        tex = KravMaga; break;
+                case MartialStyle.Savate:          tex = Savate; break;
                 case MartialStyle.Pankration:      tex = Pankration; break;
                 case MartialStyle.BlindMushin:     tex = BlindMushin; break;
+                case MartialStyle.Bartitsu:        tex = Bartitsu; break;
                 default:                           tex = Boxing; break;
             }
             return tex ?? TexCommand.AttackMelee;
@@ -220,6 +224,16 @@ namespace KaansMartialArts
                          : roll == 1 ? StrikeAnimKind.LowShinChop
                          : roll == 2 ? StrikeAnimKind.ChokeOrJointLock
                          : StrikeAnimKind.OpenPalmShock;
+                case MartialStyle.Savate:
+                    return roll == 0 ? StrikeAnimKind.LowShinChop
+                         : roll == 1 ? StrikeAnimKind.FrontPushKick
+                         : roll == 2 ? StrikeAnimKind.RoundhouseKick
+                         : StrikeAnimKind.JabCrossCombo;
+                case MartialStyle.Bartitsu:
+                    return roll == 0 ? StrikeAnimKind.JabCrossCombo
+                         : roll == 1 ? StrikeAnimKind.LowShinChop
+                         : roll == 2 ? StrikeAnimKind.ChokeOrJointLock
+                         : StrikeAnimKind.StaffBluntWhirl;
                 default:
                     return StrikeAnimKind.StraightPunch;
             }
@@ -396,6 +410,11 @@ namespace KaansMartialArts
             if (primary == null) return EquippedWeaponMode.Unarmed;
             if (primary.def.IsRangedWeapon) return EquippedWeaponMode.Ranged;
 
+            // Spiked Grappler Rings & Brass Knuckles count as full Blunt/Fist martial weapons so grapplers keep full Blunt bonus moves!
+            string defName = primary.def.defName;
+            if (defName == "MA_SpikedGrapplerRings" || defName == "MA_BrassKnuckles" || defName == "MA_LaCanne")
+                return EquippedWeaponMode.Blunt;
+
             if (primary.def.tools != null && primary.def.tools.Count > 0)
             {
                 bool hasBlunt = false;
@@ -464,6 +483,19 @@ namespace KaansMartialArts
                     if (GetMastery(baseStyle) >= 60f) return true;
                 return false;
             }
+
+            if (style == MartialStyle.Bartitsu)
+            {
+                if (MartialArtsDefOf.MA_Res_VictorianBartitsu == null || !MartialArtsDefOf.MA_Res_VictorianBartitsu.IsFinished)
+                    return false;
+                int count50 = 0;
+                foreach (var baseStyle in MartialTechniqueCatalog.BaseStyles)
+                    if (GetMastery(baseStyle) >= 50f) count50++;
+                if (count50 >= 2) return true;
+                return GetMastery(MartialStyle.Boxing) >= 70f
+                    || GetMastery(MartialStyle.Savate) >= 70f
+                    || GetMastery(MartialStyle.BJJWrestling) >= 70f;
+            }
             return true;
         }
 
@@ -489,6 +521,13 @@ namespace KaansMartialArts
                 if (!resDone)
                     return "Secret Sensory Style: Research 'Blindfolded Mushin & Chi Sao' and wear a Combat Blindfold (or reach Lv.60+ in any style / be blind) to unlock!";
                 return "Secret Sensory Style: Equip a Combat Blindfold (or be blind / reach Lv.60+ in any discipline) to unlock!";
+            }
+            if (style == MartialStyle.Bartitsu)
+            {
+                bool resDone = MartialArtsDefOf.MA_Res_VictorianBartitsu != null && MartialArtsDefOf.MA_Res_VictorianBartitsu.IsFinished;
+                if (!resDone)
+                    return "Secret Victorian Style: Research 'Victorian Bartitsu Manuals' AND reach Lv.50+ in any 2 base styles (or Lv.70+ in Boxing, Savate, or BJJ) to unlock!";
+                return "Secret Victorian Style: Reach Lv.50+ in any 2 base disciplines (or Lv.70+ in Boxing, Savate, or BJJ & Wrestling) to unlock!";
             }
             return null;
         }
@@ -581,7 +620,7 @@ namespace KaansMartialArts
             if (!(MartialArtsMod.Settings?.enableHeavyweightArmorPen ?? true)) return 0f;
             float masteryFrac = ActiveMastery / 100f; // 0..1
             float levelAP = masteryFrac * 0.16f;      // Up to +16% AP from Black Belt / Grandmaster technique
-            if (ActiveStyle == MartialStyle.Pankration) levelAP += 0.03f;
+            if (ActiveStyle == MartialStyle.Pankration || ActiveStyle == MartialStyle.Bartitsu) levelAP += 0.03f;
             if (IsBlindMushinSensoryActive()) levelAP += 0.05f * (0.35f + 0.65f * masteryFrac);
 
             GymPhysiqueSnapshot snap = GymExpansionBridge.GetSnapshot(Pawn);
@@ -591,7 +630,7 @@ namespace KaansMartialArts
             else if (snap.WeightClass == WeightClass.SuperHeavyweight) weightAP = 0.14f * (0.40f + 0.60f * masteryFrac);
 
             if (snap.IsEnhanced) weightAP += 0.03f;
-            if (ActiveStyle == MartialStyle.KravMaga || ActiveStyle == MartialStyle.KarateTaekwondo)
+            if (ActiveStyle == MartialStyle.KravMaga || ActiveStyle == MartialStyle.KarateTaekwondo || ActiveStyle == MartialStyle.Savate)
                 levelAP += 0.025f * masteryFrac;
 
             return Mathf.Clamp(levelAP + weightAP, 0f, 0.34f);
@@ -600,11 +639,18 @@ namespace KaansMartialArts
         public float GetPassiveMeleeDamageMultiplier()
         {
             if (!(MartialArtsMod.Settings?.enablePassiveCombatBonuses ?? true)) return 1f;
-            EquippedWeaponMode mode = GetEquippedWeaponMode(out _);
+            EquippedWeaponMode mode = GetEquippedWeaponMode(out ThingWithComps primary);
             if (mode == EquippedWeaponMode.Ranged) return 1f;
 
             float m = ActiveMastery / 100f;
             float sensoryBoost = IsBlindMushinSensoryActive() ? (0.05f + 0.07f * m) : 0f;
+            string eqDef = primary?.def?.defName ?? "";
+            float signatureBonus = 0f;
+            if (eqDef == "MA_LaCanne" && (ActiveStyle == MartialStyle.Savate || ActiveStyle == MartialStyle.Bartitsu))
+                signatureBonus = 0.12f;
+            else if (eqDef == "MA_SpikedGrapplerRings" && (ActiveStyle == MartialStyle.BJJWrestling || ActiveStyle == MartialStyle.Pankration || ActiveStyle == MartialStyle.MuayThai || ActiveStyle == MartialStyle.Bartitsu))
+                signatureBonus = 0.08f;
+
             if (mode == EquippedWeaponMode.Unarmed)
             {
                 // Unarmed Black Belts rival an Excellent Steel Longsword/Mace without outclassing ultratech blades
@@ -614,12 +660,12 @@ namespace KaansMartialArts
             }
             if (mode == EquippedWeaponMode.Blunt && (MartialArtsMod.Settings?.enableBluntWeaponSynergy ?? true))
             {
-                return 1f + m * 0.16f + sensoryBoost * 0.70f;
+                return 1f + m * 0.16f + sensoryBoost * 0.70f + signatureBonus;
             }
             if (mode == EquippedWeaponMode.Sharp && (MartialArtsMod.Settings?.enableSharpWeaponSynergy ?? true))
             {
                 float sharpScale = (ActiveStyle == MartialStyle.KravMaga || ActiveStyle == MartialStyle.KarateTaekwondo) ? 0.11f : 0.08f;
-                return 1f + m * sharpScale + sensoryBoost * 0.55f;
+                return 1f + m * sharpScale + sensoryBoost * 0.55f + signatureBonus;
             }
             return 1f;
         }
@@ -631,7 +677,8 @@ namespace KaansMartialArts
             if (mode == EquippedWeaponMode.Ranged) return 0f;
 
             float m = ActiveMastery / 100f;
-            float styleMult = (ActiveStyle == MartialStyle.Boxing || ActiveStyle == MartialStyle.KarateTaekwondo || ActiveStyle == MartialStyle.BlindMushin) ? 1.20f : 1.0f;
+            float styleMult = (ActiveStyle == MartialStyle.Boxing || ActiveStyle == MartialStyle.KarateTaekwondo || ActiveStyle == MartialStyle.BlindMushin || ActiveStyle == MartialStyle.Savate) ? 1.20f
+                            : (ActiveStyle == MartialStyle.Bartitsu ? 1.15f : 1.0f);
             GymPhysiqueSnapshot snap = GymExpansionBridge.GetSnapshot(Pawn);
             float leanBonus = snap.IsLeanBuild ? 1.8f * m : 0f;
             float blindSensoryDodge = IsBlindMushinSensoryActive() ? (3.0f + 5.0f * m) : 0f;

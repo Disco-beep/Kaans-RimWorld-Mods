@@ -30,8 +30,8 @@ namespace KaansMartialArts
             TerrainDef tatami = DefDatabase<TerrainDef>.GetNamedSilentFail("MA_DojoTatamiFloor") ?? TerrainDefOf.WoodPlankFloor;
             ThingDef wallStuff = DefDatabase<ThingDef>.GetNamedSilentFail("BlocksSlate") ?? ThingDefOf.WoodLog;
 
-            // 1. Unlock all 5 Martial Arts research projects immediately
-            foreach (string rDef in new[] { "MA_Res_TraditionalDojo", "MA_Res_CombatSports", "MA_Res_ModernMMA", "MA_Res_AncientPankration", "MA_Res_BlindMushin" })
+            // 1. Unlock all 6 Martial Arts research projects immediately
+            foreach (string rDef in new[] { "MA_Res_TraditionalDojo", "MA_Res_CombatSports", "MA_Res_ModernMMA", "MA_Res_AncientPankration", "MA_Res_BlindMushin", "MA_Res_VictorianBartitsu" })
             {
                 ResearchProjectDef proj = DefDatabase<ResearchProjectDef>.GetNamedSilentFail(rDef);
                 if (proj != null && !proj.IsFinished) Find.ResearchManager.FinishProject(proj, doCompletionDialog: false);
@@ -90,10 +90,11 @@ namespace KaansMartialArts
             ThingDef plasteel = ThingDefOf.Plasteel;
             ThingDef devilstrand = DefDatabase<ThingDef>.GetNamedSilentFail("DevilstrandCloth") ?? ThingDefOf.Cloth;
 
-            SpawnItem(map, "MA_BrassKnuckles",    origin + new IntVec3(3,  0, 2), steel);
-            SpawnItem(map, "MA_BrassKnuckles",    origin + new IntVec3(4,  0, 2), plasteel);
-            SpawnItem(map, "MA_SpartanDory",      origin + new IntVec3(6,  0, 2), null);
-            SpawnItem(map, "MA_BoStaff",          origin + new IntVec3(8,  0, 2), ThingDefOf.WoodLog);
+            SpawnItem(map, "MA_BrassKnuckles",      origin + new IntVec3(3,  0, 2), steel);
+            SpawnItem(map, "MA_SpikedGrapplerRings",origin + new IntVec3(4,  0, 2), plasteel);
+            SpawnItem(map, "MA_LaCanne",            origin + new IntVec3(5,  0, 2), ThingDefOf.WoodLog);
+            SpawnItem(map, "MA_SpartanDory",        origin + new IntVec3(6,  0, 2), null);
+            SpawnItem(map, "MA_BoStaff",            origin + new IntVec3(8,  0, 2), ThingDefOf.WoodLog);
             SpawnItem(map, "MA_IronTonfa",        origin + new IntVec3(13, 0, 2), steel);
             SpawnItem(map, "MA_CombatTanto",      origin + new IntVec3(15, 0, 2), steel);
             SpawnItem(map, "MA_ChampionshipBelt", origin + new IntVec3(17, 0, 2), null);

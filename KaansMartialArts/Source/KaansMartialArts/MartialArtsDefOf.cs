@@ -35,6 +35,7 @@ namespace KaansMartialArts
         public static ThingDef MA_CombatBlindfold;
         public static ResearchProjectDef MA_Res_AncientPankration;
         public static ResearchProjectDef MA_Res_BlindMushin;
+        public static ResearchProjectDef MA_Res_VictorianBartitsu;
 
         static MartialArtsDefOf()
         {

@@ -678,7 +678,8 @@ namespace KaansMartialArts
 
             float handY = drawLoc.y + 0.045f;
             float baseSize = 0.23f * Mathf.Clamp(pawn.BodySize, 0.75f, 1.35f);
-            bool hasBrass = pawn.equipment?.Primary?.def?.defName == "MA_BrassKnuckles";
+            string eqDef = pawn.equipment?.Primary?.def?.defName;
+            bool hasBrass = eqDef == "MA_BrassKnuckles" || eqDef == "MA_SpikedGrapplerRings";
             activeKnuckleMat = hasBrass ? GetKnuckleMat(pawn) : null;
 
             CompMartialArts comp = pawn.GetComp<CompMartialArts>();
@@ -1179,6 +1180,8 @@ namespace KaansMartialArts
             // Alternate authentic techniques for each style during live sparring!
             bool doKick = attacking && (
                 (style == MartialStyle.KarateTaekwondo && exchangeIdx % 2 == 0) ||
+                (style == MartialStyle.Savate && exchangeIdx % 2 == 0) ||
+                (style == MartialStyle.Bartitsu && exchangeIdx % 3 == 0) ||
                 (style == MartialStyle.MuayThai && exchangeIdx % 3 == 0) ||
                 (style == MartialStyle.Pankration && exchangeIdx % 3 == 0) ||
                 (style == MartialStyle.KravMaga && exchangeIdx % 3 == 1));
@@ -1187,7 +1190,9 @@ namespace KaansMartialArts
                 (style == MartialStyle.MuayThai && exchangeIdx % 3 == 1));
 
             bool doPalmChiSao = (style == MartialStyle.BlindMushin) || (style == MartialStyle.KravMaga && exchangeIdx % 3 == 0);
-            bool doGrapple    = (style == MartialStyle.BJJWrestling) || (style == MartialStyle.Pankration && exchangeIdx % 3 == 1);
+            bool doGrapple    = (style == MartialStyle.BJJWrestling)
+                             || (style == MartialStyle.Pankration && exchangeIdx % 3 == 1)
+                             || (style == MartialStyle.Bartitsu && exchangeIdx % 3 == 2);
 
             if (doKick)
             {

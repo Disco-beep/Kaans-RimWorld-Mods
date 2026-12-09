@@ -33,6 +33,88 @@
     </tools>
   </ThingDef>
 
+  <!-- 1A. Spiked Grappler Rings (Grappler / Clinch Fist Weapon — Simultaneous Martial Synergy + Grappler Bleed/AP Bonus!) -->
+  <ThingDef ParentName="BaseMeleeWeapon_Blunt_Quality">
+    <defName>MA_SpikedGrapplerRings</defName>
+    <label>spiked grappler rings</label>
+    <description>Heavy forged metal finger rings bristling with pyramidal steel studs, engineered specifically for grapplers and clinch fighters. Keeps the fingers free for throws, locks, and chokes while turning every collar-tie, clinch knee, and takedown into a tearing, armor-piercing strike (+14% clinch &amp; grapple technique power).</description>
+    <graphicData>
+      <texPath>Things/Item/MartialArts/SpikedGrapplerRings</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <uiIconScale>1.15</uiIconScale>
+    <techLevel>Industrial</techLevel>
+    <costStuffCount>25</costStuffCount>
+    <stuffCategories><li>Metallic</li></stuffCategories>
+    <statBases>
+      <WorkToMake>3200</WorkToMake>
+      <Mass>0.40</Mass>
+    </statBases>
+    <equippedAngleOffset>-25</equippedAngleOffset>
+    <recipeMaker>
+      <researchPrerequisite>MA_Res_ModernMMA</researchPrerequisite>
+      <skillRequirements><Crafting>4</Crafting></skillRequirements>
+    </recipeMaker>
+    <tools>
+      <li>
+        <label>spiked ring tear</label>
+        <capacities><li>Scratch</li><li>Stab</li></capacities>
+        <power>12</power>
+        <cooldownTime>1.30</cooldownTime>
+        <armorPenetration>0.30</armorPenetration>
+      </li>
+      <li>
+        <label>studded knuckle crush</label>
+        <capacities><li>Blunt</li></capacities>
+        <power>13</power>
+        <cooldownTime>1.38</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <!-- 1C. La Canne Fighting Cane (French Savate & Victorian Bartitsu Gentleman's Cane — Fast Blunt + Dodge!) -->
+  <ThingDef ParentName="BaseMeleeWeapon_Blunt_Quality">
+    <defName>MA_LaCanne</defName>
+    <label>la canne fighting cane</label>
+    <description>A finely balanced hardwood-and-brass European fighting cane designed for French La Canne de Combat and Victorian Bartitsu. Delivers lightning-fast whipping strikes, increases melee dodge (+4%), and grants a +12% mastery bonus in Bartitsu and Savate stances.</description>
+    <graphicData>
+      <texPath>Things/Item/MartialArts/LaCanne</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <uiIconScale>1.15</uiIconScale>
+    <techLevel>Industrial</techLevel>
+    <costStuffCount>35</costStuffCount>
+    <stuffCategories><li>Woody</li><li>Metallic</li></stuffCategories>
+    <statBases>
+      <WorkToMake>3400</WorkToMake>
+      <Mass>0.95</Mass>
+    </statBases>
+    <equippedStatOffsets>
+      <MeleeDodgeChance>4.0</MeleeDodgeChance>
+    </equippedStatOffsets>
+    <equippedAngleOffset>-45</equippedAngleOffset>
+    <recipeMaker>
+      <researchPrerequisite>MA_Res_CombatSports</researchPrerequisite>
+      <skillRequirements><Crafting>4</Crafting></skillRequirements>
+    </recipeMaker>
+    <tools>
+      <li>
+        <label>whipping cane strike</label>
+        <capacities><li>Blunt</li></capacities>
+        <power>14.5</power>
+        <cooldownTime>1.45</cooldownTime>
+        <armorPenetration>0.24</armorPenetration>
+      </li>
+      <li>
+        <label>brass ferrule thrust</label>
+        <capacities><li>Poke</li></capacities>
+        <power>12.5</power>
+        <cooldownTime>1.35</cooldownTime>
+        <armorPenetration>0.22</armorPenetration>
+      </li>
+    </tools>
+  </ThingDef>
+
   <!-- 1B. Ancient Spartan Dory Spear (Legendary Pankration Hoplite Spear — Sharp Piercing + Butt-Strike!) -->
   <ThingDef ParentName="BaseMeleeWeapon_Sharp_Quality">
     <defName>MA_SpartanDory</defName>

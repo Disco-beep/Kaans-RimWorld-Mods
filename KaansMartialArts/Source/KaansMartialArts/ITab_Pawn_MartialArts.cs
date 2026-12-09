@@ -7,7 +7,7 @@ namespace KaansMartialArts
 {
     public class ITab_Pawn_MartialArts : ITab
     {
-        private static readonly Vector2 WinSize = new Vector2(475f, 672f);
+        private static readonly Vector2 WinSize = new Vector2(475f, 708f);
         private Vector2 techScrollPos;
 
         public ITab_Pawn_MartialArts()
@@ -78,7 +78,7 @@ namespace KaansMartialArts
                 bool unlocked = ma.IsStyleUnlocked(style);
                 float m = ma.GetMastery(style);
                 bool active = style == ma.ActiveStyle;
-                Rect row = new Rect(outer.x, y, outer.width, 22f);
+                Rect row = new Rect(outer.x, y, outer.width, 20f);
                 if (active) Widgets.DrawBoxSolid(row, new Color(0.24f, 0.28f, 0.34f));
                 else if (MartialTechniqueCatalog.IsLegendaryStyle(style)) Widgets.DrawBoxSolid(row, new Color(0.20f, 0.17f, 0.10f));
                 Widgets.DrawHighlightIfMouseover(row);
@@ -91,10 +91,10 @@ namespace KaansMartialArts
                 string prefix = active ? "> " : (unlocked ? "   " : "[?] ");
                 GUI.color = !unlocked ? new Color(0.68f, 0.60f, 0.40f)
                           : (active ? MartialTechniqueCatalog.GetStyleColor(style) : Color.white);
-                Widgets.Label(new Rect(row.x + 4f, row.y + 3f, 162f, 18f), prefix + MartialTechniqueCatalog.GetStyleLabel(style));
+                Widgets.Label(new Rect(row.x + 4f, row.y + 2f, 162f, 18f), prefix + MartialTechniqueCatalog.GetStyleLabel(style));
                 GUI.color = Color.white;
 
-                Rect bar = new Rect(row.x + 168f, row.y + 4f, outer.width - 258f, 14f);
+                Rect bar = new Rect(row.x + 168f, row.y + 3f, outer.width - 258f, 14f);
                 Widgets.DrawBoxSolid(bar, new Color(0.12f, 0.12f, 0.14f));
                 if (unlocked)
                     Widgets.DrawBoxSolid(new Rect(bar.x + 1f, bar.y + 1f, (bar.width - 2f) * (m / 100f), bar.height - 2f), MartialTechniqueCatalog.GetStyleColor(style));
@@ -102,11 +102,11 @@ namespace KaansMartialArts
 
                 Text.Anchor = TextAnchor.UpperRight;
                 GUI.color = unlocked ? Color.white : new Color(0.75f, 0.65f, 0.35f);
-                Widgets.Label(new Rect(outer.xMax - 86f, row.y + 3f, 82f, 18f), unlocked ? $"{m:F0}/100" : "LOCKED");
+                Widgets.Label(new Rect(outer.xMax - 86f, row.y + 2f, 82f, 18f), unlocked ? $"{m:F0}/100" : "LOCKED");
                 GUI.color = Color.white;
                 Text.Anchor = TextAnchor.UpperLeft;
                 if (!unlocked) TooltipHandler.TipRegion(row, ma.GetStyleLockReason(style));
-                y += 24f;
+                y += 22f;
             }
 
             y += 6f;

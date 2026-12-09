@@ -5,9 +5,9 @@
   <!-- Silent and zero-error when Combat Motion and Parry is not installed.      -->
   <!-- ========================================================================= -->
 
-  <!-- 1. Brass Knuckles: Fist family (preserves custom fist-mounted knuckle visuals) -->
+  <!-- 1. Brass Knuckles & Spiked Grappler Rings: Fist family (preserves custom fist-mounted visuals) -->
   <Operation Class="PatchOperationAddModExtension">
-    <xpath>Defs/ThingDef[defName="MA_BrassKnuckles"]</xpath>
+    <xpath>Defs/ThingDef[defName="MA_BrassKnuckles" or defName="MA_SpikedGrapplerRings"]</xpath>
     <success>Always</success>
     <value>
       <li Class="CombatMotion.WeaponMotionExtension" MayRequire="choco.combatmotion">
@@ -17,6 +17,22 @@
         <tipX>0.44</tipX>
         <tipY>0.64</tipY>
         <preserveEffects>true</preserveEffects>
+      </li>
+    </value>
+  </Operation>
+
+  <!-- 1B. La Canne Fighting Cane: Club / Cane family -->
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/ThingDef[defName="MA_LaCanne"]</xpath>
+    <success>Always</success>
+    <value>
+      <li Class="CombatMotion.WeaponMotionExtension" MayRequire="choco.combatmotion">
+        <family>Club</family>
+        <gripX>0.72</gripX>
+        <gripY>0.72</gripY>
+        <tipX>0.12</tipX>
+        <tipY>0.12</tipY>
+        <preserveEffects>false</preserveEffects>
       </li>
     </value>
   </Operation>
