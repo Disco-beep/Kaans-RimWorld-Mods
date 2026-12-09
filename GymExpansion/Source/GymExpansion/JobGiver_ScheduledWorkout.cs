@@ -115,7 +115,7 @@ namespace GymExpansion
                     IntVec3 spotCell = GymAnimationSystem.GetSpotterStandCell(b);
                     if (spotCell.IsValid && pawn.CanReserveAndReach(spotCell, PathEndMode.OnCell, Danger.None))
                     {
-                        return JobMaker.MakeJob(GymDefOf.GymExp_SpotWorkout, b, spotCell);
+                        return JobMaker.MakeJob(GymDefOf.GymExp_SpotWorkout, b, spotCell, eq.ActiveUser);
                     }
                 }
                 return null;

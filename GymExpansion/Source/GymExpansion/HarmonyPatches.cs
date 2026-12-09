@@ -298,4 +298,47 @@ namespace GymExpansion
             }
         }
     }
+
+    // =========================================================================
+    // CUSTOM TimeAssignmentDef ("Workout") SAFETY PATCHES
+    // Vanilla JobGiver_GetRest, JobGiver_Work, and ThinkNode_Priority_GetJoy
+    // throw NotImplementedException on any unrecognized TimeAssignmentDef!
+    // =========================================================================
+    [HarmonyPatch(typeof(JobGiver_GetRest), nameof(JobGiver_GetRest.GetPriority))]
+    public static class Patch_JobGiver_GetRest_WorkoutTime
+    {
+        public static bool Prefix(Pawn pawn, ref float __result)
+        {
+            if (pawn?.timetable?.CurrentAssignment != GymDefOf.GymExp_WorkoutTime) return true;
+            if (pawn.needs?.rest != null && pawn.needs.rest.CurLevel < 0.14f)
+                __result = 8f;
+            else
+                __result = 0f;
+            return false;
+        }
+    }
+
+    [HarmonyPatch(typeof(JobGiver_Work), nameof(JobGiver_Work.GetPriority))]
+    public static class Patch_JobGiver_Work_WorkoutTime
+    {
+        public static bool Prefix(Pawn pawn, ref float __result)
+        {
+            if (pawn?.timetable?.CurrentAssignment != GymDefOf.GymExp_WorkoutTime) return true;
+            // Lower than JobGiver_ScheduledWorkout (8.2f) so colonists work out first,
+            // and gracefully fall back to normal colony work if all gym stations are busy/unbuilt.
+            __result = 5.5f;
+            return false;
+        }
+    }
+
+    [HarmonyPatch(typeof(ThinkNode_Priority_GetJoy), nameof(ThinkNode_Priority_GetJoy.GetPriority))]
+    public static class Patch_ThinkNode_GetJoy_WorkoutTime
+    {
+        public static bool Prefix(Pawn pawn, ref float __result)
+        {
+            if (pawn?.timetable?.CurrentAssignment != GymDefOf.GymExp_WorkoutTime) return true;
+            __result = 0f;
+            return false;
+        }
+    }
 }

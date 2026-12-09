@@ -116,7 +116,10 @@ namespace GymExpansion
 
                 if (pawn.needs?.joy != null)
                 {
-                    JoyTickFullJoyAction fullAct = job.playerForced ? JoyTickFullJoyAction.None : JoyTickFullJoyAction.EndJob;
+                    bool isScheduledWorkout = pawn.timetable?.CurrentAssignment == GymDefOf.GymExp_WorkoutTime;
+                    JoyTickFullJoyAction fullAct = (job.playerForced || isScheduledWorkout)
+                        ? JoyTickFullJoyAction.None
+                        : JoyTickFullJoyAction.EndJob;
                     JoyUtility.JoyTickCheckEnd(pawn, delta, fullAct, 0.95f);
                 }
             };
