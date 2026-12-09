@@ -7,6 +7,7 @@ namespace KaansLivingTraits
     {
         public float growthSpeedMultiplier = 1.0f;
         public int maxTotalTraits = 5;
+        public bool unlimitedTraits = false;
         public float daysToOvercomeIncapability = 12f;
         public bool allowShedBadTraits = true;
         public bool allowOvercomeIncapabilities = true;
@@ -18,6 +19,7 @@ namespace KaansLivingTraits
             base.ExposeData();
             Scribe_Values.Look(ref growthSpeedMultiplier, "lt_growthSpeed", 1.0f);
             Scribe_Values.Look(ref maxTotalTraits, "lt_maxTraits", 5);
+            Scribe_Values.Look(ref unlimitedTraits, "lt_unlimitedTraits", false);
             Scribe_Values.Look(ref daysToOvercomeIncapability, "lt_overcomeDays", 12f);
             Scribe_Values.Look(ref allowShedBadTraits, "lt_allowShedBad", true);
             Scribe_Values.Look(ref allowOvercomeIncapabilities, "lt_allowOvercome", true);
@@ -46,8 +48,16 @@ namespace KaansLivingTraits
             Settings.growthSpeedMultiplier = list.Slider(Settings.growthSpeedMultiplier, 0.25f, 4.0f);
             list.Gap(8f);
 
-            list.Label($"{"LT_MaxTraits".Translate()}: {Settings.maxTotalTraits}");
-            Settings.maxTotalTraits = Mathf.RoundToInt(list.Slider(Settings.maxTotalTraits, 3f, 10f));
+            list.CheckboxLabeled("LT_UnlimitedTraits".Translate(), ref Settings.unlimitedTraits);
+            if (Settings.unlimitedTraits)
+            {
+                list.Label($"{"LT_MaxTraits".Translate()}: Unlimited");
+            }
+            else
+            {
+                list.Label($"{"LT_MaxTraits".Translate()}: {Settings.maxTotalTraits}");
+                Settings.maxTotalTraits = Mathf.RoundToInt(list.Slider(Settings.maxTotalTraits, 3f, 50f));
+            }
             list.Gap(8f);
 
             list.Label($"{"LT_OvercomeDays".Translate()}: {Settings.daysToOvercomeIncapability:F0} days");
@@ -64,6 +74,7 @@ namespace KaansLivingTraits
             {
                 Settings.growthSpeedMultiplier = 1.0f;
                 Settings.maxTotalTraits = 5;
+                Settings.unlimitedTraits = false;
                 Settings.daysToOvercomeIncapability = 12f;
                 Settings.allowShedBadTraits = true;
                 Settings.allowOvercomeIncapabilities = true;

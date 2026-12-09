@@ -492,8 +492,9 @@ namespace KaansLivingTraits
 
             bool canShed = LivingTraitsMod.Settings?.allowShedBadTraits ?? true;
             bool allowDark = LivingTraitsMod.Settings?.allowNegativeTraitEvolution ?? false;
+            bool unlimited = LivingTraitsMod.Settings?.unlimitedTraits ?? false;
             int maxTraits = LivingTraitsMod.Settings?.maxTotalTraits ?? 5;
-            bool hasRoom = ts.allTraits.Count < maxTraits;
+            bool hasRoom = unlimited || ts.allTraits.Count < maxTraits;
 
             switch (id)
             {
@@ -739,8 +740,9 @@ namespace KaansLivingTraits
 
             bool canShed = LivingTraitsMod.Settings?.allowShedBadTraits ?? true;
             bool allowDark = LivingTraitsMod.Settings?.allowNegativeTraitEvolution ?? false;
+            bool unlimited = LivingTraitsMod.Settings?.unlimitedTraits ?? false;
             int maxTraits = LivingTraitsMod.Settings?.maxTotalTraits ?? 5;
-            bool hasRoom = ts.allTraits.Count < maxTraits;
+            bool hasRoom = unlimited || ts.allTraits.Count < maxTraits;
 
             string summary = null;
 

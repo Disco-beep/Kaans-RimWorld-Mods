@@ -32,13 +32,15 @@ namespace KaansLivingTraits
 
             // Header
             int curTraits = pawn.story?.traits?.allTraits?.Count ?? 0;
+            bool unlimited = LivingTraitsMod.Settings?.unlimitedTraits ?? false;
             int maxTraits = LivingTraitsMod.Settings?.maxTotalTraits ?? 5;
             Text.Font = GameFont.Medium;
             GUI.color = new Color(0.45f, 0.92f, 0.68f);
-            Widgets.Label(new Rect(outer.x, y, outer.width - 140f, 28f), "Living Traits & Growth");
+            Widgets.Label(new Rect(outer.x, y, outer.width - 155f, 28f), "Living Traits & Growth");
             Text.Anchor = TextAnchor.UpperRight;
-            GUI.color = curTraits >= maxTraits ? new Color(0.98f, 0.72f, 0.34f) : Color.white;
-            Widgets.Label(new Rect(outer.xMax - 140f, y + 3f, 140f, 24f), $"Traits: {curTraits} / {maxTraits}");
+            GUI.color = (!unlimited && curTraits >= maxTraits) ? new Color(0.98f, 0.72f, 0.34f) : Color.white;
+            string capLabel = unlimited ? $"Traits: {curTraits} / Unlim." : $"Traits: {curTraits} / {maxTraits}";
+            Widgets.Label(new Rect(outer.xMax - 155f, y + 3f, 155f, 24f), capLabel);
             Text.Anchor = TextAnchor.UpperLeft;
             GUI.color = Color.white;
             Text.Font = GameFont.Tiny;
