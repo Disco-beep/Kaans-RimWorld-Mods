@@ -7,6 +7,16 @@
   <FLT_PresetHardcore>Hardcore Rim</FLT_PresetHardcore>
   <FLT_PresetVanillaMarket>Vanilla Prices + Living Market</FLT_PresetVanillaMarket>
 
+  <FLT_RevalHeader>Full Stat-Based Item Re-Valuation (Vanilla + All DLCs + Modded Items)</FLT_RevalHeader>
+  <FLT_EnableStatReval>Enable Full Stat-Based Item Price Re-Valuation</FLT_EnableStatReval>
+  <FLT_EnableStatRevalDesc>Re-calculates item MarketValues from actual in-game stats, combat DPS/AP, armor protection, medical potency, resource scarcity, and animal utility. Toggling off restores exact vanilla values live.</FLT_EnableStatRevalDesc>
+  <FLT_RevalResources>Re-Value Resources, Textiles, Food &amp; Artifacts (Plasteel, Uranium, Hyperweave, Shock Lances...)</FLT_RevalResources>
+  <FLT_RevalMedDrugs>Re-Value Medicine &amp; Drugs (Industrial Med $46, Glitterworld $135, nerfs Flake exploit)</FLT_RevalMedDrugs>
+  <FLT_RevalWeaponsArmor>Dynamic Weapon DPS/AP &amp; Armor Protection Valuation (fixes Flak Vest vs. Jacket &amp; all modded gear)</FLT_RevalWeaponsArmor>
+  <FLT_RevalOrgansBionics>Re-Value Organs &amp; Bionics (nerfs prisoner organ farming, raises Bionic &amp; Archotech value)</FLT_RevalOrgansBionics>
+  <FLT_RevalAnimals>Dynamic Animal Utility Valuation (Boomalope, Horse, Thrumbo, Pack/Milk/Wool/Combat)</FLT_RevalAnimals>
+  <FLT_RevalArt>Art Wealth Sanity (0.80x sculpture value so statues don't dwarf Archotech gear)</FLT_RevalArt>
+
   <FLT_BaseSpreadHeader>Base Buy &amp; Sell Multipliers (Vanilla: Buy 1.40x / Sell 0.60x)</FLT_BaseSpreadHeader>
   <FLT_BuyFactor>Global Buy Price Multiplier: {0}x</FLT_BuyFactor>
   <FLT_SellFactor>Global Sell Price Multiplier: {0}x</FLT_SellFactor>

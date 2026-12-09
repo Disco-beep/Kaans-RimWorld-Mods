@@ -39,7 +39,21 @@ namespace FairLivingTrade
                 harmony.Patch(resolveTrade, prefix: new HarmonyMethod(typeof(FairTradeHarmonyPatches), nameof(FairTradeHarmonyPatches.Prefix_ResolveTrade)));
             }
 
-            Log.Message("[Fair & Living Trade] Initialized v1.0.0: Balanced trade spread, colony-crafted vs. looted weapon pricing, faction goodwill/tech markets, and Living Supply & Demand.");
+            var mvVal = AccessTools.Method(typeof(StatWorker_MarketValue), nameof(StatWorker_MarketValue.GetValueUnfinalized));
+            if (mvVal != null)
+            {
+                harmony.Patch(mvVal, postfix: new HarmonyMethod(typeof(FairTradeHarmonyPatches), nameof(FairTradeHarmonyPatches.Postfix_MarketValue_GetValueUnfinalized)));
+            }
+
+            var mvExpl = AccessTools.Method(typeof(StatWorker_MarketValue), nameof(StatWorker_MarketValue.GetExplanationUnfinalized));
+            if (mvExpl != null)
+            {
+                harmony.Patch(mvExpl, postfix: new HarmonyMethod(typeof(FairTradeHarmonyPatches), nameof(FairTradeHarmonyPatches.Postfix_MarketValue_GetExplanationUnfinalized)));
+            }
+
+            MarketRevaluationEngine.InitializeAndApply();
+
+            Log.Message("[Fair & Living Trade] Initialized v1.0.0: Full stat-based item re-valuation, balanced trade spread, colony-crafted vs. looted weapon pricing, faction tech markets, and Living Supply & Demand.");
         }
     }
 
@@ -180,10 +194,53 @@ namespace FairLivingTrade
                 Log.Warning($"[Fair & Living Trade] ResolveTrade skipped safely: {ex.Message}");
             }
         }
+        /// <summary>
+        /// 5. Dynamic stat-based MarketValue scaling for all Weapons (DPS/AP), Armor (Protection), Bionics, and Art!
+        /// </summary>
+        public static void Postfix_MarketValue_GetValueUnfinalized(StatRequest req, ref float __result)
+        {
+            try
+            {
+                if (__result <= 0f) return;
+                if (MarketRevaluationEngine.TryGetDynamicStatMultiplier(req, out float mult, out _))
+                {
+                    __result *= mult;
+                }
+            }
+            catch (Exception ex)
+            {
+                Log.Warning($"[Fair & Living Trade] MarketValue Postfix skipped safely: {ex.Message}");
+            }
+        }
+
+        /// <summary>
+        /// 6. Transparent Info Card breakdown under Market Value showing our stat-based valuation multiplier!
+        /// </summary>
+        public static void Postfix_MarketValue_GetExplanationUnfinalized(StatRequest req, ref string __result)
+        {
+            try
+            {
+                if (MarketRevaluationEngine.TryGetDynamicStatMultiplier(req, out float mult, out string reason) && !string.IsNullOrEmpty(reason))
+                {
+                    __result = (__result ?? string.Empty).TrimEnd() + $"\nFair & Living Trade ({reason}): x{mult:F2}";
+                }
+            }
+            catch (Exception ex)
+            {
+                Log.Warning($"[Fair & Living Trade] MarketValue Explanation skipped safely: {ex.Message}");
+            }
+        }
     }
 
     public static class FairTradeDebugActions
     {
+        [DebugAction("Fair & Living Trade", "Log Re-Valued Item Price Table", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        public static void LogPriceTable()
+        {
+            Log.Message(MarketRevaluationEngine.BuildDebugPriceReport());
+            Messages.Message("[Fair & Living Trade] Printed 37-item re-valued MarketValue report to Debug Log!", MessageTypeDefOf.PositiveEvent, historical: false);
+        }
+
         [DebugAction("Fair & Living Trade", "Trigger Random Market Event", allowedGameStates = AllowedGameStates.PlayingOnMap)]
         public static void TriggerMarketEvent()
         {
